@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>소월 로스터리 · 연남 직화 커피 살롱 — 한솔 웹스튜디오 견본 03</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #f7f2e8;
+      --paper-deep: #efe7d8;
+      --paper-card: #fbf8f2;
+      --ink: #2b241e;
+      --ink-soft: #5c5146;
+      --muted: #847769;
+      --stamp: #a84232;
+      --stamp-dark: #8c3325;
+      --danger: #b91c1c;
+      --line: #dcd2c0;
+      --line-strong: #9e8f7a;
+      --serif-ko: "Gowun Batang", Georgia, serif;
+      --serif-en: "Cormorant Garamond", Georgia, serif;
+      --sans: "Pretendard Variable", Pretendard, -apple-system, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(ellipse at 86% 12%, rgba(255, 250, 238, 0.85) 0%, transparent 55%),
+        radial-gradient(rgba(82, 62, 41, 0.04) 1px, transparent 0);
+      background-size: 100% 100%, 18px 18px;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-synthesis: none;
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    img {
+      max-width: 100%; display: block;
+      filter: sepia(0.06) saturate(0.93) contrast(1.03);
+    }
+    button, input { font-family: inherit; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    :focus-visible { outline: 2px solid var(--stamp); outline-offset: 2px; }
+    .pressable { transition: transform .12s ease, background-color .16s ease, border-color .16s ease, color .16s ease; }
+    .pressable:active:not(:disabled) { transform: scale(0.97); }
+
+    .prog-img {
+      filter: sepia(0.06) saturate(0.93) contrast(1.03) blur(8px);
+      opacity: 0.84;
+      transition: filter .45s ease-out, opacity .45s ease-out;
+    }
+    .prog-img.loaded {
+      filter: sepia(0.06) saturate(0.93) contrast(1.03) blur(0);
+      opacity: 1;
+    }
+
+    .scene-bar {
+      position: fixed; top: 0; left: 0; height: 2.5px; width: 0%;
+      background: var(--stamp); z-index: 95;
+      transition: width .28s ease-out, opacity .25s ease; opacity: 0;
+    }
+
+    .hs-bar {
+      background: #1a1613; color: #f4efe6;
+      border-bottom: 1px solid rgba(224,191,126,0.28);
+      padding: 8px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      font-size: 12.5px; position: relative; z-index: 80;
+    }
+    html.in-frame .hs-bar { display: none; }
+    .hs-bar-tag { color: #e0bf7e; font-weight: 700; }
+    .hs-bar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hs-bar-link {
+      display: inline-flex; align-items: center; min-height: 36px; padding: 6px 14px; border-radius: 999px;
+      text-decoration: none; font-size: 12.5px; font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.2); color: #f4efe6;
+    }
+    .hs-bar-link.gold { background: #e0bf7e; color: #120f0d; border-color: #e0bf7e; }
+
+    /* 전체 뼈대: 슬림 세로 간판 기둥(220px, 전체 높이 배경 연장 + 안쪽 안전 스크롤) + 넉넉한 한지 살롱 무대 */
+    .salon-shell { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: 100dvh; }
+    .spine-col { background: var(--paper-deep); border-right: 1px solid var(--line); }
+
+    .spine-aside {
+      background: var(--paper-deep);
+      padding: 24px 18px 28px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+      position: sticky; top: 0;
+      min-height: 100dvh; max-height: 100dvh;
+      overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+    }
+    html:not(.in-frame) .spine-aside { min-height: calc(100dvh - 53px); }
+    .spine-aside > * { flex-shrink: 0; }
+
+    .spine-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .seal-box {
+      width: 46px; height: 46px;
+      border: 2px solid var(--stamp);
+      outline: 1px solid var(--stamp); outline-offset: -5px;
+      color: var(--stamp); font-family: var(--serif-ko);
+      font-weight: 700; font-size: 13.5px; line-height: 1.15;
+      display: grid; place-items: center; text-align: center;
+      cursor: pointer; background: rgba(168,66,50,0.04); padding: 0;
+    }
+    .vertical-sign {
+      writing-mode: vertical-rl; font-family: var(--serif-ko);
+      font-size: 13px; letter-spacing: 0.2em; color: var(--ink-soft); max-height: 156px;
+    }
+    .brand-block { margin-top: 14px; }
+    .brand-en { font-family: var(--serif-en); font-size: 12px; letter-spacing: 0.14em; color: var(--muted); display: block; white-space: nowrap; }
+    .brand-ko { font-family: var(--serif-ko); font-size: 20px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; white-space: nowrap; }
+
+    .chapter-nav { display: flex; flex-direction: column; gap: 4px; }
+    .chap-btn {
+      border: 0; border-left: 3px solid transparent;
+      background: transparent; color: var(--muted);
+      padding: 10px 10px; min-height: 44px; text-align: left; cursor: pointer;
+      display: flex; align-items: center; gap: 8px; white-space: nowrap;
+    }
+    .chap-btn:hover { color: var(--ink); background: rgba(43,36,30,0.04); }
+    .chap-btn.active {
+      color: var(--ink); border-left-color: var(--stamp);
+      background: var(--paper-card); font-weight: 700;
+    }
+    .chap-btn em {
+      font-style: normal; font-family: var(--serif-en);
+      font-size: 14.5px; font-weight: 700; color: var(--stamp); min-width: 22px;
+    }
+    .chap-btn span { font-size: 14.5px; }
+
+    .spine-foot {
+      border-top: 1px solid var(--line); padding-top: 14px;
+      font-size: 12px; color: var(--ink-soft); line-height: 1.65;
+    }
+    .spine-foot strong { display: block; font-family: var(--serif-en); font-size: 13px; letter-spacing: 0.06em; color: var(--ink); margin-bottom: 4px; }
+
+    .mob-top-sign, .mob-dock { display: none; }
+
+    .stage-main {
+      padding: 28px 34px 44px;
+      max-width: 1140px; width: 100%; margin: 0 auto;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .scene { display: none; animation: fadeOutIn .24s ease-out; }
+    .scene.active { display: block; }
+    @keyframes fadeOutIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .btn-stamp {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--stamp); color: #fdfaf4;
+      border: 1px solid var(--stamp);
+      box-shadow: inset 0 0 0 3px var(--paper-card);
+      padding: 10px 20px; min-height: 46px;
+      font-family: var(--serif-ko); font-size: 14px; font-weight: 700;
+      cursor: pointer; white-space: nowrap;
+    }
+    .btn-stamp:hover:not(:disabled) { background: var(--stamp-dark); }
+
+    .btn-editorial {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: transparent; border: 0; border-bottom: 1px solid var(--ink);
+      color: var(--ink); padding: 10px 2px; min-height: 44px;
+      font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    }
+    .btn-editorial:hover { color: var(--stamp); border-bottom-color: var(--stamp); }
+
+    /* ========== 제 I 장: 공간과 빛 (어색한 두 줄 줄바꿈 0건 — 전체 한 줄 칼정렬!) ========== */
+    .s1-grid {
+      display: grid; grid-template-columns: minmax(0, 0.90fr) minmax(0, 1.10fr);
+      gap: 30px; align-items: center;
+    }
+    .arch-col { display: flex; flex-direction: column; gap: 10px; }
+    .arch-window {
+      position: relative;
+      border-radius: 999px 999px 12px 12px;
+      border: 1px solid var(--line-strong);
+      padding: 8px; background: var(--paper-card);
+      box-shadow: 0 14px 36px rgba(43, 36, 30, 0.08);
+      touch-action: pan-y;
+    }
+    .arch-inner {
+      border-radius: 999px 999px 4px 4px; overflow: hidden; position: relative;
+      aspect-ratio: 4 / 4.1; background: var(--paper-deep);
+    }
+    .arch-inner img { width: 100%; height: 100%; object-fit: cover; }
+
+    .arch-controls {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--paper-card); border: 1px solid var(--line);
+      padding: 4px 8px;
+    }
+    .arch-nav-btn {
+      min-width: 44px; min-height: 40px; padding: 0 10px;
+      border: 1px solid var(--line-strong); background: var(--paper); color: var(--ink);
+      font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .arch-nav-btn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .arch-caption {
+      font-size: 12.5px; font-weight: 600; color: var(--ink-soft);
+      text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .poetic-eyebrow {
+      font-family: var(--serif-en); font-size: 12.5px; letter-spacing: 0.14em;
+      color: var(--stamp); font-weight: 700; margin-bottom: 8px; white-space: nowrap;
+    }
+    .poetic-h1 {
+      font-family: var(--serif-ko); font-size: clamp(20px, 2.2vw, 29px);
+      font-weight: 700; line-height: 1.42; letter-spacing: -0.025em;
+      margin: 0 0 14px; color: var(--ink);
+    }
+    .poetic-h1 .one-line { display: block; white-space: nowrap; }
+    .poetic-h1 .indent { padding-left: 0.65em; }
+    .poetic-body {
+      font-size: 14.5px; color: var(--ink-soft); line-height: 1.75;
+      margin: 0 0 20px; max-width: 48ch; word-break: keep-all;
+    }
+    .s1-actions { display: flex; align-items: center; gap: 14px; flex-wrap: nowrap; margin-bottom: 20px; }
+
+    .matte-rail { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 20px; }
+    .matte-thumb {
+      border: 1px solid var(--line); background: var(--paper-card);
+      padding: 5px 5px 7px; cursor: pointer; text-align: center; min-height: 44px;
+    }
+    .matte-thumb.active { border: 2px solid var(--stamp); }
+    .matte-thumb img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 5px; }
+    .matte-thumb span { display: block; font-size: 11px; color: var(--ink-soft); font-weight: 600; white-space: nowrap; }
+
+    .daily-log {
+      border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line);
+      padding: 11px 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+    }
+    .daily-log small { display: block; color: var(--muted); font-size: 11px; margin-bottom: 2px; white-space: nowrap; }
+    .daily-log strong { display: block; font-family: var(--serif-ko); font-size: 13px; color: var(--ink); white-space: nowrap; }
+
+    /* ========== 제 II 장: 내 입맛 원두 소믈리에 슬라이더 + 레시피 상세 카드 펼침 ========== */
+    .scene-header {
+      margin-bottom: 20px; padding-bottom: 14px; border-bottom: 2px solid var(--ink);
+    }
+    .scene-header h2 {
+      margin: 0 0 6px; font-family: var(--serif-ko); font-size: clamp(22px, 2.5vw, 29px);
+      line-height: 1.35; word-break: keep-all;
+    }
+    .scene-header p { margin: 0; font-size: 14.5px; color: var(--ink-soft); word-break: keep-all; }
+
+    /* 체감 신기능 ①: 내 입맛 원두 소믈리에 조절 막대 (Slider) */
+    .sommelier-box {
+      background: var(--paper-card); border: 1.5px solid var(--line-strong);
+      padding: 20px 24px; margin-bottom: 22px;
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 24px; align-items: center;
+    }
+    .som-title { font-family: var(--serif-ko); font-size: 17px; font-weight: 700; margin: 0 0 6px; color: var(--ink); }
+    .som-sub { font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+    .slider-labels { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; color: var(--ink-soft); margin-bottom: 6px; }
+    .som-slider {
+      -webkit-appearance: none; appearance: none;
+      width: 100%; height: 8px; border-radius: 999px;
+      background: linear-gradient(90deg, #d97757 0%, #8c6d53 50%, #3b2d23 100%);
+      outline: none; cursor: pointer;
+    }
+    .som-slider::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none;
+      width: 26px; height: 26px; border-radius: 50%;
+      background: var(--paper-card); border: 3px solid var(--stamp);
+      box-shadow: 0 3px 10px rgba(43,36,30,0.28); cursor: grab;
+    }
+    .som-result {
+      background: var(--paper); border-left: 4px solid var(--stamp);
+      padding: 14px 18px; display: flex; flex-direction: column; gap: 4px;
+    }
+    .som-match-tag { display: inline-block; align-self: flex-start; background: var(--stamp); color: #fff; font-size: 11.5px; font-weight: 700; padding: 2px 8px; }
+    .som-result strong { font-family: var(--serif-ko); font-size: 18px; color: var(--ink); }
+    .som-result span { font-size: 13.5px; color: var(--ink-soft); word-break: keep-all; }
+
+    .menu-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .m-tab {
+      border: 1px solid var(--line-strong); background: transparent; color: var(--ink-soft);
+      padding: 9px 16px; font-family: var(--serif-ko); font-size: 14px; font-weight: 700;
+      cursor: pointer; min-height: 42px;
+    }
+    .m-tab.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+    .ledger-layout {
+      display: grid; grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.72fr); gap: 22px; align-items: start;
+    }
+    .crop-ledger {
+      position: relative; background: var(--paper-card);
+      border: 1px solid var(--line-strong); padding: 20px 24px;
+    }
+    .crop-ledger::before, .crop-ledger::after {
+      content: "┼"; position: absolute; color: var(--line-strong); font-size: 13px; line-height: 1;
+    }
+    .crop-ledger::before { top: 6px; left: 8px; }
+    .crop-ledger::after { bottom: 6px; right: 8px; }
+
+    .bean-item { padding: 15px 0; border-bottom: 1px dashed var(--line); }
+    .bean-item:last-child { border-bottom: 0; padding-bottom: 0; }
+    .bean-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; }
+    .bean-origin { font-family: var(--serif-en); font-size: 12px; letter-spacing: 0.08em; color: var(--stamp); font-weight: 700; }
+    .bean-name-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 3px 0 5px; }
+    .bean-name { margin: 0; font-family: var(--serif-ko); font-size: 17.5px; font-weight: 700; color: var(--ink); }
+    .best-match-pill {
+      background: var(--stamp); color: #fff; font-size: 11px; font-weight: 700; padding: 2px 7px;
+    }
+    .bean-desc { margin: 0 0 8px; font-size: 13.5px; color: var(--ink-soft); word-break: keep-all; }
+    .bean-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .taste-bars { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+    .dots { color: var(--stamp); letter-spacing: 1.5px; margin-left: 3px; font-size: 11px; }
+    .btn-recipe-toggle {
+      border: 1px solid var(--line-strong); background: var(--paper); color: var(--ink);
+      padding: 5px 11px; min-height: 34px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .btn-recipe-toggle:hover { background: var(--ink); color: var(--paper); }
+
+    /* 펼쳐지는 향기 노트 & 홈브루잉 레시피 상세 카드 (Card expand) */
+    .recipe-drawer {
+      display: none; margin-top: 12px; padding: 14px 16px;
+      background: var(--paper); border: 1px solid var(--line);
+      animation: fadeOutIn .2s ease;
+    }
+    .bean-item.open .recipe-drawer { display: block; }
+    .recipe-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; font-size: 12.5px; }
+    .recipe-grid small { display: block; color: var(--muted); font-size: 11px; margin-bottom: 2px; }
+    .recipe-grid strong { color: var(--ink); font-weight: 700; }
+
+    .bean-price { font-size: 16.5px; font-weight: 700; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; text-align: right; }
+    .bean-price small { display: block; font-size: 11.5px; color: var(--muted); font-weight: 500; margin-top: 2px; }
+
+    .pairing-side { display: flex; flex-direction: column; gap: 14px; }
+    .pairing-card { background: var(--paper-card); border: 1px solid var(--line); padding: 12px 12px 15px; }
+    .pairing-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 10px; }
+    .pairing-card strong { display: block; font-family: var(--serif-ko); font-size: 15.5px; margin-bottom: 5px; }
+    .pairing-card span { font-size: 13.5px; color: var(--ink-soft); word-break: keep-all; }
+
+    /* ========== 제 III 장: 주간 로스팅 일지 ========== */
+    .roast-hero { margin-bottom: 22px; border: 1px solid var(--line-strong); background: var(--paper-card); padding: 8px; }
+    .roast-hero img { width: 100%; aspect-ratio: 21 / 8.5; object-fit: cover; }
+    .roast-split { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 22px; }
+    .roast-table {
+      width: 100%; border-collapse: collapse; font-size: 14px;
+      background: var(--paper-card); border: 1px solid var(--line); font-variant-numeric: tabular-nums;
+    }
+    .roast-table th, .roast-table td { padding: 11px 12px; border-bottom: 1px solid var(--line); text-align: left; }
+    .roast-table th { background: var(--paper-deep); font-family: var(--serif-ko); font-weight: 700; color: var(--ink); }
+    .guestbook-stack { display: flex; flex-direction: column; gap: 12px; }
+    .guest-note { background: var(--paper-card); border-left: 3px solid var(--stamp); padding: 15px 18px; text-align: left; }
+    .guest-note p { margin: 0 0 6px; font-family: var(--serif-ko); font-size: 14px; color: var(--ink); word-break: keep-all; }
+    .guest-note span { font-size: 12px; color: var(--muted); }
+
+    /* ========== 제 IV 장: 설문지 폼 완전 폐기! 가로 2단 절취선 실물 티켓 + 붉은 전각 도장 ‘쿵!’ ========== */
+    .real-ticket {
+      position: relative;
+      display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.88fr);
+      background: var(--paper-card);
+      border: 2px solid var(--ink);
+      box-shadow: 0 18px 42px rgba(43,36,30,0.10);
+      margin-bottom: 24px;
+    }
+    .real-ticket.stamped-shake { animation: ticketThud .32s ease; }
+    @keyframes ticketThud {
+      0% { transform: scale(1); }
+      35% { transform: scale(0.992) rotate(-0.3deg); }
+      70% { transform: scale(1.003) rotate(0.2deg); }
+      100% { transform: scale(1) rotate(0); }
+    }
+
+    /* 왼쪽 티켓 본권 */
+    .ticket-main-side {
+      padding: 26px 28px;
+      border-right: 2px dashed var(--line-strong);
+      position: relative;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+    }
+    /* 절취선 위·아래 반원 펀칭 홈 */
+    .ticket-main-side::before, .ticket-main-side::after {
+      content: ""; position: absolute; right: -13px; width: 24px; height: 24px;
+      border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); z-index: 3;
+    }
+    .ticket-main-side::before { top: -14px; clip-path: inset(50% 0 0 0); }
+    .ticket-main-side::after { bottom: -14px; clip-path: inset(0 0 50% 0); }
+
+    .tm-serial-bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding-bottom: 10px; border-bottom: 1px solid var(--line);
+      font-family: var(--serif-en); font-size: 13.5px; letter-spacing: 0.14em; color: var(--stamp); font-weight: 700;
+    }
+    .tm-title { font-family: var(--serif-ko); font-size: clamp(20px, 2.3vw, 25px); font-weight: 700; margin: 6px 0; color: var(--ink); }
+    .tm-desc { margin: 0; font-size: 13.8px; color: var(--ink-soft); word-break: keep-all; }
+
+    /* 티켓 회차 스탬프 메달 3종 */
+    .session-stamps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .sess-medal {
+      border: 1.5px solid var(--line-strong); background: var(--paper); color: var(--ink);
+      padding: 10px 8px; text-align: center; cursor: pointer; min-height: 62px;
+      display: flex; flex-direction: column; justify-content: center; gap: 2px;
+    }
+    .sess-medal small { font-family: var(--serif-en); font-size: 11.5px; letter-spacing: 0.08em; color: var(--muted); }
+    .sess-medal strong { font-family: var(--serif-ko); font-size: 14px; }
+    .sess-medal.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .sess-medal.active small { color: #e2d4be; }
+
+    .tm-bottom {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      padding-top: 12px; border-top: 1px solid var(--line);
+    }
+    .course-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .c-pill {
+      border: 1px solid var(--line-strong); background: transparent; color: var(--ink-soft);
+      padding: 6px 11px; min-height: 36px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    .c-pill.active { border-color: var(--stamp); color: var(--stamp); background: rgba(168,66,50,0.07); font-weight: 700; }
+
+    /* 붉은 전각 도장 날인란 (예약 시 '쿵!' 하고 찍힘!) */
+    .seal-target {
+      width: 88px; height: 88px; border: 1.5px dashed var(--line-strong);
+      display: grid; place-items: center; position: relative; flex-shrink: 0;
+      background: rgba(239,231,216,0.45);
+    }
+    .seal-placeholder { font-size: 11px; color: var(--muted); text-align: center; line-height: 1.3; }
+    .red-hankostamp {
+      position: absolute; inset: 7px;
+      border: 3px solid var(--stamp);
+      outline: 1px solid var(--stamp); outline-offset: -5px;
+      color: var(--stamp); background: rgba(168,66,50,0.08);
+      font-family: var(--serif-ko); font-weight: 700; font-size: 13.5px; line-height: 1.2;
+      display: grid; place-items: center; text-align: center;
+      opacity: 0; transform: scale(2.3) rotate(-18deg); pointer-events: none;
+    }
+    .red-hankostamp.stamped {
+      opacity: 0.94;
+      transform: scale(1) rotate(-7deg);
+      transition: transform .24s cubic-bezier(0.18, 1.35, 0.4, 1), opacity .15s ease;
+    }
+
+    /* 오른쪽 절취선 뒤 만년필 서명 반권 (GUEST STUB) */
+    .ticket-stub-side {
+      padding: 26px 24px;
+      background: linear-gradient(180deg, #f5efe2 0%, #efe7d8 100%);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+    }
+    .stub-head {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--serif-en); font-size: 12.5px; letter-spacing: 0.14em; color: var(--ink-soft); font-weight: 700;
+    }
+    .guest-circles { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .g-circle {
+      flex: 1; min-height: 40px; border: 1px solid var(--line-strong); background: var(--paper-card);
+      color: var(--ink); font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .g-circle.active { background: var(--stamp); color: #fff; border-color: var(--stamp); }
+
+    /* 네모 상자 대신 아날로그 만년필 서명 밑줄! */
+    .ink-line-field { display: flex; flex-direction: column; gap: 4px; }
+    .ink-line-row {
+      display: flex; align-items: baseline; gap: 10px;
+      border-bottom: 1.5px solid var(--ink); padding-bottom: 4px;
+    }
+    .ink-line-row label {
+      font-family: var(--serif-ko); font-size: 13.5px; font-weight: 700; color: var(--ink); white-space: nowrap;
+    }
+    .ink-line-row input {
+      border: 0; background: transparent; width: 100%; min-width: 0;
+      font-family: var(--serif-ko); font-size: 16px; font-weight: 700; color: var(--ink);
+      padding: 6px 2px; outline: none;
+    }
+    .ink-line-row input::placeholder { color: #a39585; font-family: var(--sans); font-weight: 400; font-size: 13.5px; }
+    .t-err { display: none; font-size: 12px; font-weight: 600; color: var(--danger); }
+    .ink-line-field.has-error .ink-line-row { border-bottom-color: var(--danger); }
+    .ink-line-field.has-error .t-err { display: block; }
+
+    .stub-total {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding-top: 8px; border-top: 1px dashed var(--line-strong);
+      font-size: 13.5px; color: var(--ink-soft);
+    }
+    .stub-total strong { font-size: 20px; font-weight: 800; color: var(--stamp); font-variant-numeric: tabular-nums; }
+
+    .alley-strip {
+      background: var(--paper-card); border: 1px solid var(--line); padding: 16px 22px;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; font-size: 13.5px;
+    }
+    .alley-strip small { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 2px; }
+    .alley-strip strong { color: var(--ink); font-weight: 600; word-break: keep-all; }
+
+    .salon-footer {
+      margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line);
+      display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      font-size: 12.5px; color: var(--muted);
+    }
+
+    .toast {
+      position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%) translateY(16px);
+      background: var(--ink); color: var(--paper); padding: 12px 22px;
+      border: 1px solid var(--stamp); font-family: var(--serif-ko); font-size: 14px; font-weight: 700;
+      opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 120;
+      max-width: 92vw; text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 960px) {
+      .salon-shell { grid-template-columns: 1fr; min-height: auto; }
+      .spine-col, .spine-aside { display: none; }
+      .mob-top-sign {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 12px 16px; background: var(--paper-deep); border-bottom: 1px solid var(--line);
+      }
+      .mob-top-sign strong { font-family: var(--serif-ko); font-size: 18px; }
+      .mob-top-sign span { font-size: 12.5px; color: var(--stamp); font-weight: 700; }
+      .stage-main { padding: 20px 16px calc(84px + env(safe-area-inset-bottom, 0px)); }
+      .s1-grid, .sommelier-box, .ledger-layout, .roast-split, .real-ticket, .alley-strip { grid-template-columns: 1fr; }
+      .ticket-main-side { border-right: 0; border-bottom: 2px dashed var(--line-strong); }
+      .ticket-main-side::before, .ticket-main-side::after { display: none; }
+      .roast-hero img { aspect-ratio: 16 / 9; }
+      .mob-dock {
+        display: grid; grid-template-columns: repeat(4, 1fr);
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
+        background: rgba(247,242,232,0.98); backdrop-filter: blur(8px);
+        border-top: 1px solid var(--line-strong);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      .md-btn {
+        border: 0; background: transparent; color: var(--muted);
+        height: 56px; font-family: var(--serif-ko); font-size: 13px; font-weight: 700;
+        cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      }
+      .md-btn em { font-style: normal; font-family: var(--serif-en); font-size: 11px; }
+      .md-btn.active { color: var(--stamp); background: rgba(168,66,50,0.07); }
+    }
+    @media (max-width: 560px) {
+      .matte-rail { grid-template-columns: repeat(2, 1fr); }
+      .daily-log, .recipe-grid, .session-stamps { grid-template-columns: 1fr; }
+      .s1-actions { flex-wrap: wrap; }
+      .poetic-h1 .one-line { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scene-bar" id="sceneBar" aria-hidden="true"></div>
+
+  <div class="hs-bar">
+    <span class="hs-bar-tag">한솔 웹스튜디오 견본 03 · 카페·로스터리 (세로 간판 · 한지 살롱형)</span>
+    <div class="hs-bar-actions">
+      <a class="hs-bar-link pressable" href="../index.html#works">← 한솔로 돌아가기</a>
+      <a class="hs-bar-link gold pressable" href="../index.html#quote">이 구성 견적에 담기 →</a>
+    </div>
+  </div>
+
+  <div class="mob-top-sign">
+    <strong>소월 로스터리 · 연남</strong>
+    <span class="num">화~일 10:30–21:00</span>
+  </div>
+
+  <div class="salon-shell">
+    <!-- 왼쪽 고정 세로 간판 기둥 (바깥 기둥 배경 연장 + 안쪽 안전 스크롤) -->
+    <div class="spine-col">
+    <aside class="spine-aside" aria-label="소월 로스터리 간판 및 장 목차">
+      <div>
+        <div class="spine-top">
+          <button type="button" class="seal-box pressable" onclick="goScene('space')" title="첫 장으로">소월<br />素月</button>
+          <div class="vertical-sign">연남동 직화 커피 살롱</div>
+        </div>
+        <div class="brand-block">
+          <span class="brand-en">SOWOL ROASTERY</span>
+          <strong class="brand-ko">소월 로스터리</strong>
+        </div>
+      </div>
+
+      <nav class="chapter-nav">
+        <button type="button" class="chap-btn active pressable" data-sc="space" onclick="goScene('space')">
+          <em>I.</em><span>공간과 빛</span>
+        </button>
+        <button type="button" class="chap-btn pressable" data-sc="ledger" onclick="goScene('ledger')">
+          <em>II.</em><span>원두 소믈리에</span>
+        </button>
+        <button type="button" class="chap-btn pressable" data-sc="roast" onclick="goScene('roast')">
+          <em>III.</em><span>로스팅 일지</span>
+        </button>
+        <button type="button" class="chap-btn pressable" data-sc="ticket" onclick="goScene('ticket')">
+          <em>IV.</em><span>살롱 입장권</span>
+        </button>
+      </nav>
+
+      <div class="spine-foot num">
+        <strong>EXTRACTION NOTE</strong>
+        정수 92.5℃ · 수율 20.4%<br />
+        화·금 새벽 직화 소량 배전<br />
+        10:30 ~ 21:00 (월 휴무)
+      </div>
+    </aside>
+    </div>
+
+    <!-- 오른쪽 한지 살롱 무대 -->
+    <main class="stage-main">
+      <!-- 제 I 장: 공간과 빛 (어색한 줄바꿈 없이 전체 깔끔한 한 줄 정렬!) -->
+      <section class="scene active" id="scene-space">
+        <div class="s1-grid">
+          <div class="arch-col">
+            <div class="arch-window" id="archReel">
+              <div class="arch-inner">
+                <img id="archImg" class="prog-img" src="../assets/samples-v2/hs03-roastery-hero.jpg" alt="오후의 자연광이 머무는 소월 로스터리 트래버틴 커피 바"  loading="lazy" decoding="async" />
+              </div>
+            </div>
+            <div class="arch-controls">
+              <button type="button" class="arch-nav-btn pressable" onclick="stepSlide(-1)" aria-label="이전 화보">‹ 이전</button>
+              <span class="arch-caption" id="archCap">I / IV · 연남동 트래버틴 커피 바</span>
+              <button type="button" class="arch-nav-btn pressable" onclick="stepSlide(1)" aria-label="다음 화보">다음 ›</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="poetic-eyebrow">CHAPTER I · SUNLIGHT &amp; POUR-OVER</div>
+            <h1 class="poetic-h1">
+              <span class="one-line">오후 세 시의 햇살과</span>
+              <span class="one-line indent">천천히 내리는 한 잔의 여백</span>
+            </h1>
+            <p class="poetic-body">
+              화요일과 금요일 새벽에 직접 볶은 원두가 가장 맑은 꽃향을 내뿜는 사흘째 아침, 따뜻한 도자기 잔에 계절의 단맛을 담아 건넵니다.
+            </p>
+            <div class="s1-actions">
+              <button type="button" class="btn-stamp pressable" onclick="goScene('ledger')">내 입맛 원두 찾기</button>
+              <button type="button" class="btn-editorial pressable" onclick="goScene('ticket')">토요 살롱 입장권 발권 →</button>
+            </div>
+
+            <div class="matte-rail">
+              <button type="button" class="matte-thumb active pressable" data-idx="0" onclick="pickSlide(0)">
+                <img class="prog-img" src="../assets/samples-v2/hs03-roastery-hero.jpg" alt="연남 바 전경"  loading="lazy" decoding="async" />
+                <span>01 커피 바</span>
+              </button>
+              <button type="button" class="matte-thumb pressable" data-idx="1" onclick="pickSlide(1)">
+                <img class="prog-img" src="../assets/samples-v2/hs03-roastery-brew.jpg" alt="핸드드립 추출"  loading="lazy" decoding="async" />
+                <span>02 정밀 추출</span>
+              </button>
+              <button type="button" class="matte-thumb pressable" data-idx="2" onclick="pickSlide(2)">
+                <img class="prog-img" src="../assets/samples-v2/hs03-roastery-pastry.jpg" alt="휘낭시에와 무화과 스콘"  loading="lazy" decoding="async" />
+                <span>03 구움과자</span>
+              </button>
+              <button type="button" class="matte-thumb pressable" data-idx="3" onclick="pickSlide(3)">
+                <img class="prog-img" src="../assets/samples-v2/hs03-roastery-machine.jpg" alt="직화 로스터기"  loading="lazy" decoding="async" />
+                <span>04 로스팅 룸</span>
+              </button>
+            </div>
+
+            <div class="daily-log">
+              <div><small>이번 주 추천 싱글</small><strong>에티오피아 게샤</strong></div>
+              <div><small>오전 11시 구움과자</small><strong>휘낭시에 · 무화과 스콘</strong></div>
+              <div><small>공간 좌석 안내</small><strong>창가 1인석 · 야외석</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 제 II 장: 내 입맛 원두 소믈리에 슬라이더 & 추출 레시피 펼침 원장 -->
+      <section class="scene" id="scene-ledger">
+        <div class="scene-header">
+          <div class="poetic-eyebrow">CHAPTER II · BEAN SOMMELIER &amp; LEDGER</div>
+          <h2>내 입맛 원두 소믈리에 &amp; 수제 메뉴 원장</h2>
+          <p>손잡이를 좌우로 움직여 내 취향에 딱 맞는 원두를 찾고, 각 메뉴의 추출 레시피 카드도 펼쳐보세요.</p>
+        </div>
+
+        <!-- 체감 신기능 ①: 산미 ↔ 고소함 원두 소믈리에 막대 -->
+        <div class="sommelier-box">
+          <div>
+            <h3 class="som-title">손잡이로 고르는 내 입맛 원두 추천</h3>
+            <p class="som-sub">왼쪽으로 갈수록 화사한 꽃·과일 산미, 오른쪽으로 갈수록 묵직하고 고소한 단맛입니다.</p>
+            <div class="slider-labels">
+              <span>1 · 화사한 꽃·산미</span>
+              <span>3 · 균형 밸런스</span>
+              <span>5 · 고소한 다크초콜릿</span>
+            </div>
+            <input type="range" min="1" max="5" step="1" value="2" class="som-slider" id="somSlider" oninput="onSommelierSlide(this.value)" aria-label="원두 취향 산미 고소함 조절" />
+          </div>
+          <div class="som-result">
+            <span class="som-match-tag" id="somTag">취향 일치 98% · 산미 4 / 단맛 5</span>
+            <strong id="somName">콜롬비아 엘 파라이소 리치 피치</strong>
+            <span id="somNote">복숭아 홍차처럼 달콤하고 실크처럼 부드러워 산미 입문자에게 가장 사랑받는 원두입니다.</span>
+          </div>
+        </div>
+
+        <div class="menu-tabs">
+          <button type="button" class="m-tab active pressable" data-m="filter" onclick="switchMenu('filter')">필터 브루잉 (4)</button>
+          <button type="button" class="m-tab pressable" data-m="espresso" onclick="switchMenu('espresso')">에스프레소·밀크 (3)</button>
+          <button type="button" class="m-tab pressable" data-m="bakery" onclick="switchMenu('bakery')">구움과자·원두팩 (3)</button>
+        </div>
+
+        <div class="ledger-layout">
+          <div class="crop-ledger" id="ledgerList"></div>
+
+          <aside class="pairing-side">
+            <div class="pairing-card">
+              <img class="prog-img" src="../assets/samples-v2/hs03-roastery-pastry.jpg" alt="수제 도자기 접시에 담긴 휘낭시에와 무화과 크림 스콘"  loading="lazy" decoding="async" />
+              <strong>매일 오전 11시, 구움과자 출고</strong>
+              <span>프랑스산 발효버터로 구운 플레인 휘낭시에(5,800원)와 무화과 마스카포네 스콘(6,400원)을 소량만 굽습니다.</span>
+            </div>
+            <div class="pairing-card">
+              <img class="prog-img" src="../assets/samples-v2/hs03-roastery-beans.jpg" alt="200g 홀빈 원두와 에스프레소 잔"  loading="lazy" decoding="async" />
+              <strong>원두 200g 구매 시 커피 1잔 증정</strong>
+              <span>매장에서 원두 봉투(18,000원~)를 구매하시면 추출 도구별 분쇄와 함께 아메리카노 1잔을 바로 내려드립니다.</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 제 III 장: 주간 로스팅 일지 -->
+      <section class="scene" id="scene-roast">
+        <div class="scene-header">
+          <div class="poetic-eyebrow">CHAPTER III · WEEKLY ROASTING LOG</div>
+          <h2>화·금 새벽 직화 로스팅 일지 &amp; 납품 안내</h2>
+          <p>생두 수분율과 당일 기온을 매회 기록해 사계절 내내 흔들림 없는 단맛을 약속합니다.</p>
+        </div>
+
+        <div class="roast-hero">
+          <img class="prog-img" src="../assets/samples-v2/hs03-roastery-machine.jpg" alt="소월 로스터리 직화 드럼 로스터기와 쿨링 트레이의 원두"  loading="lazy" decoding="async" />
+        </div>
+
+        <div class="roast-split">
+          <div>
+            <table class="roast-table">
+              <thead>
+                <tr><th>배치 번호</th><th>원두 명칭</th><th>배전도</th><th>권장 시음 기간</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>#248-A</strong></td><td>에티오피아 벤사 게샤</td><td>약배전</td><td>로스팅 후 4~18일</td></tr>
+                <tr><td><strong>#248-B</strong></td><td>콜롬비아 엘 파라이소 피치</td><td>중약배전</td><td>로스팅 후 5~21일</td></tr>
+                <tr><td><strong>#249-H</strong></td><td>소월 오후 하우스 블렌드</td><td>중강배전</td><td>로스팅 후 7~28일</td></tr>
+                <tr><td><strong>#249-D</strong></td><td>과테말라 디카페인 워터</td><td>중배전</td><td>로스팅 후 4~20일</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="guestbook-stack">
+            <article class="guest-note">
+              <p>“창가 1인 자리에 앉아 게샤 한 잔 마시며 책 읽는 두 시간이 이번 주 가장 큰 위로였습니다.”</p>
+              <span>연남동 단골 손님 엽서 · 일요일 오후 방문</span>
+            </article>
+            <article class="guest-note">
+              <p>“저희 작은 북카페에 ‘오후 블렌드’ 납품받은 뒤로 라떼가 고소하다는 칭찬을 매일 듣습니다.”</p>
+              <span>서교동 독립서점 대표님 · 정기 원두 파트너</span>
+            </article>
+            <button type="button" class="btn-editorial pressable" onclick="goScene('ticket')">토요 살롱 실물 입장권 발권하러 가기 →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 제 IV 장: 획일적 질문지 폐기! 가로 2단 절취선 실물 티켓 + 붉은 전각 도장 날인 -->
+      <section class="scene" id="scene-ticket">
+        <div class="scene-header">
+          <div class="poetic-eyebrow">CHAPTER IV · SALON ADMISSION TICKET</div>
+          <h2>토요 핸드드립 살롱 실물 입장권 발권</h2>
+          <p>오른쪽 서명란에 성함과 연락처를 적고 도장 단추를 누르면, 왼쪽 티켓 검인란에 붉은 예약 도장이 찍힙니다.</p>
+        </div>
+
+        <form class="real-ticket" id="realTicketCard" onsubmit="stampAdmissionTicket(event)" novalidate>
+          <!-- 왼쪽 본권 -->
+          <div class="ticket-main-side">
+            <div>
+              <div class="tm-serial-bar">
+                <span>SOWOL ROASTERY · ADMIT PASS</span>
+                <span class="num" id="ticketSerial">PASS NO. SR-261208</span>
+              </div>
+              <h3 class="tm-title">토요 핸드드립 테이스팅 살롱 (90분 · 원두 100g 증정)</h3>
+              <p class="tm-desc">정원 4명 소규모 진행 · 직접 원두 3종을 추출해 비교 시음하고 마음에 든 원두 한 봉투를 담아 가십니다.</p>
+            </div>
+
+            <div class="session-stamps" role="radiogroup" aria-label="회차 선택">
+              <button type="button" class="sess-medal active pressable" data-sess="이번 토요일 11:00" onclick="pickSession(this)">
+                <small>SESSION A</small>
+                <strong>토요일 11:00</strong>
+              </button>
+              <button type="button" class="sess-medal pressable" data-sess="이번 토요일 14:30" onclick="pickSession(this)">
+                <small>SESSION B</small>
+                <strong>토요일 14:30</strong>
+              </button>
+              <button type="button" class="sess-medal pressable" data-sess="다음 토요일 11:00" onclick="pickSession(this)">
+                <small>SESSION C</small>
+                <strong>차주 토 11:00</strong>
+              </button>
+            </div>
+
+            <div class="tm-bottom">
+              <div>
+                <div style="font-size:11.5px; color:var(--muted); margin-bottom:6px; font-weight:700;">시음 원두 코스 선택</div>
+                <div class="course-pills" id="coursePills">
+                  <button type="button" class="c-pill active pressable" onclick="pickCourse(this)">화사한 게샤·산미 코스</button>
+                  <button type="button" class="c-pill pressable" onclick="pickCourse(this)">고소한 다크 블렌드 코스</button>
+                  <button type="button" class="c-pill pressable" onclick="pickCourse(this)">디카페인 저녁 코스</button>
+                </div>
+              </div>
+
+              <!-- 붉은 전각 도장이 '쿵!' 찍히는 검인란 -->
+              <div class="seal-target" aria-live="polite">
+                <span class="seal-placeholder" id="sealHint">소월 살롱<br />검인란</span>
+                <div class="red-hankostamp" id="redHanko">素月<br />豫約畢</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 오른쪽 절취선 뒤 만년필 서명 반권 -->
+          <div class="ticket-stub-side">
+            <div class="stub-head">
+              <span>GUEST SIGN STUB</span>
+              <span class="num">45,000 KRW / 1P</span>
+            </div>
+
+            <div class="guest-circles" role="group" aria-label="동반 인원 선택">
+              <button type="button" class="g-circle active pressable" onclick="setTicketGuests(this, 1)">1인</button>
+              <button type="button" class="g-circle pressable" onclick="setTicketGuests(this, 2)">2인</button>
+              <button type="button" class="g-circle pressable" onclick="setTicketGuests(this, 3)">3인</button>
+              <button type="button" class="g-circle pressable" onclick="setTicketGuests(this, 4)">4인</button>
+            </div>
+
+            <div class="ink-line-field" id="tfName">
+              <div class="ink-line-row">
+                <label for="tName">방문자 성함</label>
+                <input id="tName" type="text" placeholder="여기에 성함 기입" oninput="document.getElementById('tfName').classList.remove('has-error')" />
+              </div>
+              <span class="t-err">입장권 기명을 위해 성함을 적어주세요</span>
+            </div>
+
+            <div class="ink-line-field" id="tfPhone">
+              <div class="ink-line-row">
+                <label for="tPhone">안내 연락처</label>
+                <input id="tPhone" type="tel" inputmode="numeric" maxlength="13" placeholder="010-1234-5678" oninput="this.value=formatPhoneKR(this.value); document.getElementById('tfPhone').classList.remove('has-error');" />
+              </div>
+              <span class="t-err">연락처 숫자 10~11자리를 적어주세요</span>
+            </div>
+
+            <div class="stub-total">
+              <span>발권 합계 (<b id="stubGuestLabel">1인</b>)</span>
+              <strong id="stubPriceTxt">45,000원</strong>
+            </div>
+
+            <button type="submit" class="btn-stamp pressable" style="width:100%;" id="stampSubmitBtn">45,000원 티켓에 예약 도장 찍기</button>
+          </div>
+        </form>
+
+        <div class="alley-strip">
+          <div><small>찾아오시는 골목</small><strong>마포구 동교로 241-18 1층 (홍대입구역 3번 출구 도보 8분)</strong></div>
+          <div><small>살롱 운영 시간</small><strong class="num">화요일 ~ 일요일 10:30 – 21:00 (매주 월요일 정기 휴무)</strong></div>
+          <div><small>원두 납품 · 대관 문의</small><strong class="num">02-000-4428 · 인스타그램 @sowol.roastery</strong></div>
+        </div>
+      </section>
+
+      <footer class="salon-footer">
+        <span class="num">상호: 소월 로스터리 (SOWOL ROASTERY) · 대표: 정소월 · 사업자번호: 000-00-00000 (가상 견본)</span>
+        <span>한솔 웹스튜디오 1:1 맞춤 공간·로스터리 디자인 견본</span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- 모바일 단일 하단 4칸 한지 도크 바 -->
+  <nav class="mob-dock" aria-label="모바일 장 이동">
+    <button type="button" class="md-btn active pressable" data-sc="space" onclick="goScene('space')"><em>I</em><span>공간화보</span></button>
+    <button type="button" class="md-btn pressable" data-sc="ledger" onclick="goScene('ledger')"><em>II</em><span>소믈리에</span></button>
+    <button type="button" class="md-btn pressable" data-sc="roast" onclick="goScene('roast')"><em>III</em><span>로스팅</span></button>
+    <button type="button" class="md-btn pressable" data-sc="ticket" onclick="goScene('ticket')"><em>IV</em><span>입장권</span></button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    if (window.self !== window.top) document.documentElement.classList.add("in-frame");
+
+    document.querySelectorAll(".prog-img").forEach(img => {
+      if (img.complete) img.classList.add("loaded");
+      else img.addEventListener("load", () => img.classList.add("loaded"), { once: true });
+    });
+
+    /* 1. 4초(4000ms) 여유 슬라이드 + 스와이프 & 눈에 보이는 화살표 병행 */
+    const REEL = [
+      { src: "../assets/samples-v2/hs03-roastery-hero.jpg", cap: "I / IV · 연남동 트래버틴 커피 바" },
+      { src: "../assets/samples-v2/hs03-roastery-brew.jpg", cap: "II / IV · 92.5℃ 정수 핸드드립" },
+      { src: "../assets/samples-v2/hs03-roastery-pastry.jpg", cap: "III / IV · 이즈니 휘낭시에 & 무화과 스콘" },
+      { src: "../assets/samples-v2/hs03-roastery-machine.jpg", cap: "IV / IV · 화·금 새벽 직화 로스팅 룸" }
+    ];
+    REEL.forEach(r => { const im = new Image(); im.src = r.src; });
+    let rIdx = 0, rTimer = null, touchStartX = 0;
+
+    function syncReel() {
+      document.getElementById("archImg").src = REEL[rIdx].src;
+      document.getElementById("archCap").textContent = REEL[rIdx].cap;
+      document.querySelectorAll(".matte-thumb").forEach((b, i) => b.classList.toggle("active", i === rIdx));
+    }
+    function startReel() {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      clearInterval(rTimer);
+      rTimer = setInterval(() => { rIdx = (rIdx + 1) % REEL.length; syncReel(); }, 4000);
+    }
+    function pickSlide(i) { rIdx = i; syncReel(); startReel(); }
+    function stepSlide(d) { rIdx = (rIdx + d + REEL.length) % REEL.length; syncReel(); startReel(); }
+
+    const archEl = document.getElementById("archReel");
+    archEl.addEventListener("mouseenter", () => clearInterval(rTimer));
+    archEl.addEventListener("mouseleave", startReel);
+    archEl.addEventListener("touchstart", e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    archEl.addEventListener("touchend", e => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(dx) > 40) stepSlide(dx < 0 ? 1 : -1);
+    }, { passive: true });
+    startReel();
+
+    /* 2. 체감 신기능 ①: 내 입맛 원두 소믈리에 막대 & 추출 레시피 펼침 카드 */
+    const SOMMELIER_MAP = {
+      1: { id: "kenya", tag: "취향 일치 99% · 산미 5 / 단맛 3", name: "케냐 니에리 AA 탑 워시드", note: "자몽과 블랙커런트처럼 쨍하고 상큼한 과일 산미를 좋아하시는 분께 첫 번째로 권합니다." },
+      2: { id: "peach", tag: "취향 일치 98% · 산미 4 / 단맛 5", name: "콜롬비아 엘 파라이소 리치 피치", note: "복숭아 홍차처럼 향긋하고 실크처럼 부드러워 산미 입문자에게 가장 사랑받는 원두입니다." },
+      3: { id: "gesha", tag: "취향 일치 97% · 우아한 꽃향 밸런스", name: "에티오피아 벤사 게샤 워시드", note: "흰 재스민 꽃향과 백도의 단맛이 은은하게 조화를 이루는 소월의 대표 싱글 커피입니다." },
+      4: { id: "decaf", tag: "취향 일치 96% · 고소한 밀크초콜릿", name: "과테말라 마운틴워터 디카페인", note: "산미가 적고 구운 아몬드와 밀크초콜릿 단맛이 편안하게 감도는 디카페인 원두입니다." },
+      5: { id: "blend", tag: "취향 일치 99% · 묵직한 다크 밸런스", name: "오후 블렌드 아메리카노 / 플랫화이트", note: "산미 없이 묵직한 헤이즐넛·다크초콜릿 여운이 길게 남는 고소한 하우스 블렌드입니다." }
+    };
+
+    const MENU_DATA = {
+      filter: [
+        { id: "gesha", origin: "ETHIOPIA BENSA GESHA · WASHED", name: "에티오피아 벤사 게샤 워시드", desc: "흰 재스민 꽃향과 잘 익은 백도, 식을수록 맑게 올라오는 베르가못 여운", acid: "●●●●○", sweet: "●●●●●", body: "●●○○○", price: "7,500", unit: "HOT / ICED", aroma: "재스민 · 백도 · 베르가못", dose: "원두 18g · 물 93℃", time: "2분 25초 (3차 추출)" },
+        { id: "peach", origin: "COLOMBIA EL PARAISO · PEACH", name: "콜롬비아 엘 파라이소 리치 피치", desc: "복숭아 홍차와 열대과일의 풍부한 아로마, 실크처럼 매끄러운 단맛", acid: "●●●●○", sweet: "●●●●●", body: "●●●○○", price: "8,000", unit: "HOT / ICED", aroma: "백도 · 홍차 · 망고", dose: "원두 18g · 물 91℃", time: "2분 20초 (수율 20%)" },
+        { id: "kenya", origin: "KENYA NYERI AA · SL28", name: "케냐 니에리 AA 탑 워시드", desc: "자몽의 생동감 있는 산미 뒤로 묵직하게 이어지는 흑설탕 단맛", acid: "●●●●●", sweet: "●●●○○", body: "●●●○○", price: "7,000", unit: "HOT / ICED", aroma: "적자몽 · 블랙커런트 · 흑설탕", dose: "원두 19g · 물 92℃", time: "2분 35초 (4차 추출)" },
+        { id: "decaf", origin: "GUATEMALA MOUNTAIN WATER DECAF", name: "과테말라 마운틴워터 디카페인", desc: "물로만 카페인을 99.9% 제거해 구운 아몬드와 밀크초콜릿 단맛을 지킨 커피", acid: "●●○○○", sweet: "●●●●○", body: "●●●○○", price: "6,800", unit: "DECAF 99.9%", aroma: "구운 아몬드 · 밀크초콜릿", dose: "원두 20g · 물 90℃", time: "2분 40초 (진한 추출)" }
+      ],
+      espresso: [
+        { id: "blend", origin: "SOWOL SIGNATURE MILK", name: "소월 크림 플랫화이트", desc: "묵직한 오후 블렌드 리스트레토 위에 저온 숙성 수제 바닐라빈 크림을 얹은 대표 음료", acid: "●○○○○", sweet: "●●●●●", body: "●●●●●", price: "6,500", unit: "ONLY ICED", aroma: "마다가스카르 바닐라 · 헤이즐넛", dose: "리스트레토 더블샷 32g", time: "저온 숙성 크림 토핑" },
+        { id: "blend2", origin: "HOUSE BLEND AMERICANO", name: "오후 블렌드 아메리카노", desc: "브라질 내추럴과 콜롬비아를 배합해 산미 없이 고소하고 깔끔한 데일리 커피", acid: "●●○○○", sweet: "●●●●○", body: "●●●●○", price: "5,200", unit: "HOT / ICED", aroma: "다크초콜릿 · 호두 · 캐러멜", dose: "원두 20g · 9bar 추출", time: "28초 에스프레소 추출" },
+        { id: "oat", origin: "DECAF OAT MILK LATTE", name: "구운 귀리 디카페인 오트 라떼", desc: "고소한 귀리 식물성 음료에 디카페인 샷을 더해 저녁에도 속 편한 비건 라떼", acid: "●○○○○", sweet: "●●●●○", body: "●●●●○", price: "6,400", unit: "DECAF · VEGAN", aroma: "구운 귀리 · 메이플 시럽", dose: "디카페인 더블샷 + 오트밀크", time: "60℃ 벨벳 스팀" }
+      ],
+      bakery: [
+        { id: "fin", origin: "FRENCH ISIGNY BUTTER", name: "이즈니 발효버터 휘낭시에 (2조각)", desc: "헤이즐넛 버터를 진하게 태워 겉은 바삭하고 속은 촉촉하게 구워낸 구움과자", acid: "겉바속촉", sweet: "●●●●○", body: "고소한 버터", price: "5,800", unit: "11:00 출고", aroma: "태운 헤이즐넛 버터 · 아몬드 가루", dose: "프랑스 AOP 이즈니 버터 100%", time: "오후 블렌드와 최고 궁합" },
+        { id: "scone", origin: "DRIED FIG & MASCARPONE", name: "무화과 마스카포네 크림 스콘", desc: "반건조 무화과를 듬뿍 박아 구운 스콘과 산뜻한 마스카포네 크림 세트", acid: "과일향 페어링", sweet: "●●●○○", body: "한정 수량", price: "6,400", unit: "크림 포함", aroma: "레드와인 졸임 무화과 · 우유크림", dose: "수제 마스카포네 크림 별도 제공", time: "에티오피아 게샤와 추천" },
+        { id: "bag", origin: "WHOLE BEAN BAG · 200G", name: "소월 직화 원두 봉투 (200g · 분쇄 선택)", desc: "오후 블렌드 / 에티오피아 게샤 / 디카페인 중 선택 · 구매 시 아메리카노 1잔 증정", acid: "홀빈/분쇄", sweet: "음료 1잔 증정", body: "전국 택배", price: "18,000", unit: "200g PACK", aroma: "지퍼백 아로마 밸브 밀봉", dose: "핸드드립·머신·모카포트 맞춤 분쇄", time: "당일 아메리카노 1잔 무료" }
+      ]
+    };
+
+    let curMenuCat = "filter", topMatchId = "peach";
+    function onSommelierSlide(val) {
+      const m = SOMMELIER_MAP[val];
+      if (!m) return;
+      topMatchId = m.id;
+      document.getElementById("somTag").textContent = m.tag;
+      document.getElementById("somName").textContent = m.name;
+      document.getElementById("somNote").textContent = m.note;
+      if (Number(val) === 5 && curMenuCat === "bakery") curMenuCat = "espresso";
+      else if (Number(val) < 5 && curMenuCat !== "filter") curMenuCat = "filter";
+      document.querySelectorAll(".m-tab").forEach(b => b.classList.toggle("active", b.dataset.m === curMenuCat));
+      renderLedger();
+    }
+
+    function switchMenu(key) {
+      curMenuCat = key;
+      document.querySelectorAll(".m-tab").forEach(b => b.classList.toggle("active", b.dataset.m === key));
+      renderLedger();
+    }
+
+    function renderLedger() {
+      const box = document.getElementById("ledgerList");
+      box.innerHTML = "";
+      (MENU_DATA[curMenuCat] || []).forEach((it, idx) => {
+        const isMatch = it.id === topMatchId;
+        const div = document.createElement("article");
+        div.className = "bean-item" + (idx === 0 ? " open" : "");
+        div.innerHTML = `
+          <div class="bean-top">
+            <div>
+              <div class="bean-origin"></div>
+              <div class="bean-name-row">
+                <h3 class="bean-name"></h3>
+                ${isMatch ? '<span class="best-match-pill">★ 내 입맛 1위 추천</span>' : ''}
+              </div>
+              <p class="bean-desc"></p>
+              <div class="bean-meta-row">
+                <div class="taste-bars">
+                  <span>산미 <b class="dots d1"></b></span>
+                  <span>단맛 <b class="dots d2"></b></span>
+                  <span>바디 <b class="dots d3"></b></span>
+                </div>
+                <button type="button" class="btn-recipe-toggle pressable">${idx === 0 ? '레시피 닫기 −' : '향기·레시피 보기 +'}</button>
+              </div>
+            </div>
+            <div class="bean-price"><b></b><small></small></div>
+          </div>
+          <div class="recipe-drawer">
+            <div class="recipe-grid">
+              <div><small>3단계 향기 노트</small><strong class="r1"></strong></div>
+              <div><small>소월 권장 정량·온도</small><strong class="r2"></strong></div>
+              <div><small>추출 시간·팁</small><strong class="r3"></strong></div>
+            </div>
+          </div>`;
+        div.querySelector(".bean-origin").textContent = it.origin;
+        div.querySelector(".bean-name").textContent = it.name;
+        div.querySelector(".bean-desc").textContent = it.desc;
+        div.querySelector(".d1").textContent = it.acid;
+        div.querySelector(".d2").textContent = it.sweet;
+        div.querySelector(".d3").textContent = it.body;
+        div.querySelector(".bean-price b").textContent = it.price + "원";
+        div.querySelector(".bean-price small").textContent = it.unit;
+        div.querySelector(".r1").textContent = it.aroma;
+        div.querySelector(".r2").textContent = it.dose;
+        div.querySelector(".r3").textContent = it.time;
+        const tBtn = div.querySelector(".btn-recipe-toggle");
+        tBtn.onclick = () => {
+          const open = div.classList.toggle("open");
+          tBtn.textContent = open ? "레시피 닫기 −" : "향기·레시피 보기 +";
+        };
+        box.appendChild(div);
+      });
+    }
+    renderLedger();
+
+    /* 3. 제 IV 장: 가로 실물 티켓 + 붉은 전각 도장 '쿵!' 날인 */
+    let ticketGuests = 1;
+    let ticketSession = "이번 토요일 11:00";
+    function fmtWon(n) { return n.toLocaleString("ko-KR") + "원"; }
+
+    function pickSession(btn) {
+      ticketSession = btn.dataset.sess;
+      document.querySelectorAll(".sess-medal").forEach(b => b.classList.toggle("active", b === btn));
+      resetStampIfNeeded();
+    }
+    function pickCourse(btn) {
+      document.querySelectorAll("#coursePills .c-pill").forEach(b => b.classList.toggle("active", b === btn));
+      resetStampIfNeeded();
+    }
+    function setTicketGuests(btn, n) {
+      ticketGuests = n;
+      document.querySelectorAll(".g-circle").forEach(b => b.classList.toggle("active", b === btn));
+      const price = fmtWon(45000 * n);
+      document.getElementById("stubGuestLabel").textContent = n + "인";
+      document.getElementById("stubPriceTxt").textContent = price;
+      document.getElementById("stampSubmitBtn").textContent = price + " 티켓에 예약 도장 찍기";
+      resetStampIfNeeded();
+    }
+    function resetStampIfNeeded() {
+      document.getElementById("redHanko").classList.remove("stamped");
+      document.getElementById("sealHint").style.opacity = "1";
+    }
+    function formatPhoneKR(raw) {
+      const d = String(raw || "").replace(/\D/g, "").slice(0, 11);
+      if (d.length < 4) return d;
+      if (d.length < 8) return d.slice(0, 3) + "-" + d.slice(3);
+      return d.slice(0, 3) + "-" + d.slice(3, d.length - 4) + "-" + d.slice(-4);
+    }
+
+    function stampAdmissionTicket(e) {
+      e.preventDefault();
+      const nEl = document.getElementById("tName");
+      const pEl = document.getElementById("tPhone");
+      let bad = null;
+      if (nEl.value.trim().length < 2) { document.getElementById("tfName").classList.add("has-error"); bad = nEl; }
+      if (pEl.value.replace(/\D/g, "").length < 10) { document.getElementById("tfPhone").classList.add("has-error"); if (!bad) bad = pEl; }
+      if (bad) { bad.focus(); return; }
+
+      const card = document.getElementById("realTicketCard");
+      const hanko = document.getElementById("redHanko");
+      document.getElementById("sealHint").style.opacity = "0";
+      hanko.classList.remove("stamped");
+      void hanko.offsetWidth;
+      hanko.classList.add("stamped");
+
+      card.classList.remove("stamped-shake");
+      void card.offsetWidth;
+      card.classList.add("stamped-shake");
+
+      const code = "PASS NO. SR-" + String(Math.floor(100000 + Math.random() * 900000));
+      document.getElementById("ticketSerial").textContent = code;
+      document.getElementById("stampSubmitBtn").textContent = "✓ 검인 날인 완료 (" + code + ")";
+      showToast(nEl.value.trim() + "님 · [" + ticketSession + " / " + ticketGuests + "인] 티켓에 붉은 예약 도장이 날인되었습니다");
+    }
+
+    function goScene(sc) {
+      const bar = document.getElementById("sceneBar");
+      bar.style.opacity = "1"; bar.style.width = "70%";
+      document.querySelectorAll(".chap-btn, .md-btn").forEach(b => b.classList.toggle("active", b.dataset.sc === sc));
+      document.querySelectorAll(".scene").forEach(s => s.classList.toggle("active", s.id === "scene-" + sc));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      setTimeout(() => { bar.style.width = "100%"; setTimeout(() => { bar.style.opacity = "0"; bar.style.width = "0%"; }, 220); }, 140);
+    }
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg; t.classList.add("show");
+      clearTimeout(window._t); window._t = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+  </script>
+</body>
+</html>

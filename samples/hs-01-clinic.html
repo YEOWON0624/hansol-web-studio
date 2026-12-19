@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>온결 의원 · 내과·통증클리닉·건강검진센터 — 한솔 웹스튜디오 견본 01</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    /* 545개 기업 기준표: medibloc/DESIGN.md
+       + uxui-craft-dictionary (100대 정돈 공식 · 4/8/12/16/24/32/48px 간격 리듬 · 동심원 모서리 · 단추 9표정 · 다크패턴 0건) */
+    :root {
+      --primary: #0066ff;
+      --primary-dark: #004ec4;
+      --primary-soft: #edf4ff;
+      --teal: #0d9488;
+      --teal-soft: #e6f7f5;
+      --danger: #dc2626;
+      --success: #059669;
+      --canvas: #ffffff;
+      --alt-bg: #f4f7fb;
+      --ink: #191f28; /* 순수 검정(#000) 대신 깊이 있는 차콜 먹색 */
+      --body: #3d4656;
+      --muted: #6c7689;
+      --line: #e2e8f0;
+      --footer-bg: #141b29;
+      --r-outer: 16px;
+      --r-inner: 8px; /* 동심원 공식: 바깥(16) - 여백(8) = 안쪽(8) */
+      --r-sm: 6px;
+      --scale: 1;
+    }
+    html.big-text { --scale: 1.14; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--canvas); color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-synthesis: none;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    button, input, select, textarea { font-family: inherit; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* 키보드 초점 명확화 (Button state: Focus) */
+    :focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    /* 단추 공통 손맛 (Pressed scale 0.97 + 터치 44px+) */
+    .pressable {
+      transition: transform .12s ease, background-color .16s ease, border-color .16s ease, box-shadow .16s ease, color .16s ease;
+    }
+    .pressable:active:not(:disabled) { transform: scale(0.97); }
+
+    /* 사진 흐림→선명 등장 (Progressive image + CLS 방지) */
+    .prog-img {
+      filter: blur(8px); opacity: 0.82;
+      transition: filter .45s ease-out, opacity .45s ease-out;
+    }
+    .prog-img.loaded { filter: blur(0); opacity: 1; }
+
+    /* 최상단 읽기 진행선 (Top loading / reading bar) */
+    .top-progress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--teal));
+      z-index: 95; transition: width .12s linear;
+    }
+
+    /* 한솔 공통 상단 바 (팝업 내부 자동 숨김) */
+    .hs-bar {
+      background: #12161f; color: #f4efe6;
+      border-bottom: 1px solid rgba(224,191,126,0.3);
+      padding: 8px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      font-size: 12.5px;
+    }
+    html.in-frame .hs-bar { display: none; }
+    .hs-bar-tag { color: #e0bf7e; font-weight: 700; }
+    .hs-bar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hs-bar-link {
+      display: inline-flex; align-items: center; min-height: 36px; padding: 6px 14px; border-radius: 999px;
+      text-decoration: none; font-size: 12.5px; font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.2); color: #f4efe6; background: rgba(255,255,255,0.05);
+    }
+    .hs-bar-link.gold { background: #e0bf7e; color: #12161f; border-color: #e0bf7e; }
+
+    /* 1층 보조: 정직한 실시간 진료 시계 띠 (가짜 대기시간 제로!) */
+    .util-strip {
+      background: #182235; color: #e8eef8;
+      font-size: calc(13.5px * var(--scale));
+    }
+    .util-inner {
+      max-width: 1200px; margin: 0 auto; padding: 8px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .util-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .clock-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 4px 12px; border-radius: 999px; font-weight: 700; font-size: 12.5px;
+      background: rgba(16,185,129,0.18); border: 1px solid rgba(16,185,129,0.45); color: #6ee7b7;
+    }
+    .clock-pill.lunch { background: rgba(245,158,11,0.2); border-color: rgba(245,158,11,0.5); color: #fde68a; }
+    .clock-pill.closed { background: rgba(148,163,184,0.18); border-color: rgba(148,163,184,0.4); color: #e2e8f0; }
+    .clock-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+
+    .btn-bigfont {
+      border: 1px solid rgba(255,255,255,0.32); background: rgba(255,255,255,0.08);
+      color: #fff; padding: 8px 14px; border-radius: var(--r-sm);
+      font-size: 13px; font-weight: 700; cursor: pointer; min-height: 44px;
+    }
+    html.big-text .btn-bigfont { background: #ffd43b; color: #191f28; border-color: #ffd43b; }
+
+    /* 1층: 고정 헤더 + 현재 위치 표시 (Scroll spy) */
+    .clinic-header {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(255,255,255,0.97); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      max-width: 1200px; margin: 0 auto; padding: 12px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .logo-wrap { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; min-height: 44px; }
+    .logo-cross {
+      width: 40px; height: 40px; border-radius: var(--r-inner); background: var(--primary); color: #fff;
+      display: grid; place-items: center; font-weight: 900; font-size: 20px; flex-shrink: 0;
+    }
+    .logo-text strong { display: block; font-size: calc(19px * var(--scale)); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+    .logo-text span { font-size: calc(12.5px * var(--scale)); color: var(--muted); font-weight: 500; }
+
+    .gnb { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .gnb a {
+      text-decoration: none; color: var(--body);
+      padding: 10px 12px; min-height: 44px; display: inline-flex; align-items: center;
+      border-radius: var(--r-sm); font-size: calc(14.5px * var(--scale)); font-weight: 600;
+      word-break: keep-all; transition: color .15s, background .15s;
+    }
+    .gnb a:hover { color: var(--primary); background: var(--primary-soft); }
+    .gnb a.current { color: var(--primary); background: var(--primary-soft); font-weight: 800; }
+
+    /* 주연 색 단추는 헤더에 딱 1개 */
+    .btn-head-book {
+      background: var(--primary); color: #fff; text-decoration: none;
+      padding: 0 20px; border-radius: var(--r-inner);
+      font-size: calc(14.5px * var(--scale)); font-weight: 700; min-height: 44px;
+      display: inline-flex; align-items: center; word-break: keep-all;
+    }
+    .btn-head-book:hover { background: var(--primary-dark); }
+
+    /* 전면 배너 (주연 1개 원칙 + 과밀 제거) */
+    .hero-banner { position: relative; background: #10192b; color: #ffffff; overflow: hidden; }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(90deg, rgba(16,25,43,0.90) 0%, rgba(16,25,43,0.68) 52%, rgba(16,25,43,0.24) 100%),
+        url('../assets/samples-v2/hs01-clinic-hero.jpg') center / cover no-repeat;
+    }
+    .hero-inner {
+      position: relative; z-index: 2;
+      max-width: 1200px; margin: 0 auto;
+      padding: 64px 24px 96px;
+    }
+    .hero-cert {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.24);
+      font-size: calc(13px * var(--scale)); font-weight: 600; margin-bottom: 16px;
+    }
+    .hero-inner h1 {
+      margin: 0 0 16px; max-width: 680px;
+      font-size: clamp(28px, 4vw, 46px); font-weight: 800;
+      line-height: 1.33; letter-spacing: -0.025em; word-break: keep-all;
+    }
+    .hero-inner p {
+      margin: 0 0 24px; max-width: 580px;
+      font-size: calc(16px * var(--scale)); line-height: 1.68;
+      color: rgba(255,255,255,0.88); word-break: keep-all;
+    }
+    .hero-cta-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .btn-hero-main {
+      background: var(--primary); color: #fff; text-decoration: none;
+      padding: 0 24px; min-height: 52px; border-radius: var(--r-inner);
+      display: inline-flex; align-items: center; font-size: calc(16px * var(--scale)); font-weight: 700;
+    }
+    .btn-hero-main:hover { background: var(--primary-dark); }
+    .btn-hero-sub {
+      background: rgba(255,255,255,0.12); color: #fff; text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.32);
+      padding: 0 20px; min-height: 52px; border-radius: var(--r-inner);
+      display: inline-flex; align-items: center; font-size: calc(15.5px * var(--scale)); font-weight: 600;
+    }
+
+    /* 배너 하단 오버랩 3대 안심 카드 (한 겹 카드만, 넓고 옅은 그림자 1종) */
+    .quick-overlap {
+      position: relative; z-index: 5;
+      max-width: 1200px; margin: -48px auto 0; padding: 0 24px;
+    }
+    .quick-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .cushion-card {
+      background: #ffffff; border: 1px solid var(--line);
+      border-radius: var(--r-outer); padding: 24px;
+      box-shadow: 0 12px 32px rgba(25, 31, 40, 0.07);
+      text-decoration: none; color: inherit;
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+    }
+    .cushion-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .cushion-card small { display: block; font-size: calc(13px * var(--scale)); font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+    .cushion-card strong { display: block; font-size: calc(18.5px * var(--scale)); font-weight: 800; margin-bottom: 6px; word-break: keep-all; }
+    .cushion-card span { font-size: calc(14px * var(--scale)); color: var(--muted); word-break: keep-all; }
+    .cushion-icon {
+      width: 44px; height: 44px; border-radius: var(--r-inner); background: var(--primary-soft);
+      color: var(--primary); display: grid; place-items: center; font-size: 19px; font-weight: 800; flex-shrink: 0;
+    }
+
+    /* 공통 섹션 리듬 (48 / 64px, 선 대신 연한 배경색 교차로 구역 분리) */
+    .sec { padding: 64px 24px; }
+    .sec.alt { background: var(--alt-bg); }
+    .sec-inner { max-width: 1200px; margin: 0 auto; }
+    .sec-head { margin-bottom: 32px; }
+    .sec-eyebrow { font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; color: var(--primary); margin-bottom: 8px; }
+    .sec-head h2 {
+      margin: 0 0 8px; font-size: clamp(24px, 3vw, 32px); font-weight: 700;
+      line-height: 1.35; letter-spacing: -0.02em; word-break: keep-all;
+    }
+    .sec-head p { margin: 0; max-width: 680px; font-size: calc(16px * var(--scale)); color: var(--muted); word-break: keep-all; }
+
+    /* 의료진 2인 협진 프로필 (동심원 모서리: 바깥 16px - 여백 8px = 안쪽 8px, 상자 안 테두리 겹침 제거) */
+    .doc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .doc-card {
+      background: var(--alt-bg); border-radius: var(--r-outer);
+      padding: 8px; display: grid; grid-template-columns: 216px minmax(0, 1fr); gap: 8px;
+    }
+    .doc-photo { border-radius: var(--r-inner); overflow: hidden; background: #e8eef6; }
+    .doc-photo img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 3 / 4; }
+    .doc-info { background: #ffffff; border-radius: var(--r-inner); padding: 24px; display: flex; flex-direction: column; }
+    .doc-role {
+      display: inline-block; align-self: flex-start;
+      padding: 4px 10px; border-radius: var(--r-sm); background: var(--primary-soft);
+      color: var(--primary); font-size: 12.5px; font-weight: 700; margin-bottom: 8px;
+    }
+    .doc-info h3 { margin: 0 0 12px; font-size: calc(22px * var(--scale)); font-weight: 700; }
+    .doc-info h3 span { font-size: calc(14px * var(--scale)); font-weight: 500; color: var(--muted); margin-left: 6px; }
+    .doc-quote {
+      margin: 0 0 16px; padding: 12px 16px; background: var(--alt-bg);
+      border-radius: var(--r-inner); font-size: calc(14.5px * var(--scale));
+      color: var(--body); font-weight: 600; word-break: keep-all; text-align: left;
+    }
+    .doc-career { margin: 0 0 16px; padding-left: 18px; font-size: calc(14.5px * var(--scale)); color: var(--body); line-height: 1.65; }
+    .doc-tags { margin-top: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+    .doc-tags span {
+      padding: 4px 10px; border-radius: var(--r-sm); background: var(--alt-bg);
+      font-size: 12.5px; font-weight: 600; color: var(--body);
+    }
+
+    /* 빠른 증상 알약 길잡이 (Quick symptom chips — 다니 제안) */
+    .symptom-finder {
+      background: #ffffff; border-radius: var(--r-outer); padding: 24px;
+      margin-bottom: 24px; box-shadow: 0 8px 24px rgba(25,31,40,0.04);
+    }
+    .symptom-finder strong { display: block; font-size: calc(16px * var(--scale)); margin-bottom: 12px; color: var(--ink); }
+    .symptom-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+    .sym-chip {
+      border: 1px solid var(--line); background: var(--alt-bg); color: var(--body);
+      padding: 10px 16px; min-height: 44px; border-radius: 999px;
+      font-size: calc(14.5px * var(--scale)); font-weight: 600; cursor: pointer; word-break: keep-all;
+    }
+    .sym-chip:hover { border-color: var(--primary); color: var(--primary); background: #fff; }
+    .sym-chip.selected { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 700; }
+
+    /* 4대 중점 클리닉 (불필요한 상단 분류 탭 완전 제거 + 한눈에 4카드 노출) */
+    .center-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+
+    /* 체감 신기능 ①: 3초 스마트 예진 · 금식 · 실손 도우미 (147 부품 #28~32) */
+    .ai-triage-card {
+      background: #ffffff; border: 1.5px solid #cfe0ff; border-radius: var(--r-outer);
+      padding: 24px; margin-bottom: 24px;
+      box-shadow: 0 12px 32px rgba(0, 102, 255, 0.07);
+    }
+    .ai-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .ai-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 12px; border-radius: 999px; background: var(--primary-soft);
+      color: var(--primary); font-size: 13px; font-weight: 800;
+    }
+    .ai-badge-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); animation: pulseDot 1.6s infinite; }
+    @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.8); } }
+    .ai-prompts { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .ai-chip {
+      border: 1px solid var(--line); background: var(--alt-bg); color: var(--ink);
+      padding: 10px 15px; min-height: 44px; border-radius: 999px;
+      font-size: calc(14px * var(--scale)); font-weight: 600; cursor: pointer; word-break: keep-all;
+    }
+    .ai-chip:hover { border-color: var(--primary); color: var(--primary); background: #fff; }
+    .ai-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 700; }
+
+    .ai-ask-row { display: flex; gap: 8px; margin-bottom: 16px; }
+    .ai-ask-row input {
+      flex: 1; min-width: 0; padding: 11px 14px; border: 1.5px solid #cbd5e1;
+      border-radius: var(--r-inner); font-size: 16px; min-height: 46px;
+    }
+    .ai-ask-row button {
+      background: var(--ink); color: #fff; border: 0; border-radius: var(--r-inner);
+      padding: 0 18px; min-height: 46px; font-size: 14.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+
+    .ai-answer-box {
+      background: var(--alt-bg); border-radius: var(--r-inner); padding: 18px 20px;
+      border-left: 4px solid var(--primary);
+    }
+    .ai-thinking {
+      display: none; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 600; color: var(--primary);
+    }
+    .ai-thinking.show { display: inline-flex; }
+    .think-dots i {
+      display: inline-block; width: 6px; height: 6px; margin: 0 2px; border-radius: 50%;
+      background: var(--primary); animation: bounceDot 1s infinite ease-in-out;
+    }
+    .think-dots i:nth-child(2) { animation-delay: 0.16s; }
+    .think-dots i:nth-child(3) { animation-delay: 0.32s; }
+    @keyframes bounceDot { 0%, 80%, 100% { transform: translateY(0); opacity: 0.4; } 40% { transform: translateY(-5px); opacity: 1; } }
+
+    .ai-stream-text {
+      margin: 0; font-size: calc(15.5px * var(--scale)); line-height: 1.7; color: var(--ink);
+      font-weight: 500; word-break: keep-all; min-height: 26px;
+    }
+    .ai-cite-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+      margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line);
+    }
+    .ai-cite-item { background: #ffffff; border-radius: var(--r-sm); padding: 10px 12px; }
+    .ai-cite-item small { display: block; font-size: 12px; color: var(--muted); margin-bottom: 2px; }
+    .ai-cite-item strong { font-size: 14px; color: var(--ink); word-break: keep-all; }
+    .ai-foot-act { margin-top: 14px; display: flex; justify-content: flex-end; }
+    .btn-ai-book {
+      background: var(--primary); color: #fff; border: 0; border-radius: var(--r-inner);
+      padding: 10px 18px; min-height: 44px; font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+
+    /* 체감 신기능 ②: 오른쪽 아래 플로팅 빠른 예약 단추(FAB) & 슬라이드 예약 서랍(Drawer) */
+    .fab-quick {
+      position: fixed; right: 24px; bottom: 28px; z-index: 80;
+      background: var(--primary); color: #fff; border: 0; border-radius: 999px;
+      padding: 0 22px; height: 54px; font-size: 15px; font-weight: 800;
+      display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+      box-shadow: 0 14px 32px rgba(0, 102, 255, 0.34);
+    }
+    .fab-quick:hover { background: var(--primary-dark); }
+
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(3px); z-index: 130; opacity: 0; pointer-events: none;
+      transition: opacity .22s ease;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .quick-drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; width: min(440px, 100vw);
+      background: #ffffff; z-index: 135;
+      transform: translateX(102%); transition: transform .26s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex; flex-direction: column; box-shadow: -16px 0 44px rgba(15,23,42,0.18);
+    }
+    .quick-drawer.open { transform: translateX(0); }
+    .qd-head {
+      padding: 18px 22px; border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .qd-head strong { font-size: 18px; font-weight: 800; }
+    .qd-close {
+      width: 44px; height: 44px; border: 1px solid var(--line); border-radius: var(--r-inner);
+      background: #fff; font-size: 18px; cursor: pointer;
+    }
+    .qd-body { padding: 20px 22px; overflow-y: auto; flex: 1; }
+    .qd-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+    .qd-chip {
+      border: 1px solid var(--line); background: var(--alt-bg); color: var(--body);
+      padding: 8px 12px; min-height: 40px; border-radius: var(--r-inner);
+      font-size: 13.5px; font-weight: 600; cursor: pointer;
+    }
+    .qd-chip.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); font-weight: 700; }
+    .center-card {
+      background: #fff; border-radius: var(--r-outer); padding: 24px;
+      display: flex; flex-direction: column; border: 2px solid transparent;
+      transition: border-color .2s, transform .2s;
+    }
+    .center-card.highlighted { border-color: var(--primary); box-shadow: 0 12px 28px rgba(0,102,255,0.12); }
+    .center-num { font-size: 12px; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
+    .center-card h3 { margin: 0 0 8px; font-size: calc(18px * var(--scale)); line-height: 1.35; word-break: keep-all; }
+    .center-card p { margin: 0 0 16px; font-size: calc(14.5px * var(--scale)); color: var(--muted); word-break: keep-all; }
+    .center-items { margin: auto 0 16px; padding: 12px 0 0; border-top: 1px solid var(--alt-bg); list-style: none; font-size: calc(14px * var(--scale)); color: var(--body); }
+    .center-items li { padding: 4px 0; }
+    .center-items li::before { content: "• "; color: var(--primary); font-weight: 700; }
+    .btn-pick-center {
+      width: 100%; min-height: 44px; border: 1px solid var(--line); background: var(--alt-bg);
+      color: var(--ink); border-radius: var(--r-inner); font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+    .btn-pick-center:hover { border-color: var(--primary); color: var(--primary); background: #fff; }
+
+    /* 원내 시설 갤러리 (동심원 모서리 바깥 16px - 여백 8px = 안쪽 8px + 4:3 비율 통일) */
+    .room-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .room-card {
+      background: var(--alt-bg); border-radius: var(--r-outer); padding: 8px;
+    }
+    .room-thumb { border-radius: var(--r-inner); overflow: hidden; aspect-ratio: 4 / 3; background: #e5ebf3; }
+    .room-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .room-body { padding: 16px 12px 12px; }
+    .room-body small { display: block; font-size: 12px; font-weight: 700; color: var(--teal); margin-bottom: 4px; }
+    .room-body h3 { margin: 0 0 8px; font-size: calc(18px * var(--scale)); word-break: keep-all; }
+    .room-body p { margin: 0; font-size: calc(14.5px * var(--scale)); color: var(--muted); word-break: keep-all; }
+
+    /* 진료시간표 & 비급여 원장 (tabular-nums 일렬 숫자 정렬) */
+    .ledger-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 24px; }
+    .ledger-box { background: #fff; border-radius: var(--r-outer); padding: 28px; }
+    .ledger-box h3 { margin: 0 0 8px; font-size: calc(20px * var(--scale)); font-weight: 700; }
+    .ledger-sub { margin: 0 0 16px; font-size: calc(14px * var(--scale)); color: var(--muted); }
+    .tbl { width: 100%; border-collapse: collapse; font-size: calc(15px * var(--scale)); font-variant-numeric: tabular-nums; }
+    .tbl th, .tbl td { padding: 12px 10px; border-bottom: 1px solid var(--alt-bg); text-align: left; }
+    .tbl thead th { background: var(--alt-bg); color: var(--ink); font-weight: 700; font-size: 13.5px; }
+    .tbl td.right, .tbl th.right { text-align: right; }
+    .night-chip {
+      display: inline-block; padding: 2px 8px; border-radius: var(--r-sm);
+      background: var(--primary-soft); color: var(--primary); font-size: 12px; font-weight: 700; margin-left: 6px;
+    }
+
+    /* 치료 후기(왼쪽 정렬 준수) + FAQ */
+    .trust-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+    .rev-stack { display: flex; flex-direction: column; gap: 16px; }
+    .rev-item { background: var(--alt-bg); border-radius: var(--r-outer); padding: 20px 24px; text-align: left; }
+    .rev-top { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 8px; font-size: 13.5px; font-weight: 700; color: var(--primary); }
+    .rev-item p { margin: 0; font-size: calc(15px * var(--scale)); color: var(--body); word-break: keep-all; }
+
+    .faq-stack { border-top: 2px solid var(--ink); }
+    .faq-row { border-bottom: 1px solid var(--line); background: #fff; }
+    .faq-q {
+      width: 100%; border: 0; background: transparent; padding: 16px 12px; min-height: 52px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      font-size: calc(15.5px * var(--scale)); font-weight: 700; color: var(--ink);
+      cursor: pointer; text-align: left; word-break: keep-all;
+    }
+    .faq-a {
+      display: none; padding: 0 12px 16px;
+      font-size: calc(14.5px * var(--scale)); color: var(--body); word-break: keep-all; text-align: left;
+    }
+    .faq-row.open .faq-a { display: block; }
+    .faq-row.open .faq-arrow { transform: rotate(180deg); color: var(--primary); }
+
+    /* 오시는 길 + 드롭다운 없는 30초 진료 예약 (50번 펼친 선택지 + Inline error + Button 9 states) */
+    .book-split { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 24px; align-items: start; }
+    .map-card { background: #fff; border-radius: var(--r-outer); padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+    .map-svg-box { border-radius: var(--r-inner); overflow: hidden; background: #eef3f9; }
+    .loc-list { margin: 0; padding: 0; list-style: none; font-size: calc(14.5px * var(--scale)); }
+    .loc-list li { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--alt-bg); }
+    .loc-list li:last-child { border-bottom: 0; }
+    .loc-list strong { min-width: 78px; color: var(--ink); flex-shrink: 0; }
+    .loc-list span { color: var(--body); word-break: keep-all; }
+
+    .book-form-card { background: #fff; border-radius: var(--r-outer); padding: 28px; box-shadow: 0 12px 32px rgba(25,31,40,0.06); }
+    .form-head-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+    .book-form-card h3 { margin: 0; font-size: calc(22px * var(--scale)); font-weight: 700; }
+    .btn-clear-draft {
+      border: 0; background: transparent; color: var(--muted); font-size: 13px; font-weight: 600;
+      text-decoration: underline; cursor: pointer; min-height: 44px; padding: 0 8px;
+    }
+    .btn-clear-draft:hover { color: var(--danger); }
+    .book-lead { margin: 0 0 20px; font-size: calc(14.5px * var(--scale)); color: var(--muted); }
+
+    .f-group { margin-bottom: 20px; }
+    .f-label { display: block; font-size: calc(14.5px * var(--scale)); font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+    .f-label em { font-style: normal; color: var(--primary); font-size: 13px; margin-left: 4px; }
+    .f-label small { font-weight: 500; color: var(--muted); margin-left: 6px; }
+
+    /* 2~4개 보기는 드롭다운 대신 펼쳐 배치! */
+    .radio-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .r-card {
+      border: 1px solid var(--line); background: var(--alt-bg); color: var(--ink);
+      border-radius: var(--r-inner); padding: 12px 14px; min-height: 48px;
+      text-align: left; cursor: pointer; display: flex; align-items: center; gap: 10px;
+      font-size: calc(14.5px * var(--scale)); font-weight: 600; word-break: keep-all;
+    }
+    .r-dot {
+      width: 18px; height: 18px; border-radius: 50%; border: 2px solid #94a3b8;
+      flex-shrink: 0; display: grid; place-items: center;
+    }
+    .r-dot::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: transparent; }
+    .r-card.selected { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-dark); font-weight: 700; }
+    .r-card.selected .r-dot { border-color: var(--primary); }
+    .r-card.selected .r-dot::after { background: var(--primary); }
+
+    .quick-date-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .q-chip {
+      border: 1px solid var(--line); background: #fff; color: var(--body);
+      padding: 8px 14px; min-height: 44px; border-radius: 999px;
+      font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+    .q-chip.selected { background: var(--ink); color: #fff; border-color: var(--ink); font-weight: 700; }
+
+    .slot-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .t-slot {
+      border: 1px solid var(--line); background: #fff; color: var(--body);
+      padding: 10px 12px; min-height: 44px; border-radius: var(--r-inner);
+      font-size: 14px; font-weight: 600; cursor: pointer; font-variant-numeric: tabular-nums;
+    }
+    .t-slot.selected { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-dark); font-weight: 700; }
+
+    .f-2col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .f-field input, .f-field textarea {
+      width: 100%; padding: 12px 14px; border: 1.5px solid #cbd5e1; border-radius: var(--r-inner);
+      font-size: 16px; color: var(--ink); background: #fff; min-height: 48px;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .f-field input:focus, .f-field textarea:focus {
+      border-color: var(--primary); box-shadow: 0 0 0 3px rgba(0,102,255,0.12); outline: none;
+    }
+    .f-field.has-error input { border-color: var(--danger); background: #fef2f2; }
+    .inline-err {
+      display: none; margin-top: 6px; font-size: 13px; font-weight: 600; color: var(--danger);
+    }
+    .f-field.has-error .inline-err { display: block; }
+    .f-field textarea { min-height: 76px; resize: vertical; }
+
+    /* 단추 9가지 상태: Default / Hover / Pressed / Loading / Success */
+    .btn-submit {
+      width: 100%; min-height: 54px;
+      background: var(--primary); color: #fff; border: 0; border-radius: var(--r-inner);
+      font-size: 16.5px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    }
+    .btn-submit:hover:not(:disabled) { background: var(--primary-dark); }
+    .btn-submit:disabled { opacity: 0.85; cursor: wait; }
+    .btn-submit.is-success { background: var(--success); cursor: default; }
+    .spinner {
+      width: 18px; height: 18px; border: 2.5px solid rgba(255,255,255,0.35);
+      border-top-color: #fff; border-radius: 50%; animation: spin .7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* 의료기관 정식 푸터 */
+    .med-footer {
+      background: var(--footer-bg); color: #9aa5b8;
+      padding: 40px 24px calc(48px + env(safe-area-inset-bottom, 0px));
+      font-size: 13.5px; line-height: 1.7;
+    }
+    .footer-inner { max-width: 1200px; margin: 0 auto; }
+    .footer-links {
+      display: flex; gap: 16px; flex-wrap: wrap; padding-bottom: 16px; margin-bottom: 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.1); color: #dce4f2; font-weight: 600;
+    }
+    .footer-biz strong { color: #ffffff; font-size: 15px; display: block; margin-bottom: 6px; }
+
+    /* 3층: 모바일 엄지 영역 단일 하단 고정 예약 바 (56px, 중복 층 없음) */
+    .mob-bottom-cta { display: none; }
+
+    /* 4층: 가벼운 완료 토스트 (2.4초) & 되돌리기 스낵바 (4초) 분리 */
+    .toast {
+      position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%) translateY(16px);
+      background: #191f28; color: #fff; padding: 12px 20px; border-radius: 999px;
+      font-size: 14px; font-weight: 600; opacity: 0; pointer-events: none;
+      transition: opacity .2s, transform .2s; z-index: 120; max-width: 92vw; text-align: center;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.22);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .snackbar {
+      position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%) translateY(16px);
+      background: #191f28; color: #fff; padding: 10px 16px 10px 20px; border-radius: var(--r-inner);
+      display: flex; align-items: center; gap: 16px; font-size: 14px; font-weight: 600;
+      opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 125;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.28); max-width: 92vw;
+    }
+    .snackbar.show { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+    .btn-undo {
+      border: 0; background: rgba(255,255,255,0.14); color: #60a5fa;
+      padding: 8px 14px; min-height: 36px; border-radius: var(--r-sm);
+      font-size: 13.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+
+    @media (max-width: 980px) {
+      .quick-grid, .doc-grid, .room-grid, .ledger-split, .trust-split, .book-split { grid-template-columns: 1fr; }
+      .center-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .quick-overlap { margin-top: -24px; }
+    }
+    @media (max-width: 720px) {
+      .doc-card { grid-template-columns: 1fr; }
+      .doc-photo img { max-height: 300px; object-position: top center; }
+      .center-grid, .radio-cards, .slot-grid, .f-2col { grid-template-columns: 1fr; }
+      .hero-inner { padding: 40px 16px 56px; }
+      .sec { padding: 48px 16px; }
+      .quick-overlap, .header-inner, .util-inner { padding-left: 16px; padding-right: 16px; }
+      .btn-head-book { display: none; }
+      .gnb { gap: 2px; }
+      .gnb a { padding: 8px 10px; font-size: 13.5px; }
+      .med-footer { padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
+      .fab-quick { display: none; }
+      .ai-cite-grid, .ai-ask-row { grid-template-columns: 1fr; flex-direction: column; }
+      .quick-drawer {
+        top: auto; left: 0; right: 0; bottom: 0; width: 100%; max-height: 88dvh;
+        border-radius: 20px 20px 0 0; transform: translateY(104%);
+      }
+      .quick-drawer.open { transform: translateY(0); }
+      .mob-bottom-cta {
+        display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px;
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 75;
+        background: rgba(255,255,255,0.98); border-top: 1px solid var(--line);
+        padding: 8px 16px calc(8px + env(safe-area-inset-bottom, 0px));
+      }
+      .mob-tel-btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-height: 48px; border: 1px solid var(--line); border-radius: var(--r-inner);
+        background: #fff; color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 700;
+      }
+      .mob-book-btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-height: 48px; border-radius: var(--r-inner);
+        background: var(--primary); color: #fff; text-decoration: none; font-size: 15.5px; font-weight: 700;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-progress" id="topProgress" aria-hidden="true"></div>
+
+  <div class="hs-bar">
+    <span class="hs-bar-tag">한솔 웹스튜디오 견본 01 · 병원·의원 정통 클리닉형</span>
+    <div class="hs-bar-actions">
+      <a class="hs-bar-link pressable" href="../index.html#works">← 한솔로 돌아가기</a>
+      <a class="hs-bar-link gold pressable" href="../index.html#quote">이 구성 견적에 담기 →</a>
+    </div>
+  </div>
+
+  <!-- 정직한 실시간 한국 시간 기준 진료 상태 띠 -->
+  <div class="util-strip">
+    <div class="util-inner">
+      <div class="util-left">
+        <span class="clock-pill" id="clinicClockPill"><i class="clock-dot"></i><span id="clinicClockText">진료 시간 확인 중</span></span>
+        <span class="num">평일 09:00~18:30 · 화요일 야간 20:00 · 토요일 14:00까지</span>
+      </div>
+      <div>
+        <button type="button" class="btn-bigfont pressable" id="bigFontBtn" onclick="toggleBigFont()">가+ 큰글씨 켜기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1층: 고정 헤더 -->
+  <header class="clinic-header">
+    <div class="header-inner">
+      <a class="logo-wrap" href="#top">
+        <span class="logo-cross">+</span>
+        <span class="logo-text">
+          <strong>온결 의원</strong>
+          <span>내과 · 마취통증의학과 · 건강검진센터</span>
+        </span>
+      </a>
+      <nav class="gnb" id="mainGnb" aria-label="주요 메뉴">
+        <a href="#doctors" data-sec="doctors">의료진 소개</a>
+        <a href="#centers" data-sec="centers">증상·클리닉</a>
+        <a href="#facilities" data-sec="facilities">원내 시설</a>
+        <a href="#schedule" data-sec="schedule">시간표·비급여</a>
+        <a href="#faq" data-sec="faq">후기·질문</a>
+        <a href="#booking" data-sec="booking">예약·약도</a>
+      </nav>
+      <button type="button" class="btn-head-book pressable" style="border:0;cursor:pointer;" onclick="openQuickDrawer()">⚡ 빠른 당일 예약</button>
+    </div>
+  </header>
+
+  <!-- 전면 배너 (주연 행동 단추 1개 원칙 준수) -->
+  <section class="hero-banner" id="top">
+    <div class="hero-bg" role="img" aria-label="햇살이 스미는 온결 의원 대기 라운지와 접수처"></div>
+    <div class="hero-inner">
+      <div class="hero-cert">대학병원 출신 전문의 2인 협진 · 당일 초음파·혈액 결과 안내</div>
+      <h1>아픈 곳의 원인을 쉬운 말로<br />끝까지 설명하는 동네 주치의</h1>
+      <p>
+        꼭 필요한 검사만 정직하게 권합니다. 혈압·당뇨·소화기 내과부터 비수술 목·허리·관절 통증 치료까지 한 층에서 편안하게 진료받으세요.
+      </p>
+      <div class="hero-cta-row">
+        <button type="button" class="btn-hero-main pressable" style="border:0;cursor:pointer;" onclick="openQuickDrawer()">⚡ 10초 빠른 당일 예약</button>
+        <a class="btn-hero-sub pressable" href="#centers">3초 스마트 증상·금식 문진하기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 오버랩 3대 안심 카드 (가짜 대기 수치 제거 → 정직한 요일·주차 안내) -->
+  <div class="quick-overlap">
+    <div class="quick-grid">
+      <a class="cushion-card pressable" href="#booking">
+        <div>
+          <small>온라인 사전 예약 · 대표전화</small>
+          <strong class="num">061-000-4428</strong>
+          <span>공인인증서 없이 성함·연락처만으로 간편 접수</span>
+        </div>
+        <span class="cushion-icon" aria-hidden="true">☎</span>
+      </a>
+      <a class="cushion-card pressable" href="#schedule">
+        <div>
+          <small>화요일 20시 야간 · 토요일 연속 진료</small>
+          <strong id="cushionStatusTitle">요일별 진료시간표 보기</strong>
+          <span id="cushionStatusSub">직장인 퇴근 후 · 토요일 점심 없이 14시까지</span>
+        </div>
+        <span class="cushion-icon" aria-hidden="true">🕒</span>
+      </a>
+      <a class="cushion-card pressable" href="#booking">
+        <div>
+          <small>산정역 2번 출구 도보 2분</small>
+          <strong>오시는 길 · 무료 주차</strong>
+          <span>지하 1~2층 자주식 주차 2시간 무료 · 휠체어 진입</span>
+        </div>
+        <span class="cushion-icon" aria-hidden="true">📍</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- 2. 전문의 2인 프로필 -->
+  <section class="sec" id="doctors">
+    <div class="sec-inner">
+      <div class="sec-head">
+        <div class="sec-eyebrow">MEDICAL DIRECTORS</div>
+        <h2>대표원장 2인 전담 협진 의료진</h2>
+        <p>대리 진료 없이 첫 상담부터 경과 확인까지 전문의가 직접 눈높이에 맞춰 설명합니다.</p>
+      </div>
+      <div class="doc-grid">
+        <article class="doc-card">
+          <div class="doc-photo">
+            <img class="prog-img" src="../assets/samples-v2/hs01-doc-kim.jpg" alt="김도윤 내과 대표원장 프로필 사진"  loading="lazy" decoding="async" />
+          </div>
+          <div class="doc-info">
+            <span class="doc-role">내과 · 건강검진센터장</span>
+            <h3>김도윤 대표원장 <span>내과 전문의</span></h3>
+            <p class="doc-quote">“어려운 의학 용어 대신, 가족에게 설명하듯 검사 화면을 함께 보며 차근차근 짚어드립니다.”</p>
+            <ul class="doc-career">
+              <li>서울 소재 대학병원 소화기·내분비내과 임상강사 역임</li>
+              <li>대한내과학회 정회원 · 내과 전문의</li>
+              <li>대한임상초음파학회 복부·갑상선 초음파 인증의</li>
+              <li>노인만성질환(고혈압·당뇨·고지혈증) 통합관리 연구회원</li>
+            </ul>
+            <div class="doc-tags">
+              <span>고혈압·당뇨</span><span>복부·갑상선 초음파</span><span>국가건강검진</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="doc-card">
+          <div class="doc-photo">
+            <img class="prog-img" src="../assets/samples-v2/hs01-doc-lee.jpg" alt="이서연 마취통증의학과 원장 프로필 사진"  loading="lazy" decoding="async" />
+          </div>
+          <div class="doc-info">
+            <span class="doc-role">척추·관절 비수술 통증센터장</span>
+            <h3>이서연 원장 <span>마취통증의학과 전문의</span></h3>
+            <p class="doc-quote">“수술이 두려운 통증일수록 정확한 원인을 찾아 부담 없는 비수술 치료부터 시작합니다.”</p>
+            <ul class="doc-career">
+              <li>대학병원 마취통증의학과 외래교수 역임</li>
+              <li>대한통증학회 정회원 및 중재적 통증치료 고위자과정 수료</li>
+              <li>대한근골격계초음파학회 정밀 유도 주사치료 전담</li>
+              <li>목·허리 디스크, 오십견, 회전근개 손상 비수술 재활 클리닉</li>
+            </ul>
+            <div class="doc-tags">
+              <span>초음파 신경차단술</span><span>1:1 도수재활</span><span>체외충격파</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 3초 스마트 예진 도우미 & 4대 중점 클리닉 (중복 탭 완전 제거!) -->
+  <section class="sec alt" id="centers">
+    <div class="sec-inner">
+      <div class="sec-head">
+        <div class="sec-eyebrow">SMART TRIAGE &amp; 4 SPECIALIZED CLINICS</div>
+        <h2>3초 스마트 예진 도우미 &amp; 4대 중점 클리닉</h2>
+        <p>방문 전 궁금한 증상이나 금식·서류 질문을 누르면 원장단 진료 기준에 맞춰 담당 과와 준비 사항을 즉시 짚어드립니다.</p>
+      </div>
+
+      <!-- 체감 신기능 ①: 3초 스마트 예진 도우미 (유지비 0원 원내 기준 실시간 타이핑 + 근거 카드) -->
+      <div class="ai-triage-card">
+        <div class="ai-head">
+          <span class="ai-badge"><i class="ai-badge-dot"></i>온결 3초 스마트 예진 · 방문 안내 도우미</span>
+          <span style="font-size:13px; color:var(--muted);">질문 알약을 누르거나 증상을 직접 적어보세요</span>
+        </div>
+        <div class="ai-prompts" role="group" aria-label="자주 묻는 예진 질문">
+          <button type="button" class="ai-chip active pressable" onclick="askAiPreset(this, 'shoulder')">팔을 들 때 오른쪽 어깨·목이 찌릿해요</button>
+          <button type="button" class="ai-chip pressable" onclick="askAiPreset(this, 'fasting')">당일 복부초음파 받으려면 금식해야 하나요?</button>
+          <button type="button" class="ai-chip pressable" onclick="askAiPreset(this, 'insure')">도수치료 후 실손보험 서류 바로 나오나요?</button>
+          <button type="button" class="ai-chip pressable" onclick="askAiPreset(this, 'bp')">타 병원 혈압·당뇨약 이어서 처방되나요?</button>
+        </div>
+        <div class="ai-ask-row">
+          <input id="aiCustomInput" type="text" placeholder="예: 계단 내려갈 때 무릎이 시큰거려요 / 몸살 수액 얼마나 걸리나요?" onkeydown="if(event.key==='Enter'){event.preventDefault(); askAiCustom();}" />
+          <button type="button" class="pressable" onclick="askAiCustom()">예진 확인하기</button>
+        </div>
+
+        <div class="ai-answer-box">
+          <div class="ai-thinking" id="aiThinking">
+            <span>온결 진료 기준을 확인하고 있어요</span>
+            <span class="think-dots"><i></i><i></i><i></i></span>
+          </div>
+          <p class="ai-stream-text" id="aiStreamText">오십견이나 회전근개 힘줄 염증 가능성이 높습니다. 방사선 부담 없는 정밀 관절 초음파로 힘줄 상태를 당일 확인한 뒤, 상태에 맞춰 초음파 유도 주사나 1:1 도수재활로 비수술 치료를 진행합니다.</p>
+          <div class="ai-cite-grid" id="aiCiteGrid">
+            <div class="ai-cite-item"><small>추천 담당 클리닉</small><strong id="citeDept">척추·관절 통증클리닉 (이서연 원장)</strong></div>
+            <div class="ai-cite-item"><small>방문 전 준비·금식</small><strong id="citePrep">식사 무관 · 편한 복장 방문</strong></div>
+            <div class="ai-cite-item"><small>예상 진료·검사 시간</small><strong id="citeTime" class="num">약 25 ~ 35분 소요</strong></div>
+          </div>
+          <div class="ai-foot-act">
+            <button type="button" class="btn-ai-book pressable" id="aiBookBtn" onclick="openQuickDrawerWithAi()">이 안내대로 빠른 당일 예약 열기 →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="center-grid" id="centerGrid">
+        <article class="center-card" data-cat="im">
+          <div class="center-num">CLINIC 01 · 김도윤 원장</div>
+          <h3>만성질환 · 소화기·호흡기</h3>
+          <p>혈압·혈당·콜레스테롤 수치 변화표를 매달 기록해 합병증을 체계적으로 예방합니다.</p>
+          <ul class="center-items">
+            <li>고혈압·당뇨·고지혈증 맞춤 처방</li>
+            <li>역류성식도염·만성위염·장염</li>
+            <li>독감·대상포진·폐렴구균 예방접종</li>
+          </ul>
+          <button type="button" class="btn-pick-center pressable" onclick="jumpWithCenter('내과 · 만성질환 (김도윤 원장)')">내과 진료 예약 담기 →</button>
+        </article>
+        <article class="center-card" data-cat="pain">
+          <div class="center-num">CLINIC 02 · 이서연 원장</div>
+          <h3>비수술 목·허리·관절 통증</h3>
+          <p>고해상도 초음파로 염증 부위를 실시간 확인하며 안전하게 통증을 가라앉힙니다.</p>
+          <ul class="center-items">
+            <li>일자목·목/허리 디스크 신경치료</li>
+            <li>오십견·석회성건염 체외충격파</li>
+            <li>무릎 퇴행성 관절염 연골주사</li>
+          </ul>
+          <button type="button" class="btn-pick-center pressable" onclick="jumpWithCenter('척추·관절 통증클리닉 (이서연 원장)')">통증 진료 예약 담기 →</button>
+        </article>
+        <article class="center-card" data-cat="exam">
+          <div class="center-num">CLINIC 03 · 당일 판독</div>
+          <h3>당일 초음파 · 공단 건강검진</h3>
+          <p>기다림이 긴 상급병원 대신 내원 당일 정밀 초음파와 혈액검사를 진행하고 바로 설명해 드립니다.</p>
+          <ul class="center-items">
+            <li>간·담낭·췌장·신장 복부초음파</li>
+            <li>갑상선 결절·경동맥 혈관 초음파</li>
+            <li>국민건강보험 일반·생애전환기 검진</li>
+          </ul>
+          <button type="button" class="btn-pick-center pressable" onclick="jumpWithCenter('당일 초음파 · 건강검진')">초음파·검진 예약 담기 →</button>
+        </article>
+        <article class="center-card" data-cat="iv">
+          <div class="center-num">CLINIC 04 · 1인 회복실</div>
+          <h3>맞춤 영양·면역 회복 수액</h3>
+          <p>문진과 컨디션 확인 후 꼭 필요한 성분의 수액을 독립 리클라이너 회복실에서 투여합니다.</p>
+          <ul class="center-items">
+            <li>만성피로·간기능 회복 아미노산</li>
+            <li>몸살·대상포진 후 신경회복 수액</li>
+            <li>수험생·직장인 고농도 비타민 케어</li>
+          </ul>
+          <button type="button" class="btn-pick-center pressable" onclick="jumpWithCenter('1인실 맞춤 영양·회복 수액')">1인실 수액 예약 담기 →</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 원내 시설 갤러리 (동심원 모서리 공식 & 4:3 비율 통일) -->
+  <section class="sec" id="facilities">
+    <div class="sec-inner">
+      <div class="sec-head">
+        <div class="sec-eyebrow">CLINIC ENVIRONMENT</div>
+        <h2>깨끗하고 프라이빗한 원내 치료 공간</h2>
+        <p>옆 사람 신경 쓰이지 않는 1인 독립 치료 환경과 철저한 소독 시스템을 유지합니다.</p>
+      </div>
+      <div class="room-grid">
+        <article class="room-card">
+          <div class="room-thumb">
+            <img class="prog-img" src="../assets/samples-v2/hs01-room-therapy.jpg" alt="온결 의원 1인 프라이빗 도수치료실"  loading="lazy" decoding="async" />
+          </div>
+          <div class="room-body">
+            <small>PRIVATE MANUAL THERAPY</small>
+            <h3>1:1 독립 도수·재활치료실</h3>
+            <p>얇은 커튼이 아닌 목재 독립 파티션 공간에서 전담 치료사가 1:1로 체형과 통증을 교정합니다.</p>
+          </div>
+        </article>
+        <article class="room-card">
+          <div class="room-thumb">
+            <img class="prog-img" src="../assets/samples-v2/hs01-room-ultrasound.jpg" alt="온결 의원 정밀 초음파 진단실"  loading="lazy" decoding="async" />
+          </div>
+          <div class="room-body">
+            <small>PRECISION DIAGNOSTICS</small>
+            <h3>고해상도 정밀 초음파 검사실</h3>
+            <p>복부·갑상선·경동맥부터 미세 힘줄 염증까지 방사선 노출 걱정 없이 선명하게 당일 확인합니다.</p>
+          </div>
+        </article>
+        <article class="room-card">
+          <div class="room-thumb">
+            <img class="prog-img" src="../assets/samples-v2/hs01-room-iv.jpg" alt="온결 의원 1인 리클라이너 회복 수액실"  loading="lazy" decoding="async" />
+          </div>
+          <div class="room-body">
+            <small>RECOVERY IV SUITE</small>
+            <h3>호텔식 리클라이너 1인 수액실</h3>
+            <p>은은한 자연광과 편안한 전동 리클라이너 좌석에서 조용히 쉬며 기력을 회복하실 수 있습니다.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 진료시간표 & 비급여 투명 공개 원장 (tabular-nums 일렬 숫자 정렬) -->
+  <section class="sec alt" id="schedule">
+    <div class="sec-inner">
+      <div class="sec-head">
+        <div class="sec-eyebrow">HOURS &amp; TRANSPARENT FEE</div>
+        <h2>요일별 진료시간표 &amp; 주요 비급여 비용 안내</h2>
+        <p>직장인을 위한 화요일 야간진료와 토요일 점심 없는 연속 진료를 운영합니다.</p>
+      </div>
+      <div class="ledger-split">
+        <div class="ledger-box">
+          <h3>요일별 진료 시간</h3>
+          <p class="ledger-sub">접수 마감은 진료 종료 20분 전입니다 · 신분증을 챙겨 주세요</p>
+          <table class="tbl">
+            <thead>
+              <tr><th>요일 구분</th><th>진료 시간</th><th>안내</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>월 · 목 · 금</strong></td><td>09:00 ~ 18:30</td><td>정상 진료</td></tr>
+              <tr><td><strong>화요일</strong> <span class="night-chip">야간</span></td><td>09:00 ~ 20:00</td><td>퇴근 후 야간진료</td></tr>
+              <tr><td><strong>수요일</strong></td><td>09:00 ~ 13:00</td><td>오전 진료만 운영</td></tr>
+              <tr><td><strong>토요일</strong></td><td>09:00 ~ 14:00</td><td>점심시간 없이 연속</td></tr>
+              <tr><td><strong>평일 점심시간</strong></td><td>13:00 ~ 14:00</td><td>토요일은 점심 없음</td></tr>
+              <tr><td><strong>일요일 · 공휴일</strong></td><td>휴 진</td><td>온라인 사전예약 가능</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ledger-box">
+          <h3>주요 비급여 항목 투명 안내 (예시)</h3>
+          <p class="ledger-sub">의료법 제45조에 따라 주요 비급여 금액을 방문 전 투명하게 안내합니다</p>
+          <table class="tbl">
+            <thead>
+              <tr><th>분류</th><th>항목명</th><th class="right">안내 금액</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>이학요법</td><td><strong>1:1 전담 도수치료 (40분)</strong></td><td class="right"><strong>80,000원</strong></td></tr>
+              <tr><td>통증치료</td><td><strong>집중형 체외충격파 (단일부위)</strong></td><td class="right"><strong>60,000원</strong></td></tr>
+              <tr><td>영양수액</td><td><strong>고농도 아미노산·간회복 수액</strong></td><td class="right"><strong>55,000원</strong></td></tr>
+              <tr><td>예방접종</td><td><strong>대상포진 예방백신 (1회당)</strong></td><td class="right"><strong>170,000원</strong></td></tr>
+              <tr><td>제증명</td><td><strong>일반 진단서 / 진료확인서</strong></td><td class="right"><strong>20,000 / 3,000원</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 내원 환자 후기 & 자주 묻는 질문 -->
+  <section class="sec" id="faq">
+    <div class="sec-inner">
+      <div class="sec-head">
+        <div class="sec-eyebrow">PATIENT STORIES &amp; FAQ</div>
+        <h2>내원 환자 후기 &amp; 자주 묻는 질문</h2>
+        <p>방문 전 가장 많이 물어보시는 내용을 한눈에 보실 수 있게 정리했습니다.</p>
+      </div>
+      <div class="trust-split">
+        <div class="rev-stack">
+          <article class="rev-item">
+            <div class="rev-top"><span>어머니 무릎·혈압 동시 진료 (60대 가족 내원)</span><span>★★★★★</span></div>
+            <p>“어머니가 내과 약도 타셔야 하고 무릎 통증도 있으셨는데, 한 층에서 두 원장님이 차트를 함께 보며 쉬운 말로 설명해 주셔서 정말 든든했습니다.”</p>
+          </article>
+          <article class="rev-item">
+            <div class="rev-top"><span>화요일 야간 도수치료 (30대 직장인)</span><span>★★★★★</span></div>
+            <p>“퇴근 후 화요일 저녁 8시까지 진료를 봐주셔서 연차 안 쓰고 거북목 치료를 꾸준히 받고 있습니다. 독립된 1인실이라 마음이 편해요.”</p>
+          </article>
+          <article class="rev-item">
+            <div class="rev-top"><span>당일 복부초음파 · 공단검진 (40대 자영업)</span><span>★★★★★</span></div>
+            <p>“오전에 금식하고 갔더니 피검사와 복부초음파를 바로 보고 원장님이 화면을 직접 짚어가며 안심시켜 주셔서 속이 다 시원했습니다.”</p>
+          </article>
+        </div>
+
+        <div class="faq-stack">
+          <div class="faq-row open">
+            <button type="button" class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+              <span>예약 없이 당일 바로 방문해도 진료받을 수 있나요?</span>
+              <span class="faq-arrow">▾</span>
+            </button>
+            <div class="faq-a">당일 현장 접수도 언제든 가능합니다. 다만 1:1 도수치료나 정밀 초음파 검사는 사전 예약 환자분 우선으로 진행되므로 아래 간편 예약을 남겨주시면 기다리는 시간을 줄이실 수 있습니다.</div>
+          </div>
+          <div class="faq-row">
+            <button type="button" class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+              <span>초음파나 혈액검사를 받으려면 금식하고 가야 하나요?</span>
+              <span class="faq-arrow">▾</span>
+            </button>
+            <div class="faq-a">복부 초음파 및 국가건강검진·공복혈당 검사는 최소 8시간 금식(생수 소량만 가능, 커피·우유 제외) 후 오전 방문을 권장합니다. 목·어깨·무릎 통증 초음파는 식사와 상관없이 언제든 검사할 수 있습니다.</div>
+          </div>
+          <div class="faq-row">
+            <button type="button" class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+              <span>실손의료보험 청구 서류는 바로 발급되나요?</span>
+              <span class="faq-arrow">▾</span>
+            </button>
+            <div class="faq-a">진료비 세부내역서와 영수증은 수납 즉시 무료로 발급해 드리며, 휴대폰 앱 청구용 서류 안내도 원무과에서 바로 도와드립니다.</div>
+          </div>
+          <div class="faq-row">
+            <button type="button" class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+              <span>어르신 휠체어 이동이나 주차가 편리한가요?</span>
+              <span class="faq-arrow">▾</span>
+            </button>
+            <div class="faq-a">지하 1~2층 자주식 주차장에서 대형 엘리베이터로 3층 입구까지 턱 없이 바로 연결되며, 원내 보조 휠체어가 상시 준비되어 있습니다 (주차 2시간 무료 등록).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 오시는 길 약도 + 드롭다운 없는 30초 진료 예약 -->
+  <section class="sec alt" id="booking">
+    <div class="sec-inner">
+      <div class="sec-head">
+        <div class="sec-eyebrow">LOCATION &amp; RESERVATION</div>
+        <h2>오시는 길 &amp; 30초 진료 예약 접수</h2>
+        <p>보기를 숨기지 않고 화면에 모두 펼쳐 두었습니다. 원하는 칸을 톡 누르고 연락처만 남겨주세요.</p>
+      </div>
+      <div class="book-split">
+        <div class="map-card">
+          <div class="map-svg-box">
+            <svg viewBox="0 0 520 230" width="100%" height="auto" role="img" aria-label="온결 의원 약도">
+              <rect width="520" height="230" fill="#eef3f9" />
+              <path d="M0 130 H520" stroke="#ffffff" stroke-width="24" />
+              <path d="M210 0 V230" stroke="#ffffff" stroke-width="22" />
+              <path d="M0 130 H520" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6" />
+              <rect x="236" y="42" width="178" height="68" rx="8" fill="#0066ff" />
+              <text x="325" y="72" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="800">온결 의원 (3층)</text>
+              <text x="325" y="94" text-anchor="middle" fill="#dbeafe" font-size="12">온결메디컬빌딩 · 지하주차장</text>
+              <circle cx="210" cy="130" r="14" fill="#0d9488" />
+              <text x="210" y="135" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800">역</text>
+              <text x="135" y="160" text-anchor="middle" fill="#191f28" font-size="13" font-weight="700">산정역 2번 출구 (150m)</text>
+              <rect x="64" y="54" width="116" height="46" rx="6" fill="#ffffff" stroke="#cbd5e1" />
+              <text x="122" y="81" text-anchor="middle" fill="#475569" font-size="12" font-weight="700">시청 사거리 방면</text>
+            </svg>
+          </div>
+          <ul class="loc-list">
+            <li><strong>도로명 주소</strong><span>산정로 142 온결메디컬빌딩 3층 (체험용 가상 주소)</span></li>
+            <li><strong>지하철/버스</strong><span>산정역 2번 출구 직진 150m · 시내버스 1, 13, 200번 ‘온결사거리’ 하차</span></li>
+            <li><strong>자가용 주차</strong><span>건물 뒤편 지하 1~2층 주차장 진입 후 원무과 차량번호 등록 (2시간 무료)</span></li>
+            <li><strong>대표 전화</strong><span class="num">061-000-4428 · 팩스 061-000-4429</span></li>
+          </ul>
+        </div>
+
+        <form class="book-form-card" id="clinicBookForm" onsubmit="submitClinicBook(event)" novalidate>
+          <div class="form-head-row">
+            <h3>온라인 진료 예약서</h3>
+            <button type="button" class="btn-clear-draft pressable" onclick="clearDraftWithUndo()">작성 내용 비우기</button>
+          </div>
+          <p class="book-lead">작성 중인 내용은 실수로 창을 닫아도 이 브라우저에 안전하게 임시 보존됩니다.</p>
+
+          <!-- 1) 펼친 클리닉 선택 카드 (드롭다운 제거!) -->
+          <div class="f-group">
+            <span class="f-label">1. 희망 진료 클리닉 <em>필수</em></span>
+            <div class="radio-cards" id="centerRadioGroup" role="radiogroup" aria-label="희망 진료 클리닉">
+              <button type="button" class="r-card selected pressable" role="radio" aria-checked="true" data-val="내과 · 만성질환 (김도윤 원장)" onclick="selectRadioCard(this)">
+                <span class="r-dot"></span><span>내과 · 만성질환</span>
+              </button>
+              <button type="button" class="r-card pressable" role="radio" aria-checked="false" data-val="척추·관절 통증클리닉 (이서연 원장)" onclick="selectRadioCard(this)">
+                <span class="r-dot"></span><span>척추·관절 통증클리닉</span>
+              </button>
+              <button type="button" class="r-card pressable" role="radio" aria-checked="false" data-val="당일 초음파 · 건강검진" onclick="selectRadioCard(this)">
+                <span class="r-dot"></span><span>당일 초음파 · 건강검진</span>
+              </button>
+              <button type="button" class="r-card pressable" role="radio" aria-checked="false" data-val="1인실 맞춤 영양·회복 수액" onclick="selectRadioCard(this)">
+                <span class="r-dot"></span><span>1인실 영양·회복 수액</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 2) 빠른 날짜 알약 + 시간 칸 (Quick chips + Time slots) -->
+          <div class="f-group">
+            <span class="f-label">2. 희망 방문 요일 · 시간대 <em>필수</em></span>
+            <div class="quick-date-row" id="dateChipRow">
+              <button type="button" class="q-chip selected pressable" data-day="오늘 방문" onclick="selectDayChip(this)">오늘 방문</button>
+              <button type="button" class="q-chip pressable" data-day="내일 방문" onclick="selectDayChip(this)">내일 방문</button>
+              <button type="button" class="q-chip pressable" data-day="화요일 야간(20시)" onclick="selectDayChip(this)">화요일 야간 (20시)</button>
+              <button type="button" class="q-chip pressable" data-day="이번 토요일(오전)" onclick="selectDayChip(this)">이번 토요일</button>
+            </div>
+            <div class="slot-grid" id="slotRow">
+              <button type="button" class="t-slot selected pressable" data-slot="오전 09:30 ~ 12:00" onclick="selectTimeSlot(this)">오전 09:30 ~ 12:00</button>
+              <button type="button" class="t-slot pressable" data-slot="오후 14:00 ~ 16:00" onclick="selectTimeSlot(this)">오후 14:00 ~ 16:00</button>
+              <button type="button" class="t-slot pressable" data-slot="오후 16:00 ~ 18:00" onclick="selectTimeSlot(this)">오후 16:00 ~ 18:00</button>
+              <button type="button" class="t-slot pressable" data-slot="야간 18:30 ~ 19:40 (화요일)" onclick="selectTimeSlot(this)">야간 18:30 ~ 19:40</button>
+            </div>
+          </div>
+
+          <!-- 3) 환자 성함·연락처 (자동 하이픈 + 숫자 자판 + 칸 아래 친절 안내) -->
+          <div class="f-2col">
+            <div class="f-field" id="fieldName">
+              <label class="f-label" for="pName">3. 환자분 성함 <em>필수</em></label>
+              <input id="pName" type="text" autocomplete="name" placeholder="예: 홍길동" oninput="clearFieldErr('fieldName'); saveDraft();" />
+              <div class="inline-err" id="errName">예약 확인을 위해 환자분 성함을 두 글자 이상 적어주세요</div>
+            </div>
+            <div class="f-field" id="fieldPhone">
+              <label class="f-label" for="pPhone">4. 휴대폰 연락처 <em>필수</em></label>
+              <input id="pPhone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-1234-5678 (숫자만 입력)" oninput="onPhoneInput(this)" />
+              <div class="inline-err" id="errPhone">연락처 숫자 10~11자리를 한 번 더 확인해 주세요</div>
+            </div>
+          </div>
+
+          <div class="f-group f-field">
+            <label class="f-label" for="pMemo">5. 불편하신 증상 메모 <small>(선택)</small></label>
+            <textarea id="pMemo" placeholder="예: 오른쪽 어깨가 뻐근해 초음파와 도수치료를 함께 상담받고 싶어요" oninput="saveDraft()"></textarea>
+          </div>
+
+          <button type="submit" class="btn-submit pressable" id="bookSubmitBtn">진료 예약 접수하기</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 의료기관 정식 푸터 -->
+  <footer class="med-footer">
+    <div class="footer-inner">
+      <div class="footer-links">
+        <span>환자의 권리와 의무</span>
+        <span>개인정보처리방침</span>
+        <span>비급여 진료비용 고지</span>
+        <span>제증명 수수료 안내</span>
+      </div>
+      <div class="footer-biz">
+        <strong>온결 의원 (ON-GYEOL MEDICAL CLINIC)</strong>
+        의료기관명칭: 온결의원 · 대표원장: 김도윤 · 사업자등록번호: <span class="num">000-00-00000</span> (한솔 웹스튜디오 포트폴리오 가상 견본)<br />
+        소재지: 산정로 142 온결메디컬빌딩 3층 · 대표전화: <span class="num">061-000-4428</span><br />
+        ※ 본 화면은 한솔 웹스튜디오(hansolwebstudio.kr)의 병원·의원 업종 디자인 견본이며 실제 의료기관이 아닙니다.
+      </div>
+    </div>
+  </footer>
+
+  <!-- 3층: 모바일 전용 엄지 영역 하단 고정 바 (단일 1줄) -->
+  <div class="mob-bottom-cta" aria-label="모바일 빠른 행동 바">
+    <a class="mob-tel-btn pressable" href="#booking" onclick="showToast('대표전화 061-000-4428 안내 칸으로 이동합니다')">☎ 전화 안내</a>
+    <button type="button" class="mob-book-btn pressable" style="border:0;cursor:pointer;" onclick="openQuickDrawer()">⚡ 빠른 당일 예약</button>
+  </div>
+
+  <!-- PC 오른쪽 아래 떠 있는 빠른 예약 단추 (FAB) -->
+  <button type="button" class="fab-quick pressable" onclick="openQuickDrawer()">⚡ 빠른 당일 예약</button>
+
+  <!-- 4층: 어디서든 스르륵 열리는 빠른 당일 예약 서랍 (Drawer / Bottom sheet) -->
+  <div class="drawer-backdrop" id="qdBackdrop" onclick="closeQuickDrawer()"></div>
+  <aside class="quick-drawer" id="quickDrawer" role="dialog" aria-modal="true" aria-labelledby="qdTitle">
+    <div class="qd-head">
+      <strong id="qdTitle">⚡ 10초 빠른 당일 예약</strong>
+      <button type="button" class="qd-close pressable" onclick="closeQuickDrawer()" aria-label="예약 서랍 닫기">✕</button>
+    </div>
+    <form class="qd-body" onsubmit="submitQuickDrawer(event)" novalidate>
+      <p style="margin:0 0 16px; font-size:14px; color:var(--muted);">페이지를 이동하지 않고 지금 보시던 화면에서 바로 예약을 접수합니다.</p>
+      <div class="f-group">
+        <span class="f-label">진료 클리닉 선택</span>
+        <div class="qd-chips" id="qdCenterChips">
+          <button type="button" class="qd-chip active pressable" data-val="척추·관절 통증클리닉 (이서연 원장)" onclick="pickQdCenter(this)">척추·관절 통증</button>
+          <button type="button" class="qd-chip pressable" data-val="내과 · 만성질환 (김도윤 원장)" onclick="pickQdCenter(this)">내과 · 만성질환</button>
+          <button type="button" class="qd-chip pressable" data-val="당일 초음파 · 건강검진" onclick="pickQdCenter(this)">당일 초음파·검진</button>
+          <button type="button" class="qd-chip pressable" data-val="1인실 맞춤 영양·회복 수액" onclick="pickQdCenter(this)">1인실 영양수액</button>
+        </div>
+      </div>
+      <div class="f-group">
+        <span class="f-label">방문 희망 시간</span>
+        <div class="qd-chips" id="qdTimeChips">
+          <button type="button" class="qd-chip active pressable" data-slot="오늘 오전 방문" onclick="pickQdSlot(this)">오늘 오전</button>
+          <button type="button" class="qd-chip pressable" data-slot="오늘 오후 방문" onclick="pickQdSlot(this)">오늘 오후</button>
+          <button type="button" class="qd-chip pressable" data-slot="화요 야간(20시)" onclick="pickQdSlot(this)">화요 야간(20시)</button>
+          <button type="button" class="qd-chip pressable" data-slot="토요일 오전" onclick="pickQdSlot(this)">이번 토요일</button>
+        </div>
+      </div>
+      <div class="f-group f-field" id="qdFieldName">
+        <label class="f-label" for="qdName">환자분 성함 <em>필수</em></label>
+        <input id="qdName" type="text" placeholder="예: 홍길동" oninput="clearFieldErr('qdFieldName')" />
+        <div class="inline-err">성함을 두 글자 이상 적어주세요</div>
+      </div>
+      <div class="f-group f-field" id="qdFieldPhone">
+        <label class="f-label" for="qdPhone">휴대폰 연락처 <em>필수</em></label>
+        <input id="qdPhone" type="tel" inputmode="numeric" maxlength="13" placeholder="010-1234-5678" oninput="this.value=formatPhoneKR(this.value); clearFieldErr('qdFieldPhone');" />
+        <div class="inline-err">연락처 숫자 10~11자리를 확인해 주세요</div>
+      </div>
+      <button type="submit" class="btn-submit pressable" id="qdSubmitBtn">지금 바로 예약 확정하기</button>
+    </form>
+  </aside>
+
+  <!-- 4층: 가벼운 알림 토스트 & 4초 되돌리기 스낵바 -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="snackbar" id="snackbar" role="status" aria-live="polite">
+    <span id="snackMsg">작성하던 내용을 비웠어요</span>
+    <button type="button" class="btn-undo pressable" onclick="undoClearDraft()">되돌리기</button>
+  </div>
+
+  <script>
+    if (window.self !== window.top) document.documentElement.classList.add("in-frame");
+
+    /* 1. 사진 흐림→선명 등장 (Progressive image) */
+    document.querySelectorAll(".prog-img").forEach(img => {
+      if (img.complete) img.classList.add("loaded");
+      else img.addEventListener("load", () => img.classList.add("loaded"), { once: true });
+    });
+
+    /* 2. 실제 한국 시각(Asia/Seoul) 기준 정직한 진료 시계 (가짜 대기 수치 제로!) */
+    function updateHonestClinicClock() {
+      try {
+        const parts = new Intl.DateTimeFormat("en-US", {
+          timeZone: "Asia/Seoul", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false
+        }).formatToParts(new Date());
+        const map = {};
+        parts.forEach(p => { map[p.type] = p.value; });
+        const day = map.weekday; // Sun, Mon, Tue, Wed, Thu, Fri, Sat
+        const mins = parseInt(map.hour, 10) * 60 + parseInt(map.minute, 10);
+
+        const pill = document.getElementById("clinicClockPill");
+        const txt = document.getElementById("clinicClockText");
+        const cTitle = document.getElementById("cushionStatusTitle");
+        const cSub = document.getElementById("cushionStatusSub");
+        pill.classList.remove("lunch", "closed");
+
+        let state = "closed", label = "오늘 진료 마감 · 온라인 사전 예약 가능", sub = "평일 오전 09:00에 진료를 시작합니다";
+        if (day === "Sun") {
+          label = "일요일 정기 휴진 · 사전 예약 접수 중";
+          sub = "월요일 오전 09:00 정상 오픈합니다";
+        } else if (day === "Sat") {
+          if (mins >= 540 && mins < 840) { state = "open"; label = "토요일 정상 진료 중 (14:00 마감)"; sub = "토요일은 점심시간 없이 14:00까지 연속 진료합니다"; }
+          else if (mins < 540) { label = "토요일 09:00 진료 시작 예정"; }
+        } else if (day === "Wed") {
+          if (mins >= 540 && mins < 780) { state = "open"; label = "수요일 오전 진료 중 (13:00 마감)"; sub = "수요일은 오후 휴진이오니 12:40 전 접수해 주세요"; }
+        } else {
+          const endMins = day === "Tue" ? 1200 : 1110;
+          const endStr = day === "Tue" ? "20:00 야간 마감" : "18:30 마감";
+          if (mins >= 540 && mins < 780) { state = "open"; label = "지금 정상 진료 중 (" + endStr + ")"; sub = "오후 13:00~14:00은 평일 점심시간입니다"; }
+          else if (mins >= 780 && mins < 840) { state = "lunch"; label = "현재 점심시간입니다 (14:00 진료 재개)"; sub = "온라인 예약은 점심시간에도 바로 남겨두실 수 있어요"; }
+          else if (mins >= 840 && mins < endMins) { state = "open"; label = "지금 정상 진료 중 (" + endStr + ")"; sub = day === "Tue" ? "오늘은 직장인 화요 야간진료(20:00) 운영일입니다" : "접수 마감은 진료 종료 20분 전입니다"; }
+          else if (mins < 540) { label = "오늘 오전 09:00 진료 시작 예정"; }
+        }
+        if (state === "lunch") pill.classList.add("lunch");
+        else if (state === "closed") pill.classList.add("closed");
+        txt.textContent = label;
+        cTitle.textContent = state === "open" ? "지금 정상 진료 중입니다" : "요일별 진료시간표 확인";
+        cSub.textContent = sub;
+      } catch (e) {}
+    }
+    updateHonestClinicClock();
+
+    /* 3. 상단 읽기 진행선 & 현재 구간 표시 (Scroll spy) */
+    const secIds = ["doctors", "centers", "facilities", "schedule", "faq", "booking"];
+    window.addEventListener("scroll", () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+      document.getElementById("topProgress").style.width = pct + "%";
+
+      let cur = "";
+      secIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 160) cur = id;
+      });
+      document.querySelectorAll("#mainGnb a").forEach(a => a.classList.toggle("current", a.dataset.sec === cur));
+    }, { passive: true });
+
+    /* 4. 알림 토스트 (2.4초) */
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window._toastT);
+      window._toastT = setTimeout(() => t.classList.remove("show"), 2400);
+    }
+
+    function toggleBigFont() {
+      const on = document.documentElement.classList.toggle("big-text");
+      document.getElementById("bigFontBtn").textContent = on ? "가- 기본글씨로" : "가+ 큰글씨 켜기";
+      showToast(on ? "어르신도 읽기 편한 큰글씨 모드를 켰어요" : "기본 글씨 크기로 돌아왔어요");
+    }
+
+    /* 5. 3초 스마트 예진 도우미 (한 글자씩 실시간 스트리밍 답변 + 근거 카드) */
+    const AI_PRESETS = {
+      shoulder: {
+        cat: "pain",
+        dept: "척추·관절 통증클리닉 (이서연 원장)",
+        prep: "식사 무관 · 편한 복장 방문",
+        time: "약 25 ~ 35분 소요",
+        ans: "오십견이나 회전근개 힘줄 염증 가능성이 높습니다. 방사선 부담 없는 정밀 관절 초음파로 힘줄 상태를 당일 확인한 뒤, 초음파 유도 주사나 1:1 도수재활로 비수술 치료를 진행합니다."
+      },
+      fasting: {
+        cat: "exam",
+        dept: "당일 초음파 · 건강검진",
+        prep: "최소 8시간 금식 (생수 소량만 가능)",
+        time: "검사·판독 약 20분 (당일 설명)",
+        ans: "간·담낭·췌장을 보는 상복부 초음파와 공복 혈액검사는 최소 8시간 금식 후 오전 방문이 필요합니다. 단, 갑상선·경동맥이나 어깨·무릎 통증 초음파는 식사와 무관하게 언제든 당일 검사됩니다."
+      },
+      insure: {
+        cat: "pain",
+        dept: "척추·관절 통증클리닉 (이서연 원장)",
+        prep: "신분증 지참 · 수납 즉시 무료 발급",
+        time: "서류 발급 1분 이내",
+        ans: "네, 도수치료·체외충격파 등 비급여 치료 후 실손의료보험 청구에 필요한 진료비 세부내역서와 영수증을 수납 즉시 무료로 뽑아드리며, 휴대폰 앱 청구 전송도 원무과에서 바로 도와드립니다."
+      },
+      bp: {
+        cat: "im",
+        dept: "내과 · 만성질환 (김도윤 원장)",
+        prep: "기존 처방전 또는 약봉투 지참",
+        time: "진료·처방 약 10 ~ 15분",
+        ans: "드시고 계신 약봉투나 처방전(또는 휴대폰 건강보험 앱 투약이력)만 보여주시면 끊김 없이 이어서 처방해 드립니다. 필요시 당일 혈압·당화혈색소 수치도 함께 점검해 드립니다."
+      }
+    };
+    let currentAiDept = "척추·관절 통증클리닉 (이서연 원장)";
+    let streamTimer = null;
+
+    function runAiStream(info) {
+      clearInterval(streamTimer);
+      currentAiDept = info.dept;
+      const thinkEl = document.getElementById("aiThinking");
+      const textEl = document.getElementById("aiStreamText");
+      const citeEl = document.getElementById("aiCiteGrid");
+      thinkEl.classList.add("show");
+      textEl.textContent = "";
+      citeEl.style.opacity = "0.35";
+
+      document.querySelectorAll("#centerGrid .center-card").forEach(c => {
+        c.classList.toggle("highlighted", c.dataset.cat === info.cat);
+      });
+
+      setTimeout(() => {
+        thinkEl.classList.remove("show");
+        document.getElementById("citeDept").textContent = info.dept;
+        document.getElementById("citePrep").textContent = info.prep;
+        document.getElementById("citeTime").textContent = info.time;
+        citeEl.style.opacity = "1";
+
+        let idx = 0;
+        const chars = Array.from(info.ans);
+        streamTimer = setInterval(() => {
+          idx += 2;
+          textEl.textContent = chars.slice(0, idx).join("");
+          if (idx >= chars.length) clearInterval(streamTimer);
+        }, 18);
+      }, 380);
+    }
+
+    function askAiPreset(btn, key) {
+      document.querySelectorAll(".ai-chip").forEach(b => b.classList.toggle("active", b === btn));
+      if (AI_PRESETS[key]) runAiStream(AI_PRESETS[key]);
+    }
+
+    function askAiCustom() {
+      const q = document.getElementById("aiCustomInput").value.trim();
+      if (!q) { showToast("궁금하신 증상이나 질문을 한 줄로 적어주세요"); return; }
+      document.querySelectorAll(".ai-chip").forEach(b => b.classList.remove("active"));
+      if (/(수액|피로|몸살|비타민|면역)/.test(q)) {
+        runAiStream({ cat: "iv", dept: "1인실 맞춤 영양·회복 수액", prep: "식사 무관 · 문진 후 성분 배합", time: "1인 리클라이너실 약 40~50분", ans: "입력하신 증상에는 전문의 문진 후 간기능·피로 회복 아미노산 또는 고농도 비타민 수액을 1인 독립 리클라이너 회복실에서 편안하게 맞으실 수 있습니다." });
+      } else if (/(초음파|검진|금식|갑상선|복부)/.test(q)) {
+        runAiStream(AI_PRESETS.fasting);
+      } else if (/(속쓰림|위염|혈압|당뇨|감기|내과|배)/.test(q)) {
+        runAiStream({ cat: "im", dept: "내과 · 만성질환 (김도윤 원장)", prep: "신분증 지참 (복부검사 시 금식)", time: "약 15 ~ 20분 소요", ans: "김도윤 내과 대표원장이 증상 원인을 꼼꼼히 문진한 뒤 당일 혈액·초음파 확인 및 맞춤 약 처방을 도와드립니다." });
+      } else {
+        runAiStream({ cat: "pain", dept: "척추·관절 통증클리닉 (이서연 원장)", prep: "식사 무관 · 당일 초음파 확인 가능", time: "약 25 ~ 35분 소요", ans: "말씀하신 통증 부위는 이서연 통증의학과 원장이 고해상도 초음파로 힘줄·신경 염증을 먼저 확인한 뒤 과잉 치료 없이 단계별 비수술 치료를 안내해 드립니다." });
+      }
+    }
+
+    function openQuickDrawerWithAi() {
+      openQuickDrawer(currentAiDept);
+    }
+    function jumpWithCenter(val) {
+      openQuickDrawer(val);
+    }
+
+    /* 빠른 당일 예약 서랍 제어 */
+    let qdCenter = "척추·관절 통증클리닉 (이서연 원장)";
+    let qdSlot = "오늘 오전 방문";
+    function openQuickDrawer(prefCenter) {
+      if (prefCenter) {
+        qdCenter = prefCenter;
+        document.querySelectorAll("#qdCenterChips .qd-chip").forEach(b => b.classList.toggle("active", b.dataset.val === prefCenter));
+        setCenterByVal(prefCenter);
+      }
+      document.getElementById("qdBackdrop").classList.add("open");
+      document.getElementById("quickDrawer").classList.add("open");
+    }
+    function closeQuickDrawer() {
+      document.getElementById("qdBackdrop").classList.remove("open");
+      document.getElementById("quickDrawer").classList.remove("open");
+    }
+    function pickQdCenter(btn) {
+      qdCenter = btn.dataset.val;
+      document.querySelectorAll("#qdCenterChips .qd-chip").forEach(b => b.classList.toggle("active", b === btn));
+    }
+    function pickQdSlot(btn) {
+      qdSlot = btn.dataset.slot;
+      document.querySelectorAll("#qdTimeChips .qd-chip").forEach(b => b.classList.toggle("active", b === btn));
+    }
+    function submitQuickDrawer(e) {
+      e.preventDefault();
+      const nEl = document.getElementById("qdName");
+      const pEl = document.getElementById("qdPhone");
+      if (nEl.value.trim().length < 2) { document.getElementById("qdFieldName").classList.add("has-error"); nEl.focus(); return; }
+      if (pEl.value.replace(/\D/g, "").length < 10) { document.getElementById("qdFieldPhone").classList.add("has-error"); pEl.focus(); return; }
+
+      const btn = document.getElementById("qdSubmitBtn");
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner" aria-hidden="true"></span><span>당일 좌석을 확인 중...</span>';
+      setTimeout(() => {
+        btn.classList.add("is-success");
+        btn.textContent = "✓ " + nEl.value.trim() + "님 빠른 예약 완료!";
+        showToast("[" + qdSlot + "] 빠른 예약 체험이 접수되었어요");
+        setTimeout(() => {
+          btn.disabled = false; btn.classList.remove("is-success"); btn.textContent = "지금 바로 예약 확정하기";
+          nEl.value = ""; pEl.value = ""; closeQuickDrawer();
+        }, 1400);
+      }, 550);
+    }
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeQuickDrawer(); });
+
+    /* 6. 펼친 선택지 제어 & 자동 하이픈 & 임시보존 + 4초 [되돌리기] 스낵바 */
+    let selectedCenter = "내과 · 만성질환 (김도윤 원장)";
+    let selectedDay = "오늘 방문";
+    let selectedSlot = "오전 09:30 ~ 12:00";
+    const DRAFT_KEY = "hs01_clinic_draft_v2";
+    let backupBeforeClear = null;
+
+    function setCenterByVal(val) {
+      selectedCenter = val;
+      document.querySelectorAll("#centerRadioGroup .r-card").forEach(b => {
+        const on = b.dataset.val === val;
+        b.classList.toggle("selected", on);
+        b.setAttribute("aria-checked", on ? "true" : "false");
+      });
+    }
+    function selectRadioCard(btn) { setCenterByVal(btn.dataset.val); saveDraft(); }
+    function selectDayChip(btn) {
+      selectedDay = btn.dataset.day;
+      document.querySelectorAll("#dateChipRow .q-chip").forEach(b => b.classList.toggle("selected", b === btn));
+      saveDraft();
+    }
+    function selectTimeSlot(btn) {
+      selectedSlot = btn.dataset.slot;
+      document.querySelectorAll("#slotRow .t-slot").forEach(b => b.classList.toggle("selected", b === btn));
+      saveDraft();
+    }
+
+    function formatPhoneKR(raw) {
+      const d = String(raw || "").replace(/\D/g, "").slice(0, 11);
+      if (d.length < 4) return d;
+      if (d.length < 8) return d.slice(0, 3) + "-" + d.slice(3);
+      return d.slice(0, 3) + "-" + d.slice(3, d.length - 4) + "-" + d.slice(-4);
+    }
+    function onPhoneInput(el) {
+      el.value = formatPhoneKR(el.value);
+      clearFieldErr("fieldPhone");
+      saveDraft();
+    }
+    function clearFieldErr(fid) {
+      document.getElementById(fid)?.classList.remove("has-error");
+    }
+
+    function saveDraft() {
+      try {
+        const data = {
+          center: selectedCenter, day: selectedDay, slot: selectedSlot,
+          name: document.getElementById("pName").value,
+          phone: document.getElementById("pPhone").value,
+          memo: document.getElementById("pMemo").value
+        };
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(data));
+      } catch (e) {}
+    }
+    function loadDraft() {
+      try {
+        const raw = localStorage.getItem(DRAFT_KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        if (d.center) setCenterByVal(d.center);
+        if (d.day) {
+          document.querySelectorAll("#dateChipRow .q-chip").forEach(b => {
+            if (b.dataset.day === d.day) selectDayChip(b);
+          });
+        }
+        if (d.slot) {
+          document.querySelectorAll("#slotRow .t-slot").forEach(b => {
+            if (b.dataset.slot === d.slot) selectTimeSlot(b);
+          });
+        }
+        if (d.name) document.getElementById("pName").value = d.name;
+        if (d.phone) document.getElementById("pPhone").value = d.phone;
+        if (d.memo) document.getElementById("pMemo").value = d.memo;
+      } catch (e) {}
+    }
+    loadDraft();
+
+    function clearDraftWithUndo() {
+      backupBeforeClear = {
+        center: selectedCenter, day: selectedDay, slot: selectedSlot,
+        name: document.getElementById("pName").value,
+        phone: document.getElementById("pPhone").value,
+        memo: document.getElementById("pMemo").value
+      };
+      document.getElementById("pName").value = "";
+      document.getElementById("pPhone").value = "";
+      document.getElementById("pMemo").value = "";
+      clearFieldErr("fieldName"); clearFieldErr("fieldPhone");
+      try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+
+      const sb = document.getElementById("snackbar");
+      sb.classList.add("show");
+      clearTimeout(window._snackT);
+      window._snackT = setTimeout(() => sb.classList.remove("show"), 4000);
+    }
+    function undoClearDraft() {
+      if (!backupBeforeClear) return;
+      setCenterByVal(backupBeforeClear.center);
+      document.getElementById("pName").value = backupBeforeClear.name;
+      document.getElementById("pPhone").value = backupBeforeClear.phone;
+      document.getElementById("pMemo").value = backupBeforeClear.memo;
+      saveDraft();
+      document.getElementById("snackbar").classList.remove("show");
+      showToast("방금 지운 작성 내용을 그대로 복원했어요");
+    }
+
+    /* 7. 제출 단추 처리 중 잠금(Button loading) → 완료 체크(Success) */
+    let isSubmitting = false;
+    function submitClinicBook(e) {
+      e.preventDefault();
+      if (isSubmitting) return;
+
+      const nameEl = document.getElementById("pName");
+      const phoneEl = document.getElementById("pPhone");
+      const name = nameEl.value.trim();
+      const digits = phoneEl.value.replace(/\D/g, "");
+
+      let firstBad = null;
+      if (name.length < 2) {
+        document.getElementById("fieldName").classList.add("has-error");
+        firstBad = nameEl;
+      }
+      if (digits.length < 10) {
+        document.getElementById("fieldPhone").classList.add("has-error");
+        if (!firstBad) firstBad = phoneEl;
+      }
+      if (firstBad) { firstBad.focus(); return; }
+
+      isSubmitting = true;
+      const btn = document.getElementById("bookSubmitBtn");
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner" aria-hidden="true"></span><span>예약 일정을 확인하고 있어요...</span>';
+
+      setTimeout(() => {
+        btn.classList.add("is-success");
+        btn.textContent = "✓ " + name + "님 진료 예약 접수 완료 (체험)";
+        showToast(name + "님 · [" + selectedDay + " " + selectedSlot + "] 예약 체험이 완료되었어요");
+        try { localStorage.removeItem(DRAFT_KEY); } catch (err) {}
+
+        setTimeout(() => {
+          isSubmitting = false;
+          btn.disabled = false;
+          btn.classList.remove("is-success");
+          btn.textContent = "진료 예약 접수하기";
+          nameEl.value = ""; phoneEl.value = ""; document.getElementById("pMemo").value = "";
+        }, 2800);
+      }, 650);
+    }
+  </script>
+</body>
+</html>

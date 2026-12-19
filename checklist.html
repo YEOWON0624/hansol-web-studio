@@ -1,0 +1,2137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <script id="hansol-external-browser-guard">
+    (function () {
+      try {
+        if (!/^https?:$/i.test(location.protocol)) return;
+        var ua = navigator.userAgent || "";
+        var isKakao = /KAKAOTALK/i.test(ua);
+        var isAndroid = /Android/i.test(ua);
+        var isOtherInApp = /Instagram|Barcelona|Threads|NAVER|FBAN|FBAV|Line\//i.test(ua);
+        var guardKey = "__hansol_ext_redirect_" + location.pathname;
+        if (sessionStorage.getItem(guardKey)) return;
+        if (isKakao) {
+          sessionStorage.setItem(guardKey, "1");
+          location.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(location.href);
+          return;
+        }
+        if (isAndroid && isOtherInApp) {
+          sessionStorage.setItem(guardKey, "1");
+          var cleanUrl = location.href.replace(/^https?:\/\//i, "");
+          var scheme = location.protocol === "http:" ? "http" : "https";
+          location.href = "intent://" + cleanUrl + "#Intent;scheme=" + scheme + ";package=com.android.chrome;end";
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <title>한솔 웹스튜디오 | 5단계 맞춤 제작 질문지</title>
+  <link rel="canonical" href="https://hansolwebstudio.kr/checklist.html" />
+  <meta property="og:url" content="https://hansolwebstudio.kr/checklist.html" />
+  <meta property="og:image" content="https://hansolwebstudio.kr/assets/hero-hybrid.jpg" />
+  <meta name="description" content="한솔 웹스튜디오 1:1 맞춤 홈페이지 제작을 위한 5단계 질문지입니다. 5~10분이면 원고와 사진을 깔끔하게 전달하실 수 있습니다." />
+  <meta property="og:title" content="한솔 웹스튜디오 — 5단계 맞춤 제작 질문지" />
+  <meta property="og:description" content="한 화면씩 5단계로 차근차근 채우는 한솔 웹스튜디오 전용 제작 질문지" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/gh/sun-typeface/SUITE@2/fonts/variable/woff2/SUITE-Variable.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Firebase Compat SDK (즉시 로드하여 초기화 경쟁 방지) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script defer src="hansol-config.js"></script>
+  <style>
+    /* 545개 기업 도서관 claude/DESIGN.md 1:1 수치 + 한솔 웹스튜디오 샴페인 골드 포인트 */
+    :root {
+      --canvas: #f5f4ed;
+      --surface: #ffffff;
+      --sand: #e8e6dc;
+      --hairline: #f0eee6;
+      --border: #dcd9ce;
+      --border-strong: #c9c5b8;
+      --ink: #141413;
+      --muted: #5e5d59;
+      --ink-dark: #30302e;
+      --gold-deep: #9a7328;
+      --gold-soft: #eed49b;
+      --gold-tint: #fbf6e8;
+      --ok: #2d6a4f;
+      --ok-bg: #eef6f1;
+      --warn: #b45309;
+      --warn-bg: #fef7ec;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --r-sm: 6px;
+      --r-md: 8px;
+      --r-lg: 12px;
+      --r-card: 24px;
+      --font-body: "Plus Jakarta Sans", "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: "Plus Jakarta Sans", "SUITE Variable", "Pretendard Variable", sans-serif;
+      --scale: 1;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-synthesis: none;
+      -webkit-font-smoothing: antialiased;
+      font-size: calc(16px * var(--scale));
+    }
+    html.large-text { --scale: 1.13; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: var(--canvas);
+      color: var(--ink);
+      line-height: 1.6;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      padding-bottom: calc(92px + env(safe-area-inset-bottom));
+    }
+    h1, h2, h3, h4 { font-family: var(--font-display); margin: 0; font-style: normal; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; }
+    .num { font-variant-numeric: tabular-nums lining-nums; }
+
+    /* 상단 헤더 */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid rgba(154, 115, 40, 0.35);
+      background: #080a0f;
+      flex-shrink: 0;
+    }
+    .brand-text strong {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .brand-text span {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--gold-deep);
+      font-weight: 600;
+    }
+    .top-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill-status {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: var(--r-md);
+      background: var(--ok-bg);
+      color: var(--ok);
+      border: 1px solid rgba(45, 106, 79, 0.18);
+    }
+    .pill-order {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: var(--r-md);
+      background: var(--gold-tint);
+      color: var(--gold-deep);
+      border: 1px solid rgba(154, 115, 40, 0.28);
+    }
+    .tool-btn {
+      min-height: 38px;
+      padding: 7px 12px;
+      border-radius: var(--r-lg);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.16s, border-color 0.16s;
+    }
+    .tool-btn:hover { background: var(--sand); border-color: var(--border-strong); }
+    .tool-btn.active { background: var(--ink-dark); color: #ffffff; border-color: var(--ink-dark); }
+
+    /* 5단계 탭 네비게이션 (claude overview-tab 12px) */
+    .step-nav-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 20px 0;
+    }
+    .progress-track {
+      height: 6px;
+      background: var(--sand);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 20%;
+      background: linear-gradient(90deg, var(--ink-dark), var(--gold-deep));
+      border-radius: 999px;
+      transition: width 0.28s ease;
+    }
+    .step-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .step-tab {
+      min-height: 46px;
+      padding: 8px 12px;
+      border-radius: var(--r-lg);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .step-tab:hover { background: rgba(255, 255, 255, 0.7); color: var(--ink); }
+    .step-tab.active {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--hairline);
+      box-shadow: 0 2px 10px rgba(20, 20, 19, 0.05);
+    }
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--sand);
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-tab.active .step-num {
+      background: var(--ink-dark);
+      color: var(--gold-soft);
+    }
+    .step-tab.done .step-num {
+      background: var(--ok);
+      color: #ffffff;
+    }
+    .step-label { line-height: 1.25; }
+
+    /* 본문 컨테이너 */
+    .main-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 20px 28px;
+    }
+    .prefill-banner {
+      display: none;
+      margin-bottom: 16px;
+      padding: 14px 18px;
+      border-radius: var(--r-lg);
+      background: var(--gold-tint);
+      border: 1px solid rgba(154, 115, 40, 0.35);
+      color: var(--ink);
+      font-size: 0.9rem;
+    }
+    .prefill-banner.show { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+    .step-panel { display: none; animation: fadeIn 0.2s ease; }
+    .step-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .step-head {
+      margin-bottom: 20px;
+    }
+    .step-kicker {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--gold-deep);
+      background: var(--gold-tint);
+      border: 1px solid rgba(154, 115, 40, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .step-title {
+      font-size: clamp(22px, 2.6vw, 29px);
+      font-weight: 800;
+      line-height: 1.35;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+    .step-title em {
+      font-style: normal;
+      color: var(--gold-deep);
+      text-decoration: underline;
+      text-decoration-color: rgba(238, 212, 155, 0.85);
+      text-decoration-thickness: 4px;
+      text-underline-offset: 4px;
+    }
+    .step-desc {
+      margin: 8px 0 0;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    /* 카드 (claude pricing-card 24px / #ffffff / #f0eee6) */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-card);
+      padding: 28px;
+      margin-bottom: 18px;
+    }
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.015em;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .card-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+    .req-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--gold-deep);
+      background: var(--gold-tint);
+      padding: 2px 8px;
+      border-radius: var(--r-sm);
+    }
+
+    /* 폼 요소 (아이폰 16px+ 자동 확대 방지) */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .field { margin-bottom: 16px; }
+    .field:last-child { margin-bottom: 0; }
+    .flabel {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .fhint {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: -2px 0 8px;
+    }
+    .finput, .fselect, .ftextarea {
+      width: 100%;
+      font-size: 16px;
+      line-height: 1.55;
+      padding: 12px 14px;
+      border-radius: var(--r-lg);
+      border: 1px solid var(--border);
+      background: #fdfcf9;
+      color: var(--ink);
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+    }
+    .finput:focus, .fselect:focus, .ftextarea:focus {
+      outline: none;
+      background: var(--surface);
+      border-color: var(--gold-deep);
+      box-shadow: 0 0 0 3px rgba(154, 115, 40, 0.14);
+    }
+    .ftextarea { min-height: 108px; resize: vertical; }
+
+    /* 선택 칩 & 요금 카드 */
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .plan-card {
+      text-align: left;
+      padding: 16px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border);
+      background: #fdfcf9;
+      transition: border-color 0.15s, background 0.15s, transform 0.12s;
+    }
+    .plan-card:hover { border-color: var(--gold-deep); background: var(--surface); }
+    .plan-card.active {
+      border-color: var(--ink-dark);
+      background: var(--gold-tint);
+      box-shadow: 0 0 0 1px var(--ink-dark);
+    }
+    .plan-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .plan-name { font-weight: 800; font-size: 1rem; color: var(--ink); }
+    .plan-tag { font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--ink-dark); color: var(--gold-soft); }
+    .plan-price { font-weight: 800; font-size: 1.04rem; color: var(--gold-deep); margin-bottom: 4px; }
+    .plan-desc { font-size: 0.84rem; color: var(--muted); line-height: 1.45; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      min-height: 42px;
+      padding: 9px 14px;
+      border-radius: var(--r-lg);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.14s;
+    }
+    .chip:hover { background: var(--sand); border-color: var(--border-strong); }
+    .chip.active {
+      background: var(--ink-dark);
+      color: #ffffff;
+      border-color: var(--ink-dark);
+    }
+    .chip.active .chip-sub { color: var(--gold-soft); }
+    .chip-sub { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+
+    /* 추가 기능 리스트 */
+    .addon-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .addon-item {
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #fdfcf9;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.15s;
+    }
+    .addon-item.active {
+      border-color: var(--gold-deep);
+      background: var(--gold-tint);
+    }
+    .addon-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      flex: 1;
+    }
+    .addon-check input { width: 19px; height: 19px; margin-top: 2px; accent-color: var(--ink-dark); flex-shrink: 0; }
+    .addon-name { font-weight: 700; font-size: 0.9rem; display: block; line-height: 1.35; }
+    .addon-meta { font-size: 0.8rem; color: var(--muted); display: block; margin-top: 2px; }
+    .qty-box { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .qty-btn {
+      width: 30px; height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-weight: 800;
+    }
+    .qty-val { min-width: 24px; text-align: center; font-weight: 700; font-size: 0.86rem; }
+
+    .quote-bar {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: var(--ink-dark);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .quote-bar small { color: #d3d1c9; font-size: 0.82rem; display: block; }
+    .quote-bar strong { color: var(--gold-soft); font-size: 1.25rem; }
+
+    /* 메뉴 원고 카드 */
+    .menu-slot {
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px solid var(--hairline);
+      background: #faf9f5;
+      margin-bottom: 12px;
+    }
+    .menu-slot-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .slot-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--sand);
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    /* 견본 선택 카드 (정적 컷 — 0.7초 자동 슬라이드 금지 준수) */
+    .sample-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .sample-card {
+      text-align: left;
+      padding: 10px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      transition: all 0.15s;
+    }
+    .sample-card:hover { border-color: var(--gold-deep); }
+    .sample-card.active {
+      border-color: var(--ink-dark);
+      background: var(--gold-tint);
+      box-shadow: 0 0 0 1px var(--ink-dark);
+    }
+    .sample-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 10px;
+      object-fit: cover;
+      background: var(--sand);
+      display: block;
+      margin-bottom: 8px;
+    }
+    .sample-title { font-size: 0.88rem; font-weight: 700; display: block; line-height: 1.35; }
+    .sample-cat { font-size: 0.78rem; color: var(--muted); display: block; margin-top: 2px; }
+
+    /* 파일 첨부 */
+    .upload-zone {
+      border: 2px dashed var(--border-strong);
+      border-radius: 18px;
+      padding: 24px 18px;
+      text-align: center;
+      background: #faf9f5;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .upload-zone:hover { border-color: var(--gold-deep); background: var(--gold-tint); }
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .media-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+    }
+    .media-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--sand); }
+    .media-meta { padding: 8px; font-size: 0.76rem; color: var(--muted); display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+    .media-del {
+      border: 0;
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-radius: 6px;
+      padding: 3px 7px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    /* 옵션 맞춤 질문 */
+    .addon-q-box {
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(154, 115, 40, 0.3);
+      background: var(--gold-tint);
+      margin-bottom: 12px;
+    }
+    .addon-q-box .flabel { color: var(--ink); }
+
+    /* 체크박스 줄 */
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--r-lg);
+      background: #faf9f5;
+      border: 1px solid var(--hairline);
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .check-row input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--ink-dark); flex-shrink: 0; }
+
+    /* 하단 단일 고정 액션 바 */
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+    }
+    .bottom-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .btn-secondary {
+      min-height: 46px;
+      padding: 10px 18px;
+      border-radius: var(--r-lg);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.94rem;
+      font-weight: 700;
+    }
+    .btn-secondary:hover:not(:disabled) { background: var(--sand); }
+    .btn-secondary:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-primary {
+      min-height: 46px;
+      padding: 10px 24px;
+      border-radius: var(--r-lg);
+      border: 0;
+      background: var(--ink-dark);
+      color: var(--gold-soft);
+      font-size: 0.96rem;
+      font-weight: 800;
+      transition: transform 0.12s, background 0.15s;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--ink); transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: 0.55; cursor: wait; }
+    .step-counter { font-size: 0.88rem; font-weight: 700; color: var(--muted); }
+
+    /* 모달 & 토스트 */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(20, 20, 19, 0.56);
+      padding: 20px;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      width: min(640px, 100%);
+      max-height: 88dvh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: var(--r-card);
+      border: 1px solid var(--hairline);
+      padding: 26px;
+    }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(86px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink-dark);
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 70;
+      transition: opacity 0.2s, transform 0.2s;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 820px) {
+      .step-tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+      .step-tab { flex-direction: column; padding: 8px 4px; text-align: center; gap: 4px; font-size: 0.74rem; }
+      .grid-2, .plan-grid, .addon-grid { grid-template-columns: 1fr; }
+      .sample-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .card { padding: 20px 18px; border-radius: 20px; }
+    }
+    @media (max-width: 420px) {
+      .topbar-inner { padding: 10px 14px; }
+      .step-nav-wrap, .main-wrap { padding-left: 14px; padding-right: 14px; }
+      .step-tabs { display: flex; overflow-x: auto; gap: 6px; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+      .step-tab { flex: 0 0 auto; min-width: 96px; min-height: 44px; flex-direction: row; padding: 8px 10px; font-size: 0.8rem; }
+      .sample-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-wrap" href="index.html">
+        <img id="brandLogoImg" class="brand-logo" src="assets/logo-1a-cropped.jpg" alt="한솔 웹스튜디오 로고" />
+        <div class="brand-text">
+          <strong>한솔 웹스튜디오</strong>
+          <span>5단계 맞춤 제작 질문지</span>
+        </div>
+      </a>
+      <div class="top-tools">
+        <span class="pill-order num" id="orderBadge" style="display:none;">주문번호 HS-</span>
+        <span class="pill-status" id="saveStatus">✓ 자동 임시저장 대기</span>
+        <button type="button" class="tool-btn" id="largeTextBtn" onclick="toggleLargeText()">가+ 큰글씨</button>
+        <button type="button" class="tool-btn" onclick="openBlankModal()">빈 양식 복사</button>
+        <a class="tool-btn" href="index.html">← 메인</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="step-nav-wrap" aria-label="5단계 질문지 목차">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="step-tabs" role="tablist">
+      <button type="button" class="step-tab active" data-step="1" onclick="goStep(1)">
+        <span class="step-num">1</span><span class="step-label">요금 · 기본정보</span>
+      </button>
+      <button type="button" class="step-tab" data-step="2" onclick="goStep(2)">
+        <span class="step-num">2</span><span class="step-label">업종 · 원고</span>
+      </button>
+      <button type="button" class="step-tab" data-step="3" onclick="goStep(3)">
+        <span class="step-num">3</span><span class="step-label">가격표 · 색감</span>
+      </button>
+      <button type="button" class="step-tab" data-step="4" onclick="goStep(4)">
+        <span class="step-num">4</span><span class="step-label">후기 · 사진</span>
+      </button>
+      <button type="button" class="step-tab" data-step="5" onclick="goStep(5)">
+        <span class="step-num">5</span><span class="step-label">옵션 · 제출</span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="main-wrap">
+    <div class="prefill-banner" id="prefillBanner">
+      <div id="prefillText"></div>
+      <button type="button" class="tool-btn" onclick="document.getElementById('prefillBanner').classList.remove('show')">확인</button>
+    </div>
+
+    <!-- ==================== 1단계: 요금 확정 · 기본 정보 ==================== -->
+    <section class="step-panel active" id="step-1">
+      <div class="step-head">
+        <span class="step-kicker">STEP 01 / 05</span>
+        <h1 class="step-title">먼저 <em>선택하신 요금과 기본 정보</em>를 확인해 주세요</h1>
+        <p class="step-desc">모르는 칸은 비워 두셔도 괜찮습니다. 입력하신 내용은 브라우저에 자동으로 안전하게 임시저장됩니다.</p>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">1. 희망 요금 등급 &amp; 추가 기능 <span class="req-badge">필수</span></h2>
+        <p class="card-sub">메인에서 고르신 견적이 있으면 자동으로 선택됩니다. 여기서 편하게 바꾸실 수도 있습니다.</p>
+        <div class="plan-grid" id="planGrid"></div>
+
+        <label class="flabel" style="margin-top:14px;">함께 넣을 추가 기능 (선택)</label>
+        <div class="addon-grid" id="addonGrid"></div>
+
+        <label class="flabel" style="margin-top:14px;">공식 제휴 혜택 (선택 · 제휴처 이용 확인 후 최종 적용)</label>
+        <div class="chip-row" id="partnerGrid"></div>
+
+        <div class="quote-bar">
+          <div>
+            <small id="quoteDetailTxt">02 고급형 선택됨</small>
+            <strong class="num" id="quoteTotalTxt">180,000원 (부가세 포함 198,000원)</strong>
+          </div>
+          <span style="font-size:0.82rem;color:#e8e6dc;">무료 기본 주소 월 서버비 0원</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">2. 브랜드 · 의뢰인 기본 정보 <span class="req-badge">필수</span></h2>
+        <p class="card-sub">간판에 들어갈 공식 이름과 소통하실 연락처를 적어주세요.</p>
+        <div class="grid-2">
+          <div class="field">
+            <label class="flabel" for="qBrand">공식 브랜드 / 상호명 *</label>
+            <input class="finput" id="qBrand" type="text" placeholder="예: 한솔 베이커리 / ○○아카데미" />
+          </div>
+          <div class="field">
+            <label class="flabel" for="qClientName">의뢰인 성함 · 직책 *</label>
+            <input class="finput" id="qClientName" type="text" placeholder="예: 김한솔 대표" />
+          </div>
+          <div class="field">
+            <label class="flabel" for="qPhone">소통 연락처 (휴대폰) *</label>
+            <input class="finput" id="qPhone" type="tel" placeholder="010-0000-0000" />
+          </div>
+          <div class="field">
+            <label class="flabel" for="qEmail">사본 받으실 이메일 (권장)</label>
+            <input class="finput" id="qEmail" type="email" placeholder="제출 즉시 답변 사본을 보내드립니다" />
+          </div>
+          <div class="field">
+            <label class="flabel" for="qOrderNo">주문번호 (계좌이체 접수 시 자동 입력)</label>
+            <input class="finput num" id="qOrderNo" type="text" placeholder="주문 전이시면 비워 두셔도 됩니다" />
+          </div>
+          <div class="field">
+            <label class="flabel" for="qSlug">희망하는 영문 주소 이름</label>
+            <input class="finput" id="qSlug" type="text" placeholder="예: hansol-bakery (소문자 영문)" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">3. 홈페이지에 표시할 연락처 · 오시는 길 · 법적 표기</h2>
+        <p class="card-sub">손님에게 공개해도 되는 정보만 적어주세요.</p>
+        <div class="grid-2">
+          <div class="field">
+            <label class="flabel" for="qDisplayContact">화면에 표시할 문의처 · 운영시간</label>
+            <input class="finput" id="qDisplayContact" type="text" placeholder="예: 061-000-0000 / 평일 10:00~19:00" />
+          </div>
+          <div class="field">
+            <label class="flabel" for="qAddress">오시는 길 · 주차 안내</label>
+            <input class="finput" id="qAddress" type="text" placeholder="온라인 전용이면 '온라인 전용' 입력" />
+          </div>
+        </div>
+        <div class="field">
+          <label class="flabel" for="qLegalFooter">맨 아래 법적 표기 (사업자번호 · 대표자명 · 통신판매번호 등)</label>
+          <input class="finput" id="qLegalFooter" type="text" placeholder="예: 상호명 ○○ | 대표 홍길동 | 사업자번호 000-00-00000" />
+        </div>
+        <div class="field">
+          <label class="flabel">오프라인 제작물도 함께 맞추고 싶으신가요? (선택)</label>
+          <span class="fhint">홈페이지 제작 시 원하시는 분께만 별도 안내해 드립니다.</span>
+          <div class="chips" id="offlineChips">
+            <button type="button" class="chip" data-group="offline" data-val="수건 · 답례품">수건 · 답례품</button>
+            <button type="button" class="chip" data-group="offline" data-val="명함 (홈페이지 QR 인쇄)">명함 (QR 인쇄)</button>
+            <button type="button" class="chip" data-group="offline" data-val="현수막 · 배너 · 광고물">현수막 · 광고물</button>
+            <button type="button" class="chip" data-group="offline" data-val="홈페이지만 제작">홈페이지만 제작</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2단계: 업종 맞춤 · 인사말 · 메뉴 원고 ==================== -->
+    <section class="step-panel" id="step-2">
+      <div class="step-head">
+        <span class="step-kicker">STEP 02 / 05</span>
+        <h2 class="step-title">업종을 고르시면 <em>맞춤 인사말과 메뉴 원고장</em>이 열립니다</h2>
+        <p class="step-desc">완벽한 문장이 아니어도 괜찮습니다. 메모처럼 편하게 적어주시면 한솔 웹스튜디오가 읽기 좋게 다듬어 드립니다.</p>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">4. 어떤 성격의 홈페이지인가요?</h3>
+        <p class="card-sub">업종을 누르시면 아래 인사말 예시가 업종에 맞게 바뀝니다.</p>
+        <div class="chips" id="industryChips">
+          <button type="button" class="chip active" data-ind="creator">1인 강사 · 작가 · 프리랜서</button>
+          <button type="button" class="chip" data-ind="academy">학원 · 교육 · 스포츠 · 모임</button>
+          <button type="button" class="chip" data-ind="shop">공방 · 카페 · 식품 · 매장</button>
+          <button type="button" class="chip" data-ind="pro">전문직 · 상담 · 기업</button>
+          <button type="button" class="chip" data-ind="local">지역 소상공인 · 기타</button>
+        </div>
+
+        <div class="field" style="margin-top:18px;">
+          <label class="flabel" for="qSlogan">첫 화면 대표 한 문장 (슬로건)</label>
+          <input class="finput" id="qSlogan" type="text" placeholder="예: 5년 넘게 미뤄둔 나만의 브랜드, 가장 단정하게 시작하세요" />
+        </div>
+
+        <div class="field">
+          <label class="flabel">인사말 · 소개글 분위기 예시 (눌러서 바로 채우기)</label>
+          <div class="chips" id="greetingPresets" style="margin-bottom:10px;"></div>
+          <textarea class="ftextarea" id="qGreeting" placeholder="위 예시 중 하나를 누르거나, 손님에게 전하고 싶은 인사말을 편하게 적어주세요."></textarea>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label class="flabel" for="qBio">대표 약력 · 경력 · 우리만의 강점 3가지</label>
+            <textarea class="ftextarea" id="qBio" placeholder="예: 1) 12년 현장 경력 2) 1:1 소수 정예 코칭 3) 만족도 98%"></textarea>
+          </div>
+          <div class="field">
+            <label class="flabel" for="qChannels">연결할 기존 채널 주소 (인스타 · 블로그 · 스마트스토어 등)</label>
+            <textarea class="ftextarea" id="qChannels" placeholder="주소를 적어주시면 기존 자료도 참고해서 문구를 정리해 드립니다."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">5. 화면별 메뉴 이름 &amp; 들어갈 내용 <span class="req-badge" id="slotCountBadge">기본 5화면</span></h3>
+        <p class="card-sub">선택하신 등급 화면 수에 맞춰 칸이 자동으로 열립니다. 비워두신 칸은 제작 시 함께 의논해 채워드립니다.</p>
+        <div id="menuSlotsWrap"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3단계: 가격표 · 분위기 · 색감 ==================== -->
+    <section class="step-panel" id="step-3">
+      <div class="step-head">
+        <span class="step-kicker">STEP 03 / 05</span>
+        <h2 class="step-title">화면에 실을 <em>가격표</em>와 선호하는 <em>색감·분위기</em>를 골라주세요</h2>
+        <p class="step-desc">느낌이 잘 떠오르지 않으시면 ‘디자이너 추천 맡기기’를 선택해 주셔도 가장 어울리게 맞춰드립니다.</p>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">6. 상품 · 수업 · 서비스 가격표 및 시간표</h3>
+        <div class="field">
+          <label class="flabel" for="qPriceTable">정확한 이름 · 가격 · 소요시간 / 운영시간</label>
+          <textarea class="ftextarea" id="qPriceTable" style="min-height:130px;" placeholder="예:&#10;- 1:1 원데이 클래스: 60,000원 (90분, 재료비 포함)&#10;- 정규 4주 과정: 220,000원 (매주 토요일 오전 10시)"></textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">7. 바탕 분위기 · 강조 색감 · 글씨체</h3>
+        <div class="field">
+          <label class="flabel">전체 바탕 분위기 (1개 선택)</label>
+          <div class="chips" id="bgToneChips">
+            <button type="button" class="chip active" data-single="bgTone" data-val="따뜻한 아이보리 · 종이">따뜻한 아이보리 · 종이</button>
+            <button type="button" class="chip" data-single="bgTone" data-val="깨끗한 화이트 · 미니멀">깨끗한 화이트 · 미니멀</button>
+            <button type="button" class="chip" data-single="bgTone" data-val="깊은 흑요석 · 고급 다크">깊은 흑요석 · 고급 다크</button>
+            <button type="button" class="chip" data-single="bgTone" data-val="차분한 네이비 · 전문">차분한 네이비 · 전문</button>
+            <button type="button" class="chip" data-single="bgTone" data-val="자연스러운 베이지 · 우드">자연스러운 베이지 · 우드</button>
+            <button type="button" class="chip" data-single="bgTone" data-val="디자이너 추천 맡기기">디자이너 추천 맡기기</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="flabel">단추 · 제목 강조 색감 (1개 선택)</label>
+          <div class="chips" id="accentToneChips">
+            <button type="button" class="chip active" data-single="accentTone" data-val="샴페인 골드">샴페인 골드</button>
+            <button type="button" class="chip" data-single="accentTone" data-val="딥네이비">딥네이비</button>
+            <button type="button" class="chip" data-single="accentTone" data-val="따뜻한 테라코타">따뜻한 테라코타</button>
+            <button type="button" class="chip" data-single="accentTone" data-val="포레스트 그린">포레스트 그린</button>
+            <button type="button" class="chip" data-single="accentTone" data-val="차분한 버건디">차분한 버건디</button>
+            <button type="button" class="chip" data-single="accentTone" data-val="모노톤 블랙">모노톤 블랙</button>
+            <button type="button" class="chip" data-single="accentTone" data-val="로고 색에 맞추기">로고 색에 맞추기</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="flabel">대표 글씨체 느낌 (1개 선택)</label>
+          <div class="chips" id="fontStyleChips">
+            <button type="button" class="chip active" data-single="fontStyle" data-val="모던 깔끔 고딕 (신뢰·세련)">모던 깔끔 고딕</button>
+            <button type="button" class="chip" data-single="fontStyle" data-val="잡지 감성 명조 (고급·차분)">잡지 감성 명조</button>
+            <button type="button" class="chip" data-single="fontStyle" data-val="부드러운 둥근체 (친근·따뜻)">부드러운 둥근체</button>
+            <button type="button" class="chip" data-single="fontStyle" data-val="힘 있는 굵은 제목형 (임팩트)">힘 있는 굵은 제목형</button>
+            <button type="button" class="chip" data-single="fontStyle" data-val="디자이너 추천 맡기기">디자이너 추천 맡기기</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">8. 마음에 든 한솔 견본 인상 선택 (최대 3개)</h3>
+        <p class="card-sub">가장 마음에 드는 구도나 분위기를 눌러주세요. 참고 사이트 주소가 있다면 아래에 적어주셔도 좋습니다.</p>
+        <div class="sample-grid" id="sampleGrid"></div>
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="field">
+            <label class="flabel" for="qNoticeBar">맨 위 한 줄 알림 띠 문구 (선택)</label>
+            <input class="finput" id="qNoticeBar" type="text" placeholder="예: 12월 신규 수강생 선착순 모집 중" />
+          </div>
+          <div class="field">
+            <label class="flabel" for="qRefMemo">참고하고 싶은 웹사이트 주소 · 메모</label>
+            <input class="finput" id="qRefMemo" type="text" placeholder="예: 깔끔한 여백 위주, 너무 화려하지 않게" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4단계: 후기 · FAQ · 사진 첨부 ==================== -->
+    <section class="step-panel" id="step-4">
+      <div class="step-head">
+        <span class="step-kicker">STEP 04 / 05</span>
+        <h2 class="step-title">신뢰를 높이는 <em>후기 · 자주 묻는 질문 · 사진</em>을 올려주세요</h2>
+        <p class="step-desc">사진이 아직 준비되지 않으셨으면 나중에 카톡으로 천천히 보내주셔도 됩니다.</p>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">9. 실제 손님 · 수강생 후기 &amp; 자주 묻는 질문(FAQ)</h3>
+        <div class="field">
+          <label class="flabel" for="qReviews">실제 후기 내용 (카톡 후기 복사·붙여넣기 가능)</label>
+          <textarea class="ftextarea" id="qReviews" placeholder="성함은 개인정보 보호를 위해 '김** 님'처럼 가려서 정돈해 드립니다."></textarea>
+        </div>
+        <div class="field">
+          <label class="flabel">자주 묻는 질문 빠른 추가 (눌러서 넣기)</label>
+          <div class="chips" id="faqChips" style="margin-bottom:10px;">
+            <button type="button" class="chip" onclick="appendFaq('Q. 주차가 가능한가요?\nA. ')">+ 주차 안내</button>
+            <button type="button" class="chip" onclick="appendFaq('Q. 예약 취소나 환불 규정은 어떻게 되나요?\nA. ')">+ 예약·환불</button>
+            <button type="button" class="chip" onclick="appendFaq('Q. 초보자도 참여할 수 있나요?\nA. ')">+ 초보자 가능 여부</button>
+            <button type="button" class="chip" onclick="appendFaq('Q. 카드결제나 현금영수증 발급이 되나요?\nA. ')">+ 결제·영수증</button>
+            <button type="button" class="chip" onclick="appendFaq('Q. 전국 택배/온라인 진행도 가능한가요?\nA. ')">+ 택배·온라인</button>
+          </div>
+          <textarea class="ftextarea" id="qFaqs" placeholder="Q. 질문 내용&#10;A. 답변 내용"></textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">10. 로고 · 대표 사진 첨부 (최대 8장)</h3>
+        <p class="card-sub">올려주신 이미지는 선명도를 유지하면서 용량만 안전하게 최적화해 관리자 접수함으로 안전 전달됩니다.</p>
+        <div class="field">
+          <label class="flabel">현재 보유하신 자료 상태</label>
+          <div class="chips" id="assetChips">
+            <button type="button" class="chip" data-group="assets" data-val="로고 파일 있음">로고 파일 있음</button>
+            <button type="button" class="chip" data-group="assets" data-val="로고도 간단 제작 희망">로고 간단 제작 희망</button>
+            <button type="button" class="chip" data-group="assets" data-val="대표 사진 있음">대표 사진 있음</button>
+            <button type="button" class="chip" data-group="assets" data-val="브랜드 맞춤 이미지 보강 희망">맞춤 이미지 보강 희망</button>
+            <button type="button" class="chip" data-group="assets" data-val="사진은 추후 카톡 전달">추후 카톡 전달</button>
+          </div>
+        </div>
+
+        <div class="upload-zone">
+          <input type="file" id="mediaInput" accept="image/jpeg,image/png,image/webp" multiple style="display:none;" onchange="handleMediaSelect(event)" />
+          <p style="margin:0 0 10px;font-weight:700;">로고 · 매장 · 제품 · 대표 사진 파일 올리기</p>
+          <p style="margin:0 0 14px;font-size:0.84rem;color:var(--muted);">JPG · PNG · WEBP 지원 / 최대 8장 (자동 최적화 저장)</p>
+          <button type="button" class="btn-secondary" onclick="document.getElementById('mediaInput').click()">+ 사진 선택하기</button>
+        </div>
+        <div class="media-grid" id="mediaGrid"></div>
+
+        <label class="check-row" style="margin-top:14px;">
+          <input type="checkbox" id="qMosaicCheck" />
+          <span>사진 속 인물 얼굴은 자연스럽게 가리기(모자이크·블러 처리)를 원합니다.</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- ==================== 5단계: 옵션 세부 질문 · 최종 제출 ==================== -->
+    <section class="step-panel" id="step-5">
+      <div class="step-head">
+        <span class="step-kicker">STEP 05 / 05</span>
+        <h2 class="step-title">선택하신 <em>기능 세부 사항</em>을 확인하고 제출해 주세요</h2>
+        <p class="step-desc">제출하시면 관리자 접수함에 안전하게 기록되며, 입력하신 이메일로 내 답변 사본도 함께 보내드립니다.</p>
+      </div>
+
+      <div class="card" id="dynamicAddonCard">
+        <h3 class="card-title">11. 선택한 추가 기능 맞춤 질문</h3>
+        <p class="card-sub">1단계에서 고르신 기능에 필요한 질문만 자동으로 표시됩니다.</p>
+        <div id="dynamicAddonFields"></div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">12. 방문객 상담창 · 희망 일정 · 마지막 당부</h3>
+        <div class="field">
+          <label class="flabel">방문객이 상담·신청할 때 물어볼 항목 (복수 선택)</label>
+          <div class="chips" id="visitorFieldChips">
+            <button type="button" class="chip active" data-group="vfields" data-val="성함">성함</button>
+            <button type="button" class="chip active" data-group="vfields" data-val="연락처">연락처</button>
+            <button type="button" class="chip active" data-group="vfields" data-val="문의 내용">문의 내용</button>
+            <button type="button" class="chip" data-group="vfields" data-val="희망 날짜·시간">희망 날짜·시간</button>
+            <button type="button" class="chip" data-group="vfields" data-val="예산 범위">예산 범위</button>
+            <button type="button" class="chip" data-group="vfields" data-val="이메일">이메일</button>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label class="flabel" for="qReceiveVia">방문객 문의를 받아보실 창구</label>
+            <input class="finput" id="qReceiveVia" type="text" placeholder="예: 카카오톡 오픈채팅 + 이메일" />
+          </div>
+          <div class="field">
+            <label class="flabel" for="qDeadline">희망 완료 일정</label>
+            <input class="finput" id="qDeadline" type="text" placeholder="예: 2주 이내 / 급하지 않음" />
+          </div>
+        </div>
+        <div class="field">
+          <label class="flabel" for="qFinalMemo">마지막으로 꼭 당부하고 싶은 말씀</label>
+          <textarea class="ftextarea" id="qFinalMemo" placeholder="피하고 싶은 느낌이나 꼭 살리고 싶은 포인트를 편하게 적어주세요."></textarea>
+        </div>
+      </div>
+
+      <div class="card" style="background:var(--gold-tint);border-color:rgba(154,115,40,0.3);">
+        <h3 class="card-title">최종 제출 요약</h3>
+        <div id="finalSummaryBox" style="font-size:0.92rem;line-height:1.7;margin-bottom:14px;"></div>
+        <label class="check-row" style="background:var(--surface);">
+          <input type="checkbox" id="qAgreeSubmit" />
+          <span>작성한 내용을 한솔 웹스튜디오 홈페이지 제작 상담·진행 목적으로 수집·이용하며, <button type="button" onclick="openChecklistTermsModal()" style="background:none;border:0;padding:0;color:var(--gold-deep,#9a7328);font-weight:700;text-decoration:underline;cursor:pointer;font-size:inherit;">개인정보 처리방침 · 환불·수정 안내</button>를 확인하고 동의합니다. *</span>
+        </label>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-bg" id="checklistTermsModal" role="dialog" aria-modal="true" aria-labelledby="clTermsTitle" onclick="if(event.target===this) closeChecklistTermsModal()">
+    <div class="modal-box" style="max-width:560px;text-align:left;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+        <h3 id="clTermsTitle" style="margin:0;font-size:1.08rem;">개인정보 처리방침 · 환불·수정 안내</h3>
+        <button type="button" class="btn-secondary" style="min-height:36px;padding:6px 12px;" onclick="closeChecklistTermsModal()">닫기 ✕</button>
+      </div>
+      <div style="font-size:0.88rem;line-height:1.68;color:var(--body,#373d47);max-height:60vh;overflow-y:auto;display:grid;gap:10px;">
+        <div><strong>1. 개인정보 수집·이용</strong><br>입력하신 상호명·담당자명·연락처·이메일·업종·원고·첨부사진은 한솔 웹스튜디오(한솔광고) 홈페이지 제작 상담 및 진행 목적 외에는 사용하지 않으며, 제3자 제공이나 광고 목적 활용을 일절 하지 않습니다.</div>
+        <div><strong>2. 무상 수정 2회 기준</strong><br>모든 제작에는 기본 <strong>2회 무상 수정</strong>(문구·사진 교체, 색상·간격 미세 조정)이 포함됩니다. 2회 초과 또는 최초 합의 범위를 벗어나는 신규 화면·기능 추가는 사전 견적 안내 후 별도 진행됩니다.</div>
+        <div><strong>3. 단계별 환불 기준</strong><br>작업 착수 전 100% 환불 / 1차 시안 전달 후(수정 전) 실작업 공임 50% 공제 후 잔액 환불 / 수정 착수 및 최종 개통 완료 후 환불 불가.</div>
+        <div><strong>4. 납품 후 하자보수 · 자료 지연 · 소유권</strong><br>최종 개통일로부터 <strong>14일 이내</strong> 제작상 오류 무상 수리. 고객 자료 미전달로 <strong>30일 이상</strong> 중단 시 진행 단계 기준 정산 또는 보류. 잔금 완납 시 산출물 소유권은 고객님께 귀속되며, 기본 서버비 0원은 구글 기본 무료 제공량 기준(개인 도메인 실비 별도)입니다.</div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bottom-bar">
+    <div class="bottom-inner">
+      <button type="button" class="btn-secondary" id="prevBtn" onclick="stepMove(-1)" disabled>‹ 이전 단계</button>
+      <span class="step-counter num" id="stepCounter">1 / 5 단계</span>
+      <button type="button" class="btn-primary" id="nextBtn" onclick="stepMove(1)">다음 단계 ›</button>
+    </div>
+  </footer>
+
+  <!-- 모달: 제출 완료 -->
+  <div class="modal-bg" id="doneModal" role="dialog" aria-modal="true" aria-label="질문지 제출 완료">
+    <div class="modal-box">
+      <span class="step-kicker">제출 완료</span>
+      <h2 style="font-size:1.35rem;font-weight:800;margin-bottom:8px;">5단계 맞춤 질문지가 안전하게 접수되었습니다</h2>
+      <p id="doneDesc" style="font-size:0.92rem;color:var(--muted);margin:0 0 16px;"></p>
+      <div id="donePreview" style="background:#faf9f5;border:1px solid var(--hairline);border-radius:14px;padding:14px;font-size:0.86rem;white-space:pre-wrap;max-height:240px;overflow-y:auto;margin-bottom:16px;"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;">
+        <button type="button" class="btn-secondary" onclick="copySubmittedText()">전체 내용 복사</button>
+        <button type="button" class="btn-secondary" onclick="downloadSubmittedTxt()">메모 파일(.txt) 저장</button>
+        <button type="button" class="btn-primary" onclick="openKakaoAfterSubmit()">카톡으로 접수 알리기 ↗</button>
+      </div>
+      <div style="margin-top:12px;text-align:right;">
+        <button type="button" class="tool-btn" onclick="document.getElementById('doneModal').classList.remove('open')">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 모달: 빈 양식 복사 -->
+  <div class="modal-bg" id="blankModal" role="dialog" aria-modal="true" aria-label="빈 양식 복사" onclick="if(event.target===this) this.classList.remove('open')">
+    <div class="modal-box">
+      <h2 style="font-size:1.18rem;font-weight:800;margin-bottom:8px;">빈 질문지 텍스트 복사 (카톡·이메일 작성용)</h2>
+      <p style="font-size:0.88rem;color:var(--muted);margin:0 0 12px;">웹 화면에서 입력하기 어려우시면 아래 양식을 복사해 메모장이나 카톡으로 편하게 보내주셔도 됩니다.</p>
+      <pre id="blankTemplatePre" style="background:#faf9f5;border:1px solid var(--hairline);border-radius:12px;padding:14px;font-size:0.82rem;white-space:pre-wrap;max-height:280px;overflow-y:auto;margin:0 0 14px;"></pre>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button type="button" class="btn-secondary" onclick="document.getElementById('blankModal').classList.remove('open')">닫기</button>
+        <button type="button" class="btn-primary" onclick="copyBlankTemplate()">양식 복사하기</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastEl" role="status" aria-live="polite"></div>
+
+  <script>
+    const EMBED = window.__EMBED_ASSETS__ || (window.parent && window.parent.__EMBED_ASSETS__) || null;
+    function assetSrc(key, fallback) { return (EMBED && EMBED[key]) ? EMBED[key] : fallback; }
+    function escapeHtml(s) {
+      return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+    }
+    function safeImgSrc(src) {
+      const s = String(src || "").trim();
+      if (!s || /^\/\//.test(s)) return "";
+      return /^(https?:\/\/|\.\/|\.\.\/|\/|assets\/|samples\/|data:image\/(png|jpeg|jpg|webp);base64,)/i.test(s) ? s : "";
+    }
+    function fmtWon(n) { return Number(n || 0).toLocaleString("ko-KR") + "원"; }
+
+    const DRAFT_KEY = "hansol_checklist_draft_v5";
+    const LOCAL_SUBMISSIONS_KEY = "hansol_local_checklists_v5";
+
+    const PLANS = [
+      { key:"basic", code:"01", name:"기본형", price:110000, slots:4, tag:"", desc:"4화면 맞춤 소개 + 예약 연결 · 서버비 0원" },
+      { key:"admin", code:"02", name:"고급형", price:180000, slots:5, tag:"BEST", desc:"기본형 전체 포함 + 5화면 · 문구 직접 수정창" },
+      { key:"pro", code:"03", name:"비즈니스 종합형", price:320000, slots:5, tag:"7.5만 할인", desc:"고급형 전체 포함 + 신청함 · 게시판 1종 · 자동 메일" }
+    ];
+
+    const ADDONS = [
+      { id:"pages", name:"세부 상세화면 추가", unitPrice:40000, hasQty:true, unit:"장", maxQty:15, included:[], qLabel:"추가할 상세화면별 주제·이름을 적어주세요" },
+      { id:"apply", name:"자체 신청함 · 입금확인창", unitPrice:95000, hasQty:false, included:["pro"], incTxt:"03 기본 포함", qLabel:"모집 프로그램 이름 · 기수/정원 숫자 · 마감 조건" },
+      { id:"mail", name:"양방향 자동 메일 · 확인증", unitPrice:50000, hasQty:false, included:["pro"], incTxt:"03 무료 포함", qLabel:"신청 손님께 자동 발송할 안내 문구 · 준비물" },
+      { id:"board", name:"직접 올리는 게시판 · 후기창", unitPrice:70000, hasQty:true, unit:"종", maxQty:6, included:[], partialIncluded:["pro"], partialIncTxt:"03 1종 기본 포함 · 추가 +7만/종", qLabel:"만들 게시판 이름·분류 (예: 공지사항, 수강 후기)" },
+      { id:"crm", name:"단골 고객관리 · 엑셀 · QR", unitPrice:100000, hasQty:false, included:[], qLabel:"고객 분류 꼬리표 및 QR 홍보 활용 목적" },
+      { id:"calc", name:"실시간 견적 · 배송비 계산기", unitPrice:50000, hasQty:false, included:[], qLabel:"품목별 단가와 무료배송·할인 계산 규칙" },
+      { id:"domain", name:"개인 도메인 연결 · 검색/AI 등록", unitPrice:80000, hasQty:false, included:[], qLabel:"보유 도메인 주소 및 구입처 (가비아·카페24 등)" },
+      { id:"ai_photo", name:"맞춤 브랜드 이미지 제작 (4~5컷)", unitPrice:50000, hasQty:false, included:[], qLabel:"원하시는 브랜드 이미지 분위기·주요 피사체 (4~5컷)" },
+      { id:"rush", name:"급행 우선 제작 (2~3일 오픈)", unitPrice:70000, hasQty:false, included:[], qLabel:"희망 오픈 날짜 및 자료 전달 가능 시점" },
+      { id:"promo_kit", name:"오픈 홍보 키트 (인스타·배너 세트)", unitPrice:100000, hasQty:false, included:[], qLabel:"홍보물에 꼭 들어갈 핵심 문구·강조 혜택" },
+      { id:"pay", name:"카드결제 연동 공임 (사전 상담)", unitPrice:140000, hasQty:false, included:[], qLabel:"통신판매업 신고 및 결제사 심사 준비 상태" },
+      { id:"care_lite", name:"월 정기 관리 · 간편 (월 1회)", unitPrice:50000, isMonthly:true, exclusiveGroup:"care", priceLabel:"+월 50,000원 (무약정)", hasQty:false, included:[], qLabel:"주로 맡기실 월 1회 수정 내용 (예: 휴무일·가격 변경)" },
+      { id:"care_pro", name:"월 정기 관리 · 넉넉 (월 3회 · 오픈 기념)", unitPrice:70000, isMonthly:true, exclusiveGroup:"care", priceLabel:"오픈 기념 +월 70,000원 (정가 10만)", hasQty:false, included:[], qLabel:"주로 맡기실 월 3회 수정·배너 교체 내용" },
+      { id:"print", name:"수건·답례품·명함 QR·현수막 연계", unitPrice:0, customPriceTxt:"별도 견적", hasQty:false, included:[], qLabel:"함께 맞추고 싶은 제작물 종류·대략 수량·필요 일정" }
+    ];
+
+    const PARTNERS = [
+      { key:"none", name:"해당 없음 (일반 정찰제)", shortName:"", rate:0 },
+      { key:"sarahill", name:"사라힐 SARAHILL 이용 고객 (제작비 15% 할인)", shortName:"사라힐 SARAHILL", rate:0.15 }
+    ];
+
+    const SAMPLES = [
+      { id:"smp-01", title:"병원·의원 『온결 의원』", cat:"의료 신뢰 · 큰글씨", imgKey:"s1", thumb:"assets/samples-v2/hs01-clinic-hero.jpg" },
+      { id:"smp-02", title:"학원·교육 『청람 에듀』", cat:"커리큘럼 · 진단 예약", imgKey:"s2", thumb:"assets/samples-v2/hs02-academy-hero.jpg" },
+      { id:"smp-03", title:"카페·매장 『소월 로스터리』", cat:"공간 화보 · 메뉴/원두", imgKey:"s3", thumb:"assets/samples-v2/hs03-roastery-hero.jpg" },
+      { id:"smp-04", title:"1인 전문가 『서진우 자문소』", cat:"흑요석 하이엔드 · 명함", imgKey:"s4", thumb:"assets/samples-v2/hs04-advisor-hero.jpg" },
+      { id:"smp-05", title:"브랜드관 『아뜰리에 율』", cat:"룩북 · 주문/배송 계산기", imgKey:"s5", thumb:"assets/samples-v2/hs05-brand-hero.jpg" },
+      { id:"smp-06", title:"상세페이지 『결 동백 앰플』", cat:"원료 돋보기 · 세트 할인", imgKey:"s6", thumb:"assets/samples-v2/hs06-detail-hero.jpg" }
+    ];
+
+    const GREETING_BY_IND = {
+      creator: [
+        { label:"① 담백한 전문가형", text:"안녕하세요. 현장에서 쌓아온 경험과 진심을 담아 1:1 맞춤 솔루션을 전하는 [브랜드명]입니다. 처음 오신 분도 한눈에 흐름을 이해하실 수 있도록 꼭 필요한 이야기만 정돈해 담았습니다." },
+        { label:"② 따뜻한 동행형", text:"혼자 고민하던 시간을 줄여드리고, 가장 나다운 속도로 결과를 만들 수 있도록 곁에서 돕습니다. 궁금한 점이 있으시면 언제든 편하게 문을 두드려 주세요." },
+        { label:"③ 명쾌한 성과형", text:"복잡한 설명보다 검증된 커리큘럼과 실제 변화로 답합니다. 지금 바로 필요한 과정을 확인하고 1분 만에 상담을 예약해 보세요." }
+      ],
+      academy: [
+        { label:"① 학부모 안심형", text:"아이의 속도와 가능성을 존중하며, 탄탄한 기본기부터 실전 성장까지 책임 있게 지도합니다. 수업 일정과 입학 상담을 한눈에 확인해 보세요." },
+        { label:"② 체계적 커리큘럼형", text:"입문부터 실전 완성까지 단계별로 설계된 맞춤 교육 과정을 운영합니다. 실제 수강생 후기와 모집 일정을 바로 확인하실 수 있습니다." },
+        { label:"③ 활기찬 커뮤니티형", text:"함께 배우고 성장하는 즐거움이 있는 공간입니다. 처음 참여하시는 분도 어색하지 않게 친절히 안내해 드립니다." }
+      ],
+      shop: [
+        { label:"① 정성 수제 공방형", text:"매일 아침 좋은 재료만 골라 정성껏 빚어냅니다. 받는 분의 하루가 조금 더 따뜻해지길 바라는 마음으로 하나하나 준비했습니다." },
+        { label:"② 깔끔한 메뉴·주문형", text:"대표 메뉴부터 가격표, 예약·택배 안내까지 한눈에 보실 수 있습니다. 원하시는 구성을 골라 간편하게 문의해 주세요." },
+        { label:"③ 감성 브랜드형", text:"일상에 잔잔한 쉼표가 되어주는 작은 공간입니다. 계절마다 달라지는 시그니처 메뉴와 공간의 이야기를 만나보세요." }
+      ],
+      pro: [
+        { label:"① 신뢰·권위형", text:"정확한 진단과 투명한 절차로 의뢰인의 소중한 권익을 지킵니다. 대표 전문가의 이력과 주요 해결 사례를 직접 확인해 보세요." },
+        { label:"② 문턱 낮은 친절 상담형", text:"어려운 전문 용어 대신 쉬운 말로 현재 상황을 명쾌하게 짚어드립니다. 부담 없는 첫 상담으로 가장 안전한 방향을 찾아드립니다." },
+        { label:"③ 원스톱 해결형", text:"초기 검토부터 마무리 실행까지 한 팀이 책임지고 동행합니다. 필요한 서류와 진행 절차를 한눈에 정리해 두었습니다." }
+      ],
+      local: [
+        { label:"① 동네 단골 신뢰형", text:"지역에서 오랜 시간 변함없는 정직함으로 함께해 왔습니다. 믿고 맡기실 수 있도록 투명한 가격과 실제 작업 사례를 그대로 공개합니다." },
+        { label:"② 빠른 견적·문의형", text:"필요하신 품목과 수량만 알려주시면 가장 합리적인 방법으로 빠르게 안내해 드립니다. 전화나 카톡으로 편하게 물어보세요." },
+        { label:"③ 친근한 인사형", text:"처음 방문하시는 분도 편하게 둘러보실 수 있도록 주요 안내를 한곳에 모았습니다. 언제든 편한 시간에 찾아주세요." }
+      ]
+    };
+
+    const state = {
+      step: 1,
+      plan: "admin",
+      partner: "none",
+      addons: {},
+      industry: "creator",
+      bgTone: "따뜻한 아이보리 · 종이",
+      accentTone: "샴페인 골드",
+      fontStyle: "모던 깔끔 고딕 (신뢰·세련)",
+      samples: [],
+      offline: [],
+      assets: [],
+      vfields: ["성함", "연락처", "문의 내용"],
+      menuSlots: [
+        { name: "브랜드 소개", content: "" },
+        { name: "대표 서비스 · 과정", content: "" },
+        { name: "가격표 · 안내", content: "" },
+        { name: "실제 후기 · 사례", content: "" },
+        { name: "상담 · 오시는 길", content: "" },
+        { name: "추가 상세 화면", content: "" }
+      ],
+      addonAnswers: {},
+      media: [],
+      submittedText: "",
+      dirty: false
+    };
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toastEl");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    async function copyTextSafe(txt) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(txt);
+          return true;
+        }
+      } catch (e) {}
+      const ta = document.createElement("textarea");
+      ta.value = txt;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      return true;
+    }
+
+    function toggleLargeText() {
+      const on = document.documentElement.classList.toggle("large-text");
+      document.getElementById("largeTextBtn").classList.toggle("active", on);
+      showToast(on ? "큰글씨 모드가 켜졌습니다." : "기본 글씨 크기로 돌아왔습니다.");
+    }
+
+    function getQuote() {
+      const plan = PLANS.find(p => p.key === state.plan) || PLANS[1];
+      const partner = PARTNERS.find(pt => pt.key === state.partner) || PARTNERS[0];
+      let oneTimeTotal = plan.price;
+      let monthlyTotal = 0;
+      const chosen = [];
+      let hasCustom = false;
+      ADDONS.forEach(a => {
+        const qty = Number(state.addons[a.id] || 0);
+        const inc = a.included.includes(plan.key);
+        const isPartial = Array.isArray(a.partialIncluded) && a.partialIncluded.includes(plan.key);
+        if (qty > 0) {
+          if (a.customPriceTxt) {
+            hasCustom = true;
+            chosen.push(`${a.name}(${a.customPriceTxt})`);
+          } else if (inc) {
+            chosen.push(`${a.name}(${a.incTxt})`);
+          } else if (a.isMonthly) {
+            monthlyTotal += a.unitPrice;
+            chosen.push(a.name);
+          } else {
+            oneTimeTotal += a.unitPrice * qty;
+            const lbl = a.hasQty
+              ? (isPartial ? `${a.name} 추가 ${qty}${a.unit} (기본 1종 외)` : `${a.name} ${qty}${a.unit}`)
+              : a.name;
+            chosen.push(lbl);
+          }
+        }
+      });
+      const discountAmt = partner.rate > 0 ? Math.round(oneTimeTotal * partner.rate) : 0;
+      const netOneTime = Math.max(0, oneTimeTotal - discountAmt);
+      if (discountAmt > 0) {
+        chosen.push(`[제휴 할인] ${partner.shortName} ${Math.round(partner.rate * 100)}% (-${fmtWon(discountAmt)} · 이용 확인 후 적용)`);
+      }
+      const total = netOneTime + monthlyTotal;
+      return { plan, partner, oneTimeTotal: netOneTime, discountAmt, monthlyTotal, total, vatInc: Math.round(total * 1.1), chosen, hasCustom };
+    }
+
+    function renderPartners() {
+      const wrap = document.getElementById("partnerGrid");
+      if (!wrap) return;
+      wrap.innerHTML = PARTNERS.map(pt => `
+        <button type="button" class="chip ${(state.partner || "none") === pt.key ? "active" : ""}" onclick="selectPartner('${pt.key}')">${escapeHtml(pt.name)}</button>
+      `).join("");
+    }
+
+    function selectPartner(key) {
+      state.partner = key;
+      renderPartners();
+      updateQuoteBar();
+      saveDraft();
+    }
+
+    function renderPlans() {
+      const wrap = document.getElementById("planGrid");
+      wrap.innerHTML = PLANS.map(p => `
+        <button type="button" class="plan-card ${state.plan === p.key ? "active" : ""}" onclick="selectPlan('${p.key}')">
+          <div class="plan-top">
+            <span class="plan-name">${escapeHtml(p.code)} ${escapeHtml(p.name)}</span>
+            ${p.tag ? `<span class="plan-tag">${escapeHtml(p.tag)}</span>` : ""}
+          </div>
+          <div class="plan-price num">${fmtWon(p.price)}</div>
+          <div class="plan-desc">${escapeHtml(p.desc)}</div>
+        </button>
+      `).join("");
+    }
+
+    function selectPlan(key) {
+      state.plan = key;
+      renderPlans();
+      renderAddons();
+      renderMenuSlots();
+      renderDynamicAddonFields();
+      updateQuoteBar();
+      saveDraft();
+    }
+
+    function renderAddons() {
+      const wrap = document.getElementById("addonGrid");
+      wrap.innerHTML = ADDONS.map(a => {
+        const qty = Number(state.addons[a.id] || 0);
+        const inc = a.included.includes(state.plan);
+        const isPartial = !inc && Array.isArray(a.partialIncluded) && a.partialIncluded.includes(state.plan);
+        const priceLabel = a.customPriceTxt
+          ? a.customPriceTxt
+          : (inc ? `${a.incTxt} (무료)` : (a.priceLabel || (isPartial && qty === 0 ? a.partialIncTxt : `+${fmtWon(a.unitPrice)}${a.hasQty ? "/" + a.unit : ""}`)));
+        return `
+          <div class="addon-item ${qty > 0 ? "active" : ""}">
+            <label class="addon-check">
+              <input type="checkbox" ${qty > 0 ? "checked" : ""} onchange="toggleAddon('${a.id}', this.checked)" />
+              <span>
+                <span class="addon-name">${escapeHtml(a.name)}</span>
+                <span class="addon-meta num">${escapeHtml(priceLabel)}</span>
+              </span>
+            </label>
+            ${a.hasQty && qty > 0 ? `
+              <div class="qty-box">
+                <button type="button" class="qty-btn" onclick="changeAddonQty('${a.id}', -1)">-</button>
+                <span class="qty-val num">${qty}</span>
+                <button type="button" class="qty-btn" onclick="changeAddonQty('${a.id}', 1)">+</button>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleAddon(id, checked) {
+      const a = ADDONS.find(x => x.id === id);
+      if (checked && a && a.exclusiveGroup) {
+        ADDONS.forEach(other => {
+          if (other.id !== id && other.exclusiveGroup === a.exclusiveGroup) {
+            state.addons[other.id] = 0;
+          }
+        });
+      }
+      state.addons[id] = checked ? (state.addons[id] || 1) : 0;
+      renderAddons();
+      renderMenuSlots();
+      renderDynamicAddonFields();
+      updateQuoteBar();
+      saveDraft();
+    }
+
+    function changeAddonQty(id, delta) {
+      const a = ADDONS.find(x => x.id === id);
+      if (!a) return;
+      const next = Math.max(0, Math.min(a.maxQty || 10, (state.addons[id] || 0) + delta));
+      state.addons[id] = next;
+      renderAddons();
+      renderMenuSlots();
+      renderDynamicAddonFields();
+      updateQuoteBar();
+      saveDraft();
+    }
+
+    function updateQuoteBar() {
+      const q = getQuote();
+      document.getElementById("quoteDetailTxt").textContent =
+        `${q.plan.code} ${q.plan.name}` + (q.chosen.length ? ` + ${q.chosen.join(", ")}` : "");
+      const mainAmt = q.monthlyTotal > 0
+        ? `${fmtWon(q.oneTimeTotal)} + 월 ${Math.round(q.monthlyTotal / 10000)}만`
+        : fmtWon(q.oneTimeTotal);
+      document.getElementById("quoteTotalTxt").textContent =
+        `${mainAmt} (${q.monthlyTotal > 0 ? "첫 달 합계 " : ""}부가세 포함 ${fmtWon(q.vatInc)})${q.hasCustom ? " · 오프라인 별도" : ""}`;
+    }
+
+    function renderGreetingPresets() {
+      const list = GREETING_BY_IND[state.industry] || GREETING_BY_IND.creator;
+      document.getElementById("greetingPresets").innerHTML = list.map((g, i) => `
+        <button type="button" class="chip" onclick="applyGreeting(${i})">${escapeHtml(g.label)}</button>
+      `).join("");
+    }
+
+    function applyGreeting(idx) {
+      const list = GREETING_BY_IND[state.industry] || GREETING_BY_IND.creator;
+      const item = list[idx];
+      if (!item) return;
+      const brand = (document.getElementById("qBrand").value || "").trim() || "우리 브랜드";
+      document.getElementById("qGreeting").value = item.text.replace("[브랜드명]", brand);
+      saveDraft();
+      showToast("인사말 예시가 채워졌습니다. 편하게 고쳐 쓰세요!");
+    }
+
+    function renderMenuSlots() {
+      const plan = PLANS.find(p => p.key === state.plan) || PLANS[1];
+      const extraPages = Number(state.addons.pages || 0);
+      const count = Math.min(6, plan.slots + (extraPages > 0 ? 1 : 0));
+      document.getElementById("slotCountBadge").textContent = `기본 ${plan.slots}화면${extraPages > 0 ? ` + 추가 ${extraPages}장` : ""}`;
+      const wrap = document.getElementById("menuSlotsWrap");
+      let html = "";
+      for (let i = 0; i < count; i++) {
+        const slot = state.menuSlots[i] || { name: `화면 ${i + 1}`, content: "" };
+        html += `
+          <div class="menu-slot">
+            <div class="menu-slot-head">
+              <span class="slot-badge num">화면 ${i + 1}</span>
+              <input class="finput" style="padding:9px 12px;" type="text" value="${escapeHtml(slot.name)}" placeholder="메뉴 이름 (예: 브랜드 소개)" oninput="updateSlot(${i}, 'name', this.value)" />
+            </div>
+            <textarea class="ftextarea" style="min-height:82px;" placeholder="이 화면에 꼭 들어가야 할 이야기나 항목을 편하게 적어주세요." oninput="updateSlot(${i}, 'content', this.value)">${escapeHtml(slot.content)}</textarea>
+          </div>
+        `;
+      }
+      wrap.innerHTML = html;
+    }
+
+    function updateSlot(idx, field, val) {
+      if (!state.menuSlots[idx]) state.menuSlots[idx] = { name: "", content: "" };
+      state.menuSlots[idx][field] = val;
+      saveDraft();
+    }
+
+    function renderSamples() {
+      const wrap = document.getElementById("sampleGrid");
+      wrap.innerHTML = SAMPLES.map(s => {
+        const active = state.samples.includes(s.title);
+        const src = safeImgSrc(assetSrc(s.imgKey, s.thumb));
+        return `
+          <button type="button" class="sample-card ${active ? "active" : ""}" onclick="toggleSample('${escapeHtml(s.title)}')">
+            <img class="sample-thumb" src="${src}" alt="${escapeHtml(s.title)}" loading="lazy" />
+            <span class="sample-title">${active ? "✓ " : ""}${escapeHtml(s.title)}</span>
+            <span class="sample-cat">${escapeHtml(s.cat)}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function toggleSample(title) {
+      const idx = state.samples.indexOf(title);
+      if (idx >= 0) state.samples.splice(idx, 1);
+      else {
+        if (state.samples.length >= 3) { showToast("견본은 최대 3개까지 고르실 수 있습니다."); return; }
+        state.samples.push(title);
+      }
+      renderSamples();
+      saveDraft();
+    }
+
+    function appendFaq(snippet) {
+      const ta = document.getElementById("qFaqs");
+      ta.value = (ta.value.trim() ? ta.value.trim() + "\n\n" : "") + snippet;
+      ta.focus();
+      saveDraft();
+    }
+
+    function compressImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("read_fail"));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("img_fail"));
+          img.onload = () => {
+            const maxDim = 1280;
+            let w = img.width, h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) { h = Math.round(h * maxDim / w); w = maxDim; }
+              else { w = Math.round(w * maxDim / h); h = maxDim; }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w; canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            let quality = 0.82;
+            let dataUrl = canvas.toDataURL("image/jpeg", quality);
+            while (dataUrl.length > 520000 && quality > 0.35) {
+              quality -= 0.1;
+              dataUrl = canvas.toDataURL("image/jpeg", quality);
+            }
+            let scale = 0.8;
+            while (dataUrl.length > 630000 && w > 480 && h > 480) {
+              w = Math.round(w * scale);
+              h = Math.round(h * scale);
+              canvas.width = w; canvas.height = h;
+              ctx.fillStyle = "#ffffff";
+              ctx.fillRect(0, 0, w, h);
+              ctx.drawImage(img, 0, 0, w, h);
+              dataUrl = canvas.toDataURL("image/jpeg", 0.55);
+            }
+            resolve({
+              fileName: String(file.name || "photo.jpg").slice(0, 80),
+              mimeType: "image/jpeg",
+              dataUrl,
+              sizeBytes: Math.round(dataUrl.length * 0.75)
+            });
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleMediaSelect(e) {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      const room = 8 - state.media.length;
+      if (room <= 0) { showToast("사진은 최대 8장까지 첨부하실 수 있습니다."); e.target.value = ""; return; }
+      const target = files.slice(0, room);
+      showToast("사진을 선명하게 최적화하는 중입니다...");
+      for (const f of target) {
+        if (!/^image\/(jpeg|png|webp)$/i.test(f.type)) continue;
+        try {
+          const item = await compressImageFile(f);
+          state.media.push(item);
+        } catch (err) {}
+      }
+      e.target.value = "";
+      renderMediaGrid();
+      showToast(`사진 ${state.media.length}장이 준비되었습니다.`);
+    }
+
+    function removeMedia(idx) {
+      state.media.splice(idx, 1);
+      renderMediaGrid();
+    }
+
+    function renderMediaGrid() {
+      const wrap = document.getElementById("mediaGrid");
+      if (!state.media.length) { wrap.innerHTML = ""; return; }
+      wrap.innerHTML = state.media.map((m, i) => `
+        <div class="media-card">
+          <img src="${safeImgSrc(m.dataUrl)}" alt="${escapeHtml(m.fileName)}" />
+          <div class="media-meta">
+            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(m.fileName)}</span>
+            <button type="button" class="media-del" onclick="removeMedia(${i})">삭제</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderDynamicAddonFields() {
+      const wrap = document.getElementById("dynamicAddonFields");
+      const activeAddons = ADDONS.filter(a => Number(state.addons[a.id] || 0) > 0 || a.included.includes(state.plan));
+      if (!activeAddons.length) {
+        wrap.innerHTML = `<p style="margin:0;font-size:0.9rem;color:var(--muted);">선택된 추가 기능이 없어 바로 아래 12번 항목으로 넘어가시면 됩니다.</p>`;
+        return;
+      }
+      wrap.innerHTML = activeAddons.map(a => `
+        <div class="addon-q-box">
+          <label class="flabel">${escapeHtml(a.name)}</label>
+          <span class="fhint">${escapeHtml(a.qLabel)}</span>
+          <textarea class="ftextarea" style="min-height:76px;background:#ffffff;" placeholder="간단히 메모해 주세요 (미정이면 '상담 후 결정')" oninput="updateAddonAnswer('${a.id}', this.value)">${escapeHtml(state.addonAnswers[a.id] || "")}</textarea>
+        </div>
+      `).join("");
+    }
+
+    function updateAddonAnswer(id, val) {
+      state.addonAnswers[id] = val;
+      saveDraft();
+    }
+
+    function renderFinalSummary() {
+      const q = getQuote();
+      const brand = (document.getElementById("qBrand").value || "").trim() || "미입력";
+      const client = (document.getElementById("qClientName").value || "").trim() || "미입력";
+      const phone = (document.getElementById("qPhone").value || "").trim() || "미입력";
+      const email = (document.getElementById("qEmail").value || "").trim() || "미입력";
+      const orderNo = (document.getElementById("qOrderNo").value || "").trim() || "상담 후 배정";
+      document.getElementById("finalSummaryBox").innerHTML =
+        `• <strong>주문번호</strong>: <span class="num">${escapeHtml(orderNo)}</span><br>` +
+        `• <strong>상호 / 의뢰인</strong>: ${escapeHtml(brand)} · ${escapeHtml(client)} (${escapeHtml(phone)})<br>` +
+        `• <strong>사본 이메일</strong>: ${escapeHtml(email)}<br>` +
+        `• <strong>선택 구성</strong>: ${escapeHtml(q.plan.code)} ${escapeHtml(q.plan.name)}${q.chosen.length ? " + " + escapeHtml(q.chosen.join(", ")) : ""}<br>` +
+        `• <strong>예상 금액</strong>: <span class="num">${fmtWon(q.total)} (부가세 포함 ${fmtWon(q.vatInc)})</span><br>` +
+        `• <strong>첨부 사진</strong>: <span class="num">${state.media.length}장</span>`;
+    }
+
+    function goStep(n) {
+      state.step = Math.max(1, Math.min(5, Number(n) || 1));
+      document.querySelectorAll(".step-panel").forEach((el, idx) => el.classList.toggle("active", idx + 1 === state.step));
+      document.querySelectorAll(".step-tab").forEach(btn => {
+        const s = Number(btn.dataset.step);
+        btn.classList.toggle("active", s === state.step);
+        btn.classList.toggle("done", s < state.step);
+      });
+      document.getElementById("progressFill").style.width = `${state.step * 20}%`;
+      document.getElementById("stepCounter").textContent = `${state.step} / 5 단계`;
+      document.getElementById("prevBtn").disabled = state.step === 1;
+      const nextBtn = document.getElementById("nextBtn");
+      if (state.step === 5) {
+        renderDynamicAddonFields();
+        renderFinalSummary();
+        nextBtn.textContent = "한솔 웹스튜디오로 제출하기 →";
+      } else {
+        nextBtn.textContent = "다음 단계 ›";
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function stepMove(delta) {
+      if (delta > 0 && state.step === 5) {
+        submitChecklist();
+        return;
+      }
+      goStep(state.step + delta);
+    }
+
+    function collectFormData() {
+      const q = getQuote();
+      const val = id => (document.getElementById(id)?.value || "").trim();
+      const menuText = state.menuSlots
+        .filter(s => s.name || s.content)
+        .map((s, i) => `[화면 ${i + 1}] ${s.name || "제목 미정"}\n${s.content || "(추후 보완)"}`)
+        .join("\n\n");
+      const addonDetailText = Object.entries(state.addonAnswers)
+        .filter(([, v]) => String(v || "").trim())
+        .map(([k, v]) => {
+          const a = ADDONS.find(x => x.id === k);
+          return `- ${a ? a.name : k}: ${String(v).trim()}`;
+        }).join("\n");
+
+      return {
+        orderNo: val("qOrderNo"),
+        planCode: `${q.plan.code} ${q.plan.name}`,
+        addonsText: q.chosen.join(", "),
+        supplyAmount: q.total,
+        vatIncludedAmount: q.vatInc,
+        brandName: val("qBrand"),
+        clientName: val("qClientName"),
+        phone: val("qPhone"),
+        email: val("qEmail"),
+        desiredSlug: val("qSlug"),
+        displayContact: val("qDisplayContact"),
+        address: val("qAddress"),
+        legalFooter: val("qLegalFooter"),
+        offlineBundle: state.offline.join(", "),
+        industry: state.industry,
+        slogan: val("qSlogan"),
+        greeting: val("qGreeting"),
+        bio: val("qBio"),
+        channels: val("qChannels"),
+        menuDraft: menuText,
+        priceTable: val("qPriceTable"),
+        bgTone: state.bgTone,
+        accentTone: state.accentTone,
+        fontStyle: state.fontStyle,
+        preferredSamples: state.samples.join(", "),
+        noticeBar: val("qNoticeBar"),
+        refMemo: val("qRefMemo"),
+        reviews: val("qReviews"),
+        faqs: val("qFaqs"),
+        assetStatus: state.assets.join(", "),
+        mosaicRequested: Boolean(document.getElementById("qMosaicCheck")?.checked),
+        addonDetails: addonDetailText,
+        visitorFields: state.vfields.join(", "),
+        receiveVia: val("qReceiveVia"),
+        deadline: val("qDeadline"),
+        finalMemo: val("qFinalMemo"),
+        mediaCount: state.media.length
+      };
+    }
+
+    function buildSummaryText(d) {
+      return [
+        "[한솔 웹스튜디오 — 5단계 맞춤 제작 질문지 접수본]",
+        `• 주문번호: ${d.orderNo || "상담 후 배정"}`,
+        `• 선택 등급: ${d.planCode}${d.addonsText ? " + " + d.addonsText : ""}`,
+        `• 예상 금액: ${fmtWon(d.supplyAmount)} (부가세 포함 ${fmtWon(d.vatIncludedAmount)})`,
+        "",
+        "[1단계 · 기본 정보]",
+        `- 브랜드/상호: ${d.brandName}`,
+        `- 의뢰인: ${d.clientName} / 연락처: ${d.phone} / 이메일: ${d.email || "미입력"}`,
+        `- 희망 영문주소: ${d.desiredSlug || "미정"} / 문의처: ${d.displayContact || "미입력"}`,
+        `- 오시는 길: ${d.address || "미입력"} / 법적 표기: ${d.legalFooter || "미입력"}`,
+        `- 오프라인 제작물: ${d.offlineBundle || "홈페이지만 제작"}`,
+        "",
+        "[2단계 · 인사말 · 메뉴 원고]",
+        `- 대표 슬로건: ${d.slogan || "미입력"}`,
+        `- 인사말: ${d.greeting || "미입력"}`,
+        `- 약력/강점: ${d.bio || "미입력"}`,
+        `- 기존 채널: ${d.channels || "미입력"}`,
+        `- 메뉴 원고:\n${d.menuDraft || "미입력"}`,
+        "",
+        "[3단계 · 가격표 · 색감 · 견본]",
+        `- 가격표/시간표:\n${d.priceTable || "미입력"}`,
+        `- 분위기/강조/글씨체: ${d.bgTone} / ${d.accentTone} / ${d.fontStyle}`,
+        `- 마음에 든 견본: ${d.preferredSamples || "디자이너 추천"}`,
+        `- 상단 알림띠: ${d.noticeBar || "없음"} / 참고 메모: ${d.refMemo || "없음"}`,
+        "",
+        "[4단계 · 후기 · FAQ · 사진]",
+        `- 후기: ${d.reviews || "없음"}`,
+        `- FAQ: ${d.faqs || "없음"}`,
+        `- 자료 상태: ${d.assetStatus || "미선택"} / 첨부 사진: ${d.mediaCount}장 / 얼굴 가리기: ${d.mosaicRequested ? "희망" : "해당없음"}`,
+        "",
+        "[5단계 · 옵션 세부질문 · 일정]",
+        `- 옵션 세부 메모:\n${d.addonDetails || "없음"}`,
+        `- 방문객 상담항목: ${d.visitorFields || "기본"} / 수신 창구: ${d.receiveVia || "미입력"}`,
+        `- 희망 일정: ${d.deadline || "협의"} / 당부 말씀: ${d.finalMemo || "없음"}`
+      ].join("\n");
+    }
+
+    async function submitChecklist() {
+      const d = collectFormData();
+      const q = getQuote();
+      if (!d.brandName) { showToast("1단계의 공식 브랜드/상호명을 입력해 주세요."); goStep(1); document.getElementById("qBrand").focus(); return; }
+      if (!d.clientName) { showToast("1단계의 의뢰인 성함을 입력해 주세요."); goStep(1); document.getElementById("qClientName").focus(); return; }
+      if (!d.phone || d.phone.length < 6) { showToast("1단계의 연락처를 정확히 입력해 주세요."); goStep(1); document.getElementById("qPhone").focus(); return; }
+      if (d.email && !/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(d.email)) {
+        showToast("이메일 형식을 다시 확인해 주세요."); goStep(1); document.getElementById("qEmail").focus(); return;
+      }
+      if (!document.getElementById("qAgreeSubmit").checked) { showToast("개인정보 수집·이용 동의에 체크해 주세요."); return; }
+
+      const nextBtn = document.getElementById("nextBtn");
+      nextBtn.disabled = true;
+      nextBtn.textContent = "안전하게 접수하는 중...";
+
+      const summaryText = buildSummaryText(d);
+      state.submittedText = summaryText;
+      const nowIso = new Date().toISOString();
+      const checklistId = `CHK_${Date.now().toString(36).toUpperCase()}_${Math.floor(1000 + Math.random() * 9000)}`;
+      const normalizedOrderNo = d.orderNo.toUpperCase().replace(/[^A-Z0-9-]/g, "");
+      const cleanOrderNo = /^HS-[A-Za-z0-9-]{4,32}$/.test(normalizedOrderNo) ? normalizedOrderNo : "";
+      const mediaIds = state.media.map((_, idx) => `${checklistId}_M${idx + 1}`);
+      const menuCopies = state.menuSlots
+        .filter(s => (s.name || "").trim() || (s.content || "").trim())
+        .slice(0, 12)
+        .map((s, i) => `[화면 ${i + 1}] ${(s.name || "제목 미정").trim()}: ${(s.content || "").trim()}`.slice(0, 2400));
+
+      // Firestore 규칙(hansol-web-studio/firestore.rules → isValidChecklist)과 1:1 일치하는 정밀 페이로드
+      const docPayload = {
+        orderNo: cleanOrderNo,
+        plan: d.planCode.slice(0, 80),
+        addons: q.chosen.slice(0, 15).map(x => String(x).slice(0, 120)),
+        offlineItems: state.offline.slice(0, 12).map(x => String(x).slice(0, 80)),
+        totalSupply: Math.max(0, Math.round(Number(d.supplyAmount || 0))),
+        totalVatInc: Math.max(0, Math.round(Number(d.vatIncludedAmount || 0))),
+        brandName: d.brandName.slice(0, 100),
+        contactName: d.clientName.slice(0, 80),
+        phone: d.phone.slice(0, 30),
+        email: d.email.slice(0, 120),
+        address: d.address.slice(0, 250),
+        legalInfo: [d.displayContact, d.legalFooter].filter(Boolean).join(" / ").slice(0, 1000),
+        industry: (d.industry || "creator").slice(0, 80),
+        slogan: d.slogan.slice(0, 300),
+        greeting: [d.greeting, d.bio ? "\n[대표 약력·강점]\n" + d.bio : ""].filter(Boolean).join("\n").slice(0, 3000),
+        menuCopies,
+        snsLinks: [d.desiredSlug ? "희망영문주소: " + d.desiredSlug : "", d.channels].filter(Boolean).join("\n").slice(0, 1500),
+        priceSchedule: d.priceTable.slice(0, 4000),
+        colorMood: `${d.bgTone} / ${d.accentTone}`.slice(0, 300),
+        fontStyle: d.fontStyle.slice(0, 100),
+        preferredSamples: state.samples.slice(0, 6).map(x => String(x).slice(0, 120)),
+        referenceNote: [d.noticeBar ? "상단띠: " + d.noticeBar : "", d.refMemo].filter(Boolean).join(" / ").slice(0, 2000),
+        reviewsText: d.reviews.slice(0, 4000),
+        faqText: d.faqs.slice(0, 4000),
+        portraitConsent: (d.mosaicRequested ? "얼굴 모자이크·가리기 희망" : "원본 사용 가능").slice(0, 100),
+        photoNote: d.assetStatus.slice(0, 1500),
+        optionDetails: [d.addonDetails, d.visitorFields ? "방문객 상담항목: " + d.visitorFields : "", d.receiveVia ? "수신창구: " + d.receiveVia : ""].filter(Boolean).join("\n").slice(0, 6000),
+        offlineDetails: d.offlineBundle.slice(0, 2000),
+        finalMemo: [d.deadline ? "희망일정: " + d.deadline : "", d.finalMemo].filter(Boolean).join("\n").slice(0, 2000),
+        formattedSummary: summaryText.slice(0, 14900),
+        mediaCount: state.media.length,
+        mediaIds,
+        agreedTerms: true,
+        status: "검토 전",
+        source: "hansol-v5-checklist",
+        createdAt: nowIso
+      };
+
+      let savedToCloud = false;
+      try {
+        if (window.HANSOL_NET && window.HANSOL_NET.isFirebaseConfigured()) {
+          const fb = await window.HANSOL_NET.initFirebase();
+          if (fb.ready && fb.db) {
+            await fb.db.collection("hansol_checklists").doc(checklistId).set(docPayload);
+            for (let i = 0; i < state.media.length; i++) {
+              const m = state.media[i];
+              const mediaId = mediaIds[i];
+              await fb.db.collection("hansol_checklist_media").doc(mediaId).set({
+                checklistId,
+                orderNo: cleanOrderNo,
+                fileName: m.fileName.slice(0, 180),
+                mimeType: m.mimeType,
+                dataUrl: m.dataUrl,
+                sizeBytes: Math.max(1, Math.min(700000, Math.round(Number(m.sizeBytes || 1)))),
+                sortOrder: i,
+                category: "upload",
+                createdAt: nowIso
+              });
+            }
+            savedToCloud = true;
+          }
+        }
+      } catch (err) {
+        console.warn("Firestore save fallback:", err);
+      }
+
+      // 로컬 미리보기 보관(연결 전 테스트용)
+      if (!savedToCloud) {
+        try {
+          const prev = JSON.parse(localStorage.getItem(LOCAL_SUBMISSIONS_KEY) || "[]");
+          prev.unshift(Object.assign({ id: checklistId }, docPayload, { mediaPreview: state.media }));
+          localStorage.setItem(LOCAL_SUBMISSIONS_KEY, JSON.stringify(prev.slice(0, 20)));
+        } catch (e) {}
+      }
+
+      // 양방향 자동 메일 발송 (관리자 admin@hansolwebstudio.example + 고객 사본)
+      if (window.HANSOL_NET && window.HANSOL_NET.isMailRelayConfigured()) {
+        window.HANSOL_NET.sendMailRelay({
+          eventType: "checklist",
+          orderNo: d.orderNo,
+          brand: d.brandName,
+          clientName: d.clientName,
+          planLabel: d.planCode,
+          customerEmail: d.email,
+          body: summaryText,
+          customerBody: summaryText + "\n\n[한솔 웹스튜디오 안내]\n- 보내주신 내용을 검토한 뒤 영업일 기준 24시간 이내에 연락드리겠습니다.\n- 추가 사진이나 급한 변경 사항은 공식 카카오 채널(https://pf.kakao.com/_htxbDX/chat)으로 편하게 말씀해 주세요."
+        });
+      }
+
+      state.dirty = false;
+      try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+      nextBtn.disabled = false;
+      nextBtn.textContent = "한솔 웹스튜디오로 제출하기 →";
+
+      document.getElementById("doneDesc").textContent = savedToCloud
+        ? `접수번호 ${checklistId}로 한솔 관리자 접수함에 안전하게 저장되었습니다.${d.email ? " 입력하신 이메일로도 사본을 발송했습니다." : ""}`
+        : `접수번호 ${checklistId}로 정리되었습니다. (미리보기 모드 — 정식 서버 연결 시 관리자 접수함에 자동 저장됩니다. 아래 버튼으로 카톡 전달도 바로 가능합니다!)`;
+      document.getElementById("donePreview").textContent = summaryText;
+      document.getElementById("doneModal").classList.add("open");
+    }
+
+    async function copySubmittedText() {
+      await copyTextSafe(state.submittedText);
+      showToast("제출한 질문지 전체 내용이 복사되었습니다!");
+    }
+
+    function downloadSubmittedTxt() {
+      const blob = new Blob([state.submittedText], { type: "text/plain;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `한솔웹스튜디오_맞춤질문지_${new Date().toISOString().slice(0,10)}.txt`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }
+
+    async function openKakaoAfterSubmit() {
+      await copyTextSafe(state.submittedText);
+      showToast("질문지 내용이 복사되었습니다. 카톡에 붙여넣어 주세요!");
+      const kakao = (window.HANSOL_CONFIG && window.HANSOL_CONFIG.kakaoOpenChatUrl) || "https://pf.kakao.com/_htxbDX/chat";
+      window.open(kakao, "_blank", "noopener,noreferrer");
+    }
+
+    function openBlankModal() {
+      document.getElementById("blankTemplatePre").textContent = [
+        "[한솔 웹스튜디오 — 5단계 맞춤 질문지 (간편 작성용)]",
+        "1. 희망 요금 등급 (기본형 11만 / 고급형 18만 / 비즈니스 종합형 32만 · 선택 월 관리 간편 5만 / 넉넉 오픈 기념 7만): ",
+        "2. 공식 브랜드·상호명 / 성함 / 연락처 / 이메일: ",
+        "3. 화면에 넣을 대표 슬로건 & 인사말: ",
+        "4. 메뉴별 들어갈 내용 (1~5화면): ",
+        "5. 상품·수업 가격표 및 운영시간: ",
+        "6. 원하시는 분위기·색감 (아이보리/화이트/흑요석 다크 등): ",
+        "7. 실제 고객 후기 & 자주 묻는 질문(FAQ): ",
+        "8. 희망 완료 일정 & 당부 말씀: "
+      ].join("\n");
+      document.getElementById("blankModal").classList.add("open");
+    }
+
+    async function copyBlankTemplate() {
+      await copyTextSafe(document.getElementById("blankTemplatePre").textContent);
+      showToast("빈 질문지 양식이 복사되었습니다!");
+    }
+
+    function saveDraft() {
+      state.dirty = true;
+      const fields = {};
+      document.querySelectorAll("input[id], textarea[id], select[id]").forEach(el => {
+        if (el.type === "file") return;
+        fields[el.id] = el.type === "checkbox" ? el.checked : el.value;
+      });
+      try {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify({
+          plan: state.plan, partner: state.partner, addons: state.addons, industry: state.industry,
+          bgTone: state.bgTone, accentTone: state.accentTone, fontStyle: state.fontStyle,
+          samples: state.samples, offline: state.offline, assets: state.assets, vfields: state.vfields,
+          menuSlots: state.menuSlots, addonAnswers: state.addonAnswers, fields
+        }));
+        const now = new Date();
+        document.getElementById("saveStatus").textContent =
+          `✓ ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")} 임시저장됨`;
+      } catch (e) {}
+    }
+
+    function loadDraft() {
+      try {
+        const raw = localStorage.getItem(DRAFT_KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        if (d.plan) state.plan = d.plan;
+        if (d.partner && PARTNERS.some(x => x.key === d.partner)) state.partner = d.partner;
+        if (d.addons) state.addons = d.addons;
+        if (d.industry) state.industry = d.industry;
+        if (d.bgTone) state.bgTone = d.bgTone;
+        if (d.accentTone) state.accentTone = d.accentTone;
+        if (d.fontStyle) state.fontStyle = d.fontStyle;
+        if (Array.isArray(d.samples)) state.samples = d.samples;
+        if (Array.isArray(d.offline)) state.offline = d.offline;
+        if (Array.isArray(d.assets)) state.assets = d.assets;
+        if (Array.isArray(d.vfields)) state.vfields = d.vfields;
+        if (Array.isArray(d.menuSlots)) state.menuSlots = d.menuSlots;
+        if (d.addonAnswers) state.addonAnswers = d.addonAnswers;
+        if (d.fields) {
+          Object.entries(d.fields).forEach(([id, v]) => {
+            const el = document.getElementById(id);
+            if (!el || el.type === "file") return;
+            if (el.type === "checkbox") el.checked = Boolean(v);
+            else el.value = v;
+          });
+        }
+      } catch (e) {}
+    }
+
+    function applyUrlParams() {
+      const p = new URLSearchParams(location.search);
+      const orderNo = (p.get("orderNo") || "").trim();
+      const name = (p.get("name") || "").trim();
+      const phone = (p.get("phone") || "").trim();
+      const email = (p.get("email") || "").trim();
+      const planParam = (p.get("planKey") || p.get("plan") || "").trim();
+      const addonsRaw = (p.get("addons") || "").trim();
+      if (!orderNo && !name && !planParam) {
+        try {
+          const lastRaw = localStorage.getItem("hansol_web_studio_last_order_v7") || localStorage.getItem("hansol_web_studio_last_order_v5");
+          if (lastRaw) {
+            const last = JSON.parse(lastRaw);
+            if (last && last.orderNo && !document.getElementById("qOrderNo").value) {
+              const banner = document.getElementById("prefillBanner");
+              document.getElementById("prefillText").innerHTML =
+                `최근 접수한 주문(<strong class="num">${escapeHtml(last.orderNo)}</strong> · ${escapeHtml(last.plan || "")})이 있습니다. ` +
+                `<button type="button" class="tool-btn" style="margin-left:6px;" onclick="applyLastOrderFromStorage()">주문 정보 불러오기</button>`;
+              banner.classList.add("show");
+            }
+          }
+        } catch (e) {}
+        return;
+      }
+
+      if (orderNo) {
+        document.getElementById("qOrderNo").value = orderNo;
+        const badge = document.getElementById("orderBadge");
+        badge.textContent = `주문번호 ${orderNo}`;
+        badge.style.display = "inline-block";
+      }
+      if (name) {
+        if (!document.getElementById("qClientName").value) document.getElementById("qClientName").value = name;
+        if (!document.getElementById("qBrand").value) document.getElementById("qBrand").value = name;
+      }
+      if (phone) document.getElementById("qPhone").value = phone;
+      if (email) document.getElementById("qEmail").value = email;
+
+      if (planParam) {
+        const byKey = PLANS.find(x => x.key === planParam);
+        const byName = PLANS.find(x => planParam.includes(x.name) || planParam.includes(x.code));
+        if (byKey) state.plan = byKey.key;
+        else if (byName) state.plan = byName.key;
+      }
+      const partnerParam = (p.get("partner") || "").trim().toLowerCase();
+      if (partnerParam && PARTNERS.some(x => x.key === partnerParam)) state.partner = partnerParam;
+      if (addonsRaw) {
+        addonsRaw.split(",").forEach(token => {
+          const [id, qtyStr] = token.split(":");
+          if (ADDONS.some(a => a.id === id)) {
+            state.addons[id] = Math.max(1, Number(qtyStr) || 1);
+          }
+        });
+      }
+
+      const banner = document.getElementById("prefillBanner");
+      document.getElementById("prefillText").innerHTML =
+        `<strong>✓ 메인에서 고르신 견적이 자동으로 불러와졌습니다!</strong>` +
+        (orderNo ? ` (주문번호 <span class="num">${escapeHtml(orderNo)}</span>)` : "") +
+        ` 빠진 항목만 편하게 채워주세요.`;
+      banner.classList.add("show");
+    }
+
+    function openChecklistTermsModal() {
+      const m = document.getElementById("checklistTermsModal");
+      if (m) m.classList.add("open");
+    }
+    function closeChecklistTermsModal() {
+      const m = document.getElementById("checklistTermsModal");
+      if (m) m.classList.remove("open");
+    }
+
+    function applyLastOrderFromStorage() {
+      try {
+        const last = JSON.parse(localStorage.getItem("hansol_web_studio_last_order_v7") || localStorage.getItem("hansol_web_studio_last_order_v5") || "null");
+        if (!last) return;
+        if (last.orderNo) {
+          document.getElementById("qOrderNo").value = last.orderNo;
+          const badge = document.getElementById("orderBadge");
+          badge.textContent = `주문번호 ${last.orderNo}`;
+          badge.style.display = "inline-block";
+        }
+        if (last.name) {
+          if (!document.getElementById("qClientName").value) document.getElementById("qClientName").value = last.name;
+          if (!document.getElementById("qBrand").value) document.getElementById("qBrand").value = last.name;
+        }
+        if (last.phone) document.getElementById("qPhone").value = last.phone;
+        if (last.email) document.getElementById("qEmail").value = last.email;
+        if (last.plan) {
+          const found = PLANS.find(x => last.plan.includes(x.name) || last.plan.includes(x.code));
+          if (found) state.plan = found.key;
+        }
+        renderPlans(); renderAddons(); updateQuoteBar(); renderMenuSlots(); renderDynamicAddonFields(); saveDraft();
+        document.getElementById("prefillBanner").classList.remove("show");
+        showToast("최근 주문 정보가 자동으로 채워졌습니다!");
+      } catch (e) {}
+    }
+
+    function bindChipGroups() {
+      document.querySelectorAll("#industryChips .chip").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.ind === state.industry);
+        btn.addEventListener("click", () => {
+          state.industry = btn.dataset.ind;
+          document.querySelectorAll("#industryChips .chip").forEach(b => b.classList.toggle("active", b.dataset.ind === state.industry));
+          renderGreetingPresets();
+          saveDraft();
+        });
+      });
+
+      document.querySelectorAll("[data-single]").forEach(btn => {
+        const key = btn.dataset.single;
+        btn.classList.toggle("active", state[key] === btn.dataset.val);
+        btn.addEventListener("click", () => {
+          state[key] = btn.dataset.val;
+          document.querySelectorAll(`[data-single="${key}"]`).forEach(b => b.classList.toggle("active", b.dataset.val === state[key]));
+          saveDraft();
+        });
+      });
+
+      document.querySelectorAll("[data-group]").forEach(btn => {
+        const grp = btn.dataset.group;
+        btn.classList.toggle("active", (state[grp] || []).includes(btn.dataset.val));
+        btn.addEventListener("click", () => {
+          const arr = state[grp] || (state[grp] = []);
+          const v = btn.dataset.val;
+          const idx = arr.indexOf(v);
+          if (idx >= 0) arr.splice(idx, 1);
+          else arr.push(v);
+          btn.classList.toggle("active", arr.includes(v));
+          saveDraft();
+        });
+      });
+    }
+
+    window.addEventListener("beforeunload", e => {
+      if (state.dirty) { e.preventDefault(); e.returnValue = ""; }
+    });
+
+    (function init() {
+      const logo = document.getElementById("brandLogoImg");
+      if (logo) logo.src = safeImgSrc(assetSrc("logo1a", "assets/logo-1a-cropped.jpg"));
+
+      loadDraft();
+      applyUrlParams();
+      renderPlans();
+      renderAddons();
+      renderPartners();
+      updateQuoteBar();
+      renderGreetingPresets();
+      renderMenuSlots();
+      renderSamples();
+      renderDynamicAddonFields();
+      bindChipGroups();
+      goStep(1);
+
+      document.querySelector("main").addEventListener("input", saveDraft);
+      document.querySelector("main").addEventListener("change", saveDraft);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>서진우 세무·경영 자문소 — 한솔 웹스튜디오 견본 04</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    /* 545개 기업 기준표: linear.app/DESIGN.md (#08090a 흑요석, #111317 ΔL 2.5% 표면, 1px 건축 구조선)
+       + 고유 골격: 왼쪽 316px 전 높이 연장 & 내부 안전 스크롤 대표 세무사 명함 타워 + 오른쪽 5장 다층 프라이빗 자문 덱 */
+    :root {
+      --canvas: #08090a;
+      --surface: #111317;
+      --surface-hi: #171a20;
+      --surface-soft: #1d2129;
+      --fg: #f3f5f8;
+      --secondary: #cbd2dc;
+      --muted: #8a8f98;
+      --brass: #d4ad6a;
+      --brass-soft: rgba(212, 173, 106, 0.14);
+      --accent: #5e6ad2;
+      --mint: #6ee7b7;
+      --warn: #fbbf24;
+      --primary-btn: #e5e5e6;
+      --on-primary: #08090a;
+      --hairline: #1e2025;
+      --hairline-hi: #2d3139;
+      --danger: #f87171;
+      --mono: "JetBrains Mono", monospace;
+      --r-card: 8px;
+      --r-ctrl: 6px;
+      --r-pill: 9999px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--canvas); color: var(--fg);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, sans-serif;
+      font-synthesis: none; line-height: 1.62;
+      overflow-x: hidden; -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    button, input, textarea { font-family: inherit; }
+    .num { font-variant-numeric: tabular-nums; }
+    :focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+    .pressable { transition: transform .12s ease, background-color .15s ease, border-color .15s ease, color .15s ease; }
+    .pressable:active:not(:disabled) { transform: scale(0.97); }
+    .prog-img { filter: blur(8px); opacity: 0.82; transition: filter .4s ease, opacity .4s ease; }
+    .prog-img.loaded { filter: blur(0); opacity: 1; }
+
+    /* 장면 전환 상단 황동 실선 */
+    .deck-bar {
+      position: fixed; top: 0; left: 0; height: 2.5px; width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--brass));
+      z-index: 105; opacity: 0; transition: width .28s ease-out, opacity .24s ease;
+    }
+
+    .hs-bar {
+      background: #0d0f14; color: #f4efe6;
+      border-bottom: 1px solid rgba(224,191,126,0.28);
+      padding: 8px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      font-size: 12.5px; position: relative; z-index: 85;
+    }
+    html.in-frame .hs-bar { display: none; }
+    .hs-bar-tag { color: #e0bf7e; font-weight: 700; }
+    .hs-bar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hs-bar-link {
+      display: inline-flex; align-items: center; min-height: 36px; padding: 6px 14px; border-radius: 999px;
+      text-decoration: none; font-size: 12.5px; font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.2); color: #f4efe6;
+    }
+    .hs-bar-link.gold { background: #e0bf7e; color: #08090a; border-color: #e0bf7e; }
+
+    /* ========== 핵심 수리: 왼쪽 316px 대표 세무사 명함 타워 (바깥 열 배경 연장 + 안쪽 안전 스크롤) ========== */
+    .exec-shell {
+      display: grid;
+      grid-template-columns: 316px minmax(0, 1fr);
+      min-height: 100dvh;
+    }
+    .tower-col {
+      background: var(--surface);
+      border-right: 1px solid var(--hairline);
+      min-width: 0;
+    }
+    .profile-tower {
+      background: var(--surface);
+      padding: 20px 20px 28px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+      position: sticky; top: 0;
+      min-height: 100dvh; max-height: 100dvh;
+      overflow-y: auto; overscroll-behavior: contain;
+      scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.2) transparent;
+    }
+    html:not(.in-frame) .profile-tower { min-height: calc(100dvh - 53px); }
+    .profile-tower > * { flex-shrink: 0; }
+    .profile-tower::-webkit-scrollbar { width: 5px; }
+    .profile-tower::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 999px; }
+
+    .pt-card {
+      background: var(--canvas); border: 1px solid var(--hairline-hi);
+      border-radius: var(--r-card); padding: 13px;
+    }
+    .pt-photo {
+      border-radius: var(--r-ctrl); overflow: hidden; aspect-ratio: 4 / 3.35;
+      margin-bottom: 10px; background: #14171d; position: relative;
+    }
+    .pt-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+    .pt-role { font-family: var(--mono); font-size: 11px; color: var(--brass); letter-spacing: 0.08em; display: block; margin-bottom: 2px; }
+    .pt-name { font-size: 17.5px; font-weight: 700; color: var(--fg); display: flex; align-items: center; justify-content: space-between; gap: 6px; white-space: nowrap; }
+    .pt-seal {
+      font-size: 11px; color: var(--brass); border: 1px solid rgba(212,173,106,0.5);
+      padding: 2px 6px; border-radius: 4px; flex-shrink: 0;
+    }
+    .pt-bio { margin: 7px 0 10px; font-size: 12.2px; color: var(--muted); line-height: 1.52; word-break: keep-all; }
+    .btn-vcf {
+      width: 100%; min-height: 40px; border-radius: var(--r-pill);
+      background: rgba(255,255,255,0.06); border: 1px solid var(--hairline-hi);
+      color: var(--fg); font-size: 12.8px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    }
+    .btn-vcf:hover { background: rgba(255,255,255,0.12); }
+
+    /* 5장 피치덱 목차 스위치 */
+    .deck-nav { display: flex; flex-direction: column; gap: 3px; }
+    .deck-btn {
+      border: 1px solid transparent; background: transparent; color: var(--muted);
+      padding: 9px 12px; min-height: 44px; border-radius: var(--r-ctrl);
+      display: flex; align-items: center; gap: 10px; cursor: pointer; text-align: left;
+      font-size: 13.8px; font-weight: 500; white-space: nowrap;
+    }
+    .deck-btn em { font-style: normal; font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+    .deck-btn:hover { color: var(--fg); background: rgba(255,255,255,0.04); }
+    .deck-btn.active {
+      background: var(--surface-hi); border-color: var(--hairline-hi);
+      color: var(--fg); font-weight: 600;
+    }
+    .deck-btn.active em { color: var(--brass); }
+
+    .pt-foot { font-size: 11.8px; color: var(--muted); border-top: 1px solid var(--hairline); padding-top: 12px; line-height: 1.6; }
+    .pt-foot strong { display: block; color: var(--secondary); margin-bottom: 2px; }
+    .mob-exec-head, .mob-exec-dock { display: none; }
+
+    /* ========== 오른쪽 다크 건축 프레젠테이션 덱 무대 ========== */
+    .deck-stage {
+      padding: 28px 38px 52px; max-width: 1100px; width: 100%; margin: 0 auto; min-width: 0;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .exec-topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 10px 16px; margin-bottom: 22px;
+      background: var(--surface); border: 1px solid var(--hairline-hi); border-radius: var(--r-card);
+      font-size: 12.5px; color: var(--secondary);
+    }
+    .et-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--mint); margin-right: 7px; }
+    .et-dot.off { background: var(--brass); }
+
+    .slide { display: none; animation: slideIn .24s ease-out; }
+    .slide.active { display: block; }
+    @keyframes slideIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+
+    .btn-pill-light {
+      background: var(--primary-btn); color: var(--on-primary); border: 0;
+      padding: 0 22px; min-height: 46px; border-radius: var(--r-pill);
+      font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+    .btn-pill-light:hover { background: #ffffff; }
+    .btn-pill-dark {
+      background: rgba(255,255,255,0.05); color: var(--fg); border: 1px solid var(--hairline-hi);
+      padding: 0 18px; min-height: 46px; border-radius: var(--r-pill);
+      font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+
+    .mono-kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 11.5px; color: var(--brass);
+      padding: 4px 11px; border-radius: var(--r-pill); border: 1px solid var(--hairline-hi);
+      background: var(--surface); margin-bottom: 12px;
+    }
+    .sub-sec-hd { margin: 28px 0 14px; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .sub-sec-hd h3 { margin: 0; font-size: 18px; font-weight: 600; color: var(--fg); }
+    .sub-sec-hd span { font-size: 12.8px; color: var(--muted); }
+
+    /* ========== 01 슬라이드: 브리핑 홈 + 4초 집무실 갤러리 + 14년 경력 연표 + NDA 직인 보증서 ========== */
+    .s1-top {
+      display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+      gap: 28px; align-items: center; margin-bottom: 22px;
+    }
+    .s1-top h1 {
+      margin: 0 0 14px; font-size: clamp(25px, 3.1vw, 37px); font-weight: 600;
+      line-height: 1.32; letter-spacing: -0.025em; word-break: keep-all;
+    }
+    .s1-top p { margin: 0 0 20px; font-size: 15px; color: var(--secondary); word-break: keep-all; }
+
+    .exec-reel {
+      border-radius: var(--r-card); overflow: hidden; border: 1px solid var(--hairline-hi);
+      background: var(--surface); padding: 10px;
+    }
+    .er-frame { position: relative; border-radius: var(--r-ctrl); overflow: hidden; aspect-ratio: 16 / 10; }
+    .er-frame img { width: 100%; height: 100%; object-fit: cover; }
+    .er-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 4px 2px; font-size: 12.5px; color: var(--secondary);
+    }
+    .er-btns { display: flex; gap: 6px; }
+    .er-btn {
+      width: 36px; height: 36px; border-radius: var(--r-ctrl);
+      border: 1px solid var(--hairline-hi); background: var(--canvas); color: var(--fg); cursor: pointer;
+    }
+
+    .arch-metrics {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      border: 1px solid var(--hairline-hi); border-radius: var(--r-card); overflow: hidden;
+      background: var(--surface); margin-bottom: 24px;
+    }
+    .am-cell { padding: 18px 20px; border-right: 1px solid var(--hairline); }
+    .am-cell:last-child { border-right: 0; }
+    .am-cell small { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+    .am-cell strong { display: block; font-family: var(--mono); font-size: 23px; color: var(--fg); margin-bottom: 3px; }
+    .am-cell span { font-size: 13px; color: var(--secondary); word-break: keep-all; }
+
+    .s1-bottom-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 18px; }
+    .career-box, .nda-box {
+      background: var(--surface); border: 1px solid var(--hairline-hi);
+      border-radius: var(--r-card); padding: 20px;
+    }
+    .career-row {
+      display: grid; grid-template-columns: 98px minmax(0, 1fr); gap: 12px;
+      padding: 10px 0; border-bottom: 1px solid var(--hairline); font-size: 13.8px;
+    }
+    .career-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .career-yr { font-family: var(--mono); font-size: 12px; color: var(--brass); padding-top: 2px; }
+    .career-row strong { display: block; color: var(--fg); margin-bottom: 2px; }
+    .career-row span { font-size: 12.8px; color: var(--muted); word-break: keep-all; }
+
+    .nda-img { border-radius: var(--r-ctrl); overflow: hidden; margin-bottom: 12px; border: 1px solid var(--hairline-hi); }
+    .nda-img img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .nda-pledge { display: flex; flex-direction: column; gap: 7px; font-size: 13.2px; color: var(--secondary); }
+    .nda-pledge div { display: flex; gap: 8px; align-items: flex-start; }
+    .nda-pledge b { color: var(--brass); font-family: var(--mono); }
+
+    /* ========== 02 슬라이드: 법인전환 절세 시뮬레이터 + 매출별 투명 수임료 안내표 ========== */
+    .slide-head { margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--hairline-hi); }
+    .slide-head h2 { margin: 4px 0 6px; font-size: clamp(22px, 2.6vw, 29px); font-weight: 600; line-height: 1.35; }
+    .slide-head p { margin: 0; font-size: 14.8px; color: var(--muted); word-break: keep-all; }
+
+    .sim-box {
+      background: var(--surface); border: 1px solid var(--hairline-hi);
+      border-radius: var(--r-card); padding: 24px;
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 26px; align-items: center;
+    }
+    .sim-label-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+    .sim-label-row span { font-size: 14px; font-weight: 600; color: var(--secondary); }
+    .sim-label-row strong { font-family: var(--mono); font-size: 24px; color: var(--brass); }
+
+    .tax-slider {
+      -webkit-appearance: none; appearance: none;
+      width: 100%; height: 8px; border-radius: 999px; background: #232730; outline: none; cursor: pointer;
+      margin-bottom: 18px;
+    }
+    .tax-slider::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none;
+      width: 24px; height: 24px; border-radius: 50%;
+      background: var(--fg); border: 3px solid var(--brass); cursor: grab;
+    }
+    .ind-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .ind-pill {
+      border: 1px solid var(--hairline-hi); background: var(--canvas); color: var(--muted);
+      padding: 8px 14px; min-height: 42px; border-radius: var(--r-ctrl);
+      font-size: 13.5px; font-weight: 600; cursor: pointer;
+    }
+    .ind-pill.active { border-color: var(--brass); color: var(--fg); background: var(--brass-soft); }
+
+    .bar-compare {
+      background: var(--canvas); border: 1px solid var(--hairline-hi);
+      border-radius: var(--r-card); padding: 20px;
+    }
+    .bc-row { margin-bottom: 14px; }
+    .bc-top { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 6px; }
+    .bc-top strong { font-family: var(--mono); }
+    .bc-track { height: 11px; background: #191c22; border-radius: 999px; overflow: hidden; }
+    .bc-fill { height: 100%; border-radius: 999px; transition: width .25s ease; }
+    .bc-fill.indiv { background: #64748b; }
+    .bc-fill.corp { background: linear-gradient(90deg, var(--accent), var(--brass)); }
+    .save-banner {
+      margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--hairline-hi);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .save-banner small { display: block; font-size: 12px; color: var(--muted); }
+    .save-banner strong { font-family: var(--mono); font-size: 21px; color: var(--brass); }
+
+    /* 투명 수임료 기준표 */
+    .fee-table-wrap {
+      background: var(--surface); border: 1px solid var(--hairline-hi);
+      border-radius: var(--r-card); overflow-x: auto;
+    }
+    .fee-table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+    .fee-table th, .fee-table td { padding: 13px 16px; border-bottom: 1px solid var(--hairline); text-align: left; }
+    .fee-table thead th { background: var(--canvas); color: var(--muted); font-size: 12px; font-weight: 600; }
+    .fee-table tbody tr:last-child td { border-bottom: 0; }
+    .fee-price { font-family: var(--mono); color: var(--brass); font-weight: 700; white-space: nowrap; }
+
+    /* ========== 03 슬라이드 (신규 체감 기능 ②): 세무조사 위험도 5문항 자가진단기 ========== */
+    .audit-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 22px; align-items: start; }
+    .chk-list { display: flex; flex-direction: column; gap: 10px; }
+    .chk-card {
+      width: 100%; border: 1px solid var(--hairline-hi); background: var(--surface);
+      border-radius: var(--r-card); padding: 14px 16px; text-align: left; cursor: pointer;
+      display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; align-items: center;
+      color: var(--fg);
+    }
+    .chk-card.checked { border-color: var(--brass); background: rgba(212,173,106,0.09); }
+    .chk-box {
+      width: 24px; height: 24px; border-radius: 5px; border: 1.5px solid var(--muted);
+      display: grid; place-items: center; font-size: 13px; font-weight: 800; color: transparent;
+    }
+    .chk-card.checked .chk-box { background: var(--brass); border-color: var(--brass); color: #08090a; }
+    .chk-card strong { display: block; font-size: 14.3px; font-weight: 600; word-break: keep-all; margin-bottom: 2px; }
+    .chk-card span { font-size: 12.5px; color: var(--muted); word-break: keep-all; }
+    .chk-pts { font-family: var(--mono); font-size: 11.5px; color: var(--brass); white-space: nowrap; }
+
+    .risk-panel {
+      background: var(--surface); border: 1px solid var(--hairline-hi);
+      border-radius: var(--r-card); padding: 22px; position: sticky; top: 20px;
+    }
+    .rp-score-row { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; }
+    .rp-score { font-family: var(--mono); font-size: 34px; font-weight: 700; color: var(--mint); }
+    .rp-badge { padding: 4px 10px; border-radius: var(--r-pill); font-size: 12px; font-weight: 700; background: rgba(110,231,183,0.14); color: var(--mint); }
+    .rp-meter { height: 10px; background: var(--canvas); border-radius: 999px; overflow: hidden; margin-bottom: 16px; border: 1px solid var(--hairline-hi); }
+    .rp-fill { height: 100%; width: 12%; background: var(--mint); transition: width .25s ease, background-color .25s ease; }
+    .rp-advice {
+      background: var(--canvas); border: 1px solid var(--hairline-hi); border-radius: var(--r-ctrl);
+      padding: 14px; font-size: 13.5px; color: var(--secondary); line-height: 1.65; margin-bottom: 16px; word-break: keep-all;
+    }
+
+    /* ========== 04 슬라이드: 세무조사·승계 해결 원장 5선 + 4단계 전담 프로세스 ========== */
+    .boardroom-banner {
+      border-radius: var(--r-card); overflow: hidden; border: 1px solid var(--hairline-hi); margin-bottom: 18px;
+    }
+    .boardroom-banner img { width: 100%; aspect-ratio: 21 / 7.2; object-fit: cover; }
+    .case-ledger { border: 1px solid var(--hairline-hi); border-radius: var(--r-card); overflow: hidden; background: var(--surface); margin-bottom: 24px; }
+    .case-item { border-bottom: 1px solid var(--hairline); }
+    .case-item:last-child { border-bottom: 0; }
+    .case-btn {
+      width: 100%; border: 0; background: transparent; color: var(--fg);
+      padding: 15px 20px; min-height: 54px; cursor: pointer; text-align: left;
+      display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; gap: 14px; align-items: center;
+    }
+    .case-code { font-family: var(--mono); font-size: 12px; color: var(--brass); }
+    .case-title { font-size: 15px; font-weight: 600; word-break: keep-all; }
+    .case-saving { font-family: var(--mono); font-size: 13.5px; color: var(--mint); white-space: nowrap; }
+    .case-detail {
+      display: none; padding: 0 20px 16px 146px; font-size: 13.8px; color: var(--secondary); word-break: keep-all; line-height: 1.68;
+    }
+    .case-item.open .case-detail { display: block; }
+
+    .proc-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .proc-card { background: var(--surface); border: 1px solid var(--hairline-hi); border-radius: var(--r-card); padding: 16px; }
+    .proc-card em { display: block; font-family: var(--mono); font-size: 11.5px; color: var(--brass); font-style: normal; margin-bottom: 6px; }
+    .proc-card strong { display: block; font-size: 14.5px; margin-bottom: 5px; word-break: keep-all; }
+    .proc-card p { margin: 0; font-size: 12.8px; color: var(--muted); word-break: keep-all; }
+
+    /* ========== 05 슬라이드: 달력·시간대 선택형 비공개 1:1 자문 예약장 ========== */
+    .consult-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 20px; align-items: start; }
+    .consult-card {
+      background: var(--surface); border: 1px solid var(--hairline-hi);
+      border-radius: var(--r-card); padding: 24px;
+    }
+    .c-group { margin-bottom: 18px; }
+    .c-label { display: block; font-size: 13.5px; font-weight: 600; color: var(--secondary); margin-bottom: 8px; }
+    .c-label em { font-style: normal; color: var(--brass); font-size: 12px; margin-left: 4px; }
+    .c-row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
+    .c-field input, .c-field textarea {
+      width: 100%; padding: 12px 14px; border: 1px solid var(--hairline-hi); border-radius: var(--r-ctrl);
+      background: var(--canvas); color: var(--fg); font-size: 16px; min-height: 48px;
+    }
+    .c-field.has-error input { border-color: var(--danger); }
+    .c-err { display: none; margin-top: 5px; font-size: 12.5px; color: var(--danger); }
+    .c-field.has-error .c-err { display: block; }
+
+    .office-side {
+      background: var(--surface); border: 1px solid var(--hairline-hi);
+      border-radius: var(--r-card); padding: 20px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .os-item { padding-bottom: 12px; border-bottom: 1px solid var(--hairline); font-size: 13.2px; color: var(--secondary); }
+    .os-item:last-child { border-bottom: 0; padding-bottom: 0; }
+    .os-item small { display: block; font-family: var(--mono); font-size: 11px; color: var(--brass); margin-bottom: 4px; }
+    .os-item strong { display: block; color: var(--fg); font-size: 14.5px; margin-bottom: 3px; }
+
+    .exec-footer {
+      margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--hairline);
+      display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      font-size: 12px; color: var(--muted);
+    }
+
+    .toast {
+      position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%) translateY(16px);
+      background: var(--primary-btn); color: var(--on-primary); padding: 11px 18px; border-radius: var(--r-pill);
+      font-size: 13.5px; font-weight: 700; opacity: 0; pointer-events: none;
+      transition: opacity .2s, transform .2s; z-index: 140; max-width: 92vw;
+      display: inline-flex; align-items: center; gap: 10px;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+    .toast-undo {
+      border: 0; background: #08090a; color: var(--brass); padding: 5px 11px;
+      border-radius: var(--r-pill); font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+
+    @media (max-width: 1000px) {
+      .exec-shell { grid-template-columns: 1fr; }
+      .tower-col, .profile-tower { display: none; }
+      .mob-exec-head {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        padding: 12px 16px; background: var(--surface); border-bottom: 1px solid var(--hairline);
+        position: sticky; top: 0; z-index: 70;
+      }
+      .mob-exec-head strong { font-size: 15.5px; }
+      .deck-stage { padding: 20px 16px calc(88px + env(safe-area-inset-bottom, 0px)); }
+      .s1-top, .s1-bottom-grid, .arch-metrics, .sim-box, .audit-grid, .consult-layout, .c-row2 { grid-template-columns: 1fr; }
+      .proc-grid { grid-template-columns: repeat(2, 1fr); }
+      .am-cell { border-right: 0; border-bottom: 1px solid var(--hairline); }
+      .case-btn { grid-template-columns: 1fr; gap: 4px; }
+      .case-detail { padding-left: 20px; }
+      .risk-panel { position: static; }
+      .mob-exec-dock {
+        display: grid; grid-template-columns: repeat(5, 1fr);
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 75;
+        background: rgba(17,19,23,0.98); border-top: 1px solid var(--hairline-hi);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      .mdk-btn {
+        border: 0; background: transparent; color: var(--muted); height: 56px;
+        font-size: 11.8px; font-weight: 600; cursor: pointer;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      }
+      .mdk-btn em { font-style: normal; font-family: var(--mono); font-size: 10px; }
+      .mdk-btn.active { color: var(--brass); background: rgba(212,173,106,0.08); }
+    }
+    @media (max-width: 580px) {
+      .proc-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-bar" id="deckBar" aria-hidden="true"></div>
+
+  <div class="hs-bar">
+    <span class="hs-bar-tag">한솔 웹스튜디오 견본 04 · 1인 전문가·세무 (고정 명함 타워 · 절세 계산 · 세무조사 진단형)</span>
+    <div class="hs-bar-actions">
+      <a class="hs-bar-link pressable" href="../index.html#works">← 한솔로 돌아가기</a>
+      <a class="hs-bar-link gold pressable" href="../index.html#quote">이 구성 견적에 담기 →</a>
+    </div>
+  </div>
+
+  <div class="mob-exec-head">
+    <strong>서진우 세무·경영 자문소</strong>
+    <button type="button" class="btn-vcf pressable" style="width:auto; min-height:36px; padding:0 12px;" onclick="downloadVcf()">📇 명함 저장</button>
+  </div>
+
+  <div class="exec-shell">
+    <!-- 왼쪽 316px 고정 대표 세무사 명함 타워 (바깥 열 배경 연장 + 안쪽 안전 스크롤) -->
+    <div class="tower-col">
+      <aside class="profile-tower" aria-label="대표 세무사 프로필 및 덱 메뉴">
+        <div class="pt-card">
+          <div class="pt-photo">
+            <img class="prog-img" src="../assets/samples-v2/hs04-tax-seo.jpg" alt="서진우 대표 세무사 초상 사진"  loading="lazy" decoding="async" />
+          </div>
+          <span class="pt-role">CHIEF TAX &amp; CFO ADVISOR</span>
+          <div class="pt-name">
+            <span>서진우 대표세무사</span>
+            <span class="pt-seal">세무사之印</span>
+          </div>
+          <p class="pt-bio">전 국세청 지방청 조사국 · 대형 회계법인 조세자문본부 출신 (14년 경력 · 100% 대표 직접 전담)</p>
+          <button type="button" class="btn-vcf pressable" onclick="downloadVcf()">📇 휴대폰에 명함 저장 (.vcf)</button>
+        </div>
+
+        <nav class="deck-nav" aria-label="자문 브리핑 목차">
+          <button type="button" class="deck-btn active pressable" data-sl="overview" onclick="goSlide('overview')">
+            <em>01</em><span>자문 철학 · 대표 이력</span>
+          </button>
+          <button type="button" class="deck-btn pressable" data-sl="sim" onclick="goSlide('sim')">
+            <em>02</em><span>절세 계산 · 투명 수임료</span>
+          </button>
+          <button type="button" class="deck-btn pressable" data-sl="audit" onclick="goSlide('audit')">
+            <em>03</em><span>세무조사 위험 자가진단</span>
+          </button>
+          <button type="button" class="deck-btn pressable" data-sl="cases" onclick="goSlide('cases')">
+            <em>04</em><span>익명 해결 원장 · 절차</span>
+          </button>
+          <button type="button" class="deck-btn pressable" data-sl="consult" onclick="goSlide('consult')">
+            <em>05</em><span>1:1 비공개 자문 예약</span>
+          </button>
+        </nav>
+
+        <div class="pt-foot num">
+          <strong>기밀 유지 협약(NDA) 기본 적용</strong>
+          직통 02-000-4428 (100% 예약제)<br />
+          평일 09:30 ~ 18:30 · 야간 예약 자문
+        </div>
+      </aside>
+    </div>
+
+    <!-- 오른쪽 다크 건축 프레젠테이션 덱 무대 -->
+    <main class="deck-stage">
+      <div>
+        <div class="exec-topbar num">
+          <div><i class="et-dot" id="officeDot"></i><span id="officeStatus">집무실 자문 운영 상태 확인 중</span></div>
+          <div style="display:flex; gap:12px; align-items:center;">
+            <span style="color:var(--brass);">전 의뢰 대표세무사 단독 배석</span>
+            <button type="button" class="btn-pill-dark pressable" style="min-height:32px; padding:0 12px; font-size:12px;" onclick="goSlide('audit')">⚡ 1분 세무위험 점검</button>
+          </div>
+        </div>
+
+        <!-- ========== 01 슬라이드: 자문 철학 · 4초 집무실 릴 · 14년 이력 연표 · NDA 직인 보증 ========== -->
+        <section class="slide active" id="slide-overview">
+          <div class="s1-top">
+            <div>
+              <span class="mono-kicker">01 · PRIVATE TAX &amp; CFO ADVISORY</span>
+              <h1>숫자 뒤에 숨은 과세 위험을<br />조사관의 시선으로 먼저 막습니다</h1>
+              <p>
+                수습 직원에게 장부만 넘기는 공장형 기장을 하지 않습니다. 법인 전환 시점 설계부터 가업 승계, 세무조사 사전 모의진단까지 서진우 대표 세무사가 연간 40개 기업만 단독 전담합니다.
+              </p>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="button" class="btn-pill-light pressable" onclick="goSlide('sim')">법인전환 절세액 계산하기 →</button>
+                <button type="button" class="btn-pill-dark pressable" onclick="goSlide('audit')">세무조사 위험도 5문항 점검</button>
+              </div>
+            </div>
+
+            <div class="exec-reel" id="execReel">
+              <div class="er-frame">
+                <img id="erImg" class="prog-img" src="../assets/samples-v2/hs04-advisor-hero.jpg" alt="서진우 세무·경영 자문소 집무 데스크"  loading="lazy" decoding="async" />
+              </div>
+              <div class="er-foot">
+                <span id="erCap">OFFICE 01 / 03 · 단독 대면 브리핑이 진행되는 대표 세무사 집무실</span>
+                <div class="er-btns">
+                  <button type="button" class="er-btn pressable" onclick="stepExecReel(-1)" aria-label="이전 사진">‹</button>
+                  <button type="button" class="er-btn pressable" onclick="stepExecReel(1)" aria-label="다음 사진">›</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="arch-metrics">
+            <div class="am-cell">
+              <small>누적 법인전환 · 조사 방어</small>
+              <strong>340+ CASES</strong>
+              <span>제조·병의원·IT 법인 집중 수행</span>
+            </div>
+            <div class="am-cell">
+              <small>5개년 누락 세액 경정청구 환급</small>
+              <strong>₩ 4.8B+</strong>
+              <span>과세관청 후속 추징 0건 검증 환급</span>
+            </div>
+            <div class="am-cell">
+              <small>연간 전담 기업 재계약률</small>
+              <strong>97.4%</strong>
+              <span>최대 40개사 총량 제한 밀착 자문</span>
+            </div>
+          </div>
+
+          <div class="s1-bottom-grid">
+            <div class="career-box">
+              <div class="sub-sec-hd" style="margin-top:0;">
+                <h3>대표 세무사 주요 실무 이력</h3>
+                <span class="num">2012 — 2026</span>
+              </div>
+              <div class="career-row">
+                <span class="career-yr">2021 — 현재</span>
+                <div>
+                  <strong>서진우 세무·경영 자문소 대표 세무사</strong>
+                  <span>중소·중견기업 법인전환, 가업승계 및 비정기 세무조사 전담 방어</span>
+                </div>
+              </div>
+              <div class="career-row">
+                <span class="career-yr">2017 — 2021</span>
+                <div>
+                  <strong>대형 회계법인 조세자문본부 수석 매니저</strong>
+                  <span>비상장주식 가치평가, 합병·분할 세무 실사 및 조세불복 심판청구 전담</span>
+                </div>
+              </div>
+              <div class="career-row">
+                <span class="career-yr">2012 — 2017</span>
+                <div>
+                  <strong>국세청 지방국세청 조사국 · 법인세과 조사관</strong>
+                  <span>법인 정기·특별 세무조사 및 고액 자금출처 조사 실무 수행</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="nda-box">
+              <div class="nda-img">
+                <img class="prog-img" src="../assets/samples-v2/hs04-seal-ledger.jpg" alt="황동 직인과 비공개 자문 원장 클로즈업"  loading="lazy" decoding="async" />
+              </div>
+              <div class="nda-pledge">
+                <div><b>01</b><span>상담 신청 시점부터 세무사법 제11조 비밀엄수 의무 및 별도 기밀유지협약(NDA) 즉시 발효</span></div>
+                <div><b>02</b><span>모든 결산·조정·소명 의견서는 대표 세무사가 직접 검토 후 직인 날인</span></div>
+                <div><b>03</b><span>수임 불발 시 제출하신 재무·계좌 기초 자료 당일 전량 파기 보장</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== 02 슬라이드: 법인전환 실시간 절세 시뮬레이터 + 매출 구간별 투명 수임료 안내표 ========== -->
+        <section class="slide" id="slide-sim">
+          <div class="slide-head">
+            <span class="mono-kicker">02 · LIVE CORPORATE TAX SIMULATOR &amp; FEE SCHEDULE</span>
+            <h2>개인사업자 ↔ 법인 전환 절세 계산기 &amp; 투명 수임료 기준표</h2>
+            <p>순이익 구간별 예상 세 부담 차이를 직접 비교하고, 숨김 없는 정찰제 자문 수임료 기준을 함께 확인하세요.</p>
+          </div>
+
+          <div class="sim-box">
+            <div>
+              <div class="sim-label-row">
+                <span>연간 예상 순이익 (과세표준 기준)</span>
+                <strong id="profitTxt">3.5억 원</strong>
+              </div>
+              <input type="range" min="10" max="100" step="5" value="35" class="tax-slider" id="taxSlider" oninput="calcTaxSim()" aria-label="연간 순이익 선택" />
+              <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin-top:-10px; margin-bottom:18px;" class="num">
+                <span>1억 원</span><span>5억 원</span><span>10억 원</span>
+              </div>
+
+              <span class="c-label">업종 특성 선택</span>
+              <div class="ind-pills" id="indPills">
+                <button type="button" class="ind-pill active pressable" data-rate="1" onclick="pickInd(this)">제조 · 도소매 · 유통</button>
+                <button type="button" class="ind-pill pressable" data-rate="0.92" onclick="pickInd(this)">IT · 디자인 · 지식서비스</button>
+                <button type="button" class="ind-pill pressable" data-rate="1.06" onclick="pickInd(this)">병의원 · 고소득 전문직</button>
+              </div>
+            </div>
+
+            <div class="bar-compare">
+              <div class="bc-row">
+                <div class="bc-top"><span>개인사업자 유지 시 예상 소득세·건보료</span><strong id="indivTaxTxt">약 1억 1,480만 원</strong></div>
+                <div class="bc-track"><div class="bc-fill indiv" id="indivBar" style="width:68%;"></div></div>
+              </div>
+              <div class="bc-row">
+                <div class="bc-top"><span>법인 전환 + 급여·배당 분산 최적화 시</span><strong id="corpTaxTxt" style="color:var(--brass);">약 6,890만 원</strong></div>
+                <div class="bc-track"><div class="bc-fill corp" id="corpBar" style="width:41%;"></div></div>
+              </div>
+
+              <div class="save-banner">
+                <div>
+                  <small>연간 예상 세 부담 절감 폭 (모의 추정치)</small>
+                  <strong id="saveTaxTxt">연 약 4,590만 원 절감 기대</strong>
+                </div>
+                <button type="button" class="btn-pill-light pressable" style="min-height:40px; padding:0 16px; font-size:13px;" onclick="applySimToConsult()">이 수치로 정밀 진단 신청 →</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="sub-sec-hd">
+            <h3>업종·규모별 투명 수임료 기준표 (부가세 별도)</h3>
+            <span>상담 전 예산 가늠을 돕기 위한 표준 기준이며 추가 강매가 없습니다</span>
+          </div>
+
+          <div class="fee-table-wrap">
+            <table class="fee-table" aria-label="세무 자문 수임료 안내표">
+              <thead>
+                <tr>
+                  <th>구분 프로그램</th>
+                  <th>추천 대상 규모</th>
+                  <th>핵심 포함 범위</th>
+                  <th>표준 수임료</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>성실신고 개인 프리미엄 기장</strong></td>
+                  <td>연매출 5억 ~ 20억 개인</td>
+                  <td>분기별 가결산 예상세액 브리핑 · 고용공제 점검 · 법인전환 시점 모니터링</td>
+                  <td class="fee-price">월 25만 원~</td>
+                </tr>
+                <tr>
+                  <td><strong>법인 상시 CFO 세무자문</strong></td>
+                  <td>연매출 10억 ~ 100억 법인</td>
+                  <td>대표 급여·배당·가지급금 분기 관리 · 모의 세무조사 연 1회 · 상시 직통 핫라인</td>
+                  <td class="fee-price">월 45만 원~</td>
+                </tr>
+                <tr>
+                  <td><strong>5개년 누락 세액 경정청구</strong></td>
+                  <td>최근 5년 직원 채용·연구개발 기업</td>
+                  <td>사전 환급 가능액 무료 정밀 검토 · 조사 위험 없는 안전 항목만 청구 진행</td>
+                  <td class="fee-price">착수금 0원 (환급 시 성공보수)</td>
+                </tr>
+                <tr>
+                  <td><strong>세무조사 입회 · 가업승계 설계</strong></td>
+                  <td>과세예고 통지 수령 · 지분 증여 기업</td>
+                  <td>전 국세청 조사관 출신 대표 단독 대리 입회 · 소명 의견서 작성 및 종결 방어</td>
+                  <td class="fee-price">대면 진단 후 서면 견적</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ========== 03 슬라이드 (신규 체감 신기능 ②): 세무조사 위험도 5문항 실시간 자가진단기 ========== -->
+        <section class="slide" id="slide-audit">
+          <div class="slide-head">
+            <span class="mono-kicker">03 · 1-MIN PRE-AUDIT RISK CHECKLIST</span>
+            <h2>우리 회사 세무조사 · 가산세 위험도 5문항 자가진단</h2>
+            <p>해당되는 항목을 눌러 체크하시면 조사관 시선에서 본 사전 점검 필요도와 우선 대비책을 즉시 알려드립니다. (외부 전송 없음 · 비용 0원)</p>
+          </div>
+
+          <div class="audit-grid">
+            <div class="chk-list" id="auditList">
+              <button type="button" class="chk-card pressable" data-pts="22" data-tag="매출급증·성실신고" onclick="toggleAuditChk(this)">
+                <span class="chk-box">✓</span>
+                <div>
+                  <strong>최근 2~3년 사이 매출이 연 30% 이상 급증했거나 업종 기준금액에 근접했다</strong>
+                  <span>전년 대비 소득률 변동 폭이 크면 전산 성실도 분석 대상에 우선 추출될 수 있습니다.</span>
+                </div>
+                <span class="chk-pts">+22점</span>
+              </button>
+
+              <button type="button" class="chk-card checked pressable" data-pts="26" data-tag="가지급금·특수관계급여" onclick="toggleAuditChk(this)">
+                <span class="chk-box">✓</span>
+                <div>
+                  <strong>법인 재무제표에 대표자 가지급금·가수금 또는 가족 인건비 지급 내역이 있다</strong>
+                  <span>인정이자 상여 처분 및 실제 근무 입증 자료(업무일지·출퇴근 기록) 미비 시 추징 1순위 항목입니다.</span>
+                </div>
+                <span class="chk-pts">+26점</span>
+              </button>
+
+              <button type="button" class="chk-card pressable" data-pts="20" data-tag="외주용역·적격증빙" onclick="toggleAuditChk(this)">
+                <span class="chk-box">✓</span>
+                <div>
+                  <strong>3.3% 프리랜서 외주 용역비 비중이 높거나 적격증빙 없는 지출이 일부 섞여 있다</strong>
+                  <span>실제 용역 결과물과 계약서 없이 이체 내역만 있으면 가공경비로 오해받기 쉽습니다.</span>
+                </div>
+                <span class="chk-pts">+20점</span>
+              </button>
+
+              <button type="button" class="chk-card pressable" data-pts="16" data-tag="경정청구·공제누락" onclick="toggleAuditChk(this)">
+                <span class="chk-box">✓</span>
+                <div>
+                  <strong>최근 5년 내 직원을 새로 채용했지만 통합고용세액공제 사후관리를 점검해 본 적 없다</strong>
+                  <span>환급받을 세금을 놓치고 있거나, 반대로 인원 감소 시 공제액 추징 대비가 누락되었을 수 있습니다.</span>
+                </div>
+                <span class="chk-pts">+16점</span>
+              </button>
+
+              <button type="button" class="chk-card pressable" data-pts="16" data-tag="지분증여·자금출처" onclick="toggleAuditChk(this)">
+                <span class="chk-box">✓</span>
+                <div>
+                  <strong>향후 5년 내 자녀에게 부동산·비상장주식 증여 또는 가업승계를 계획 중이다</strong>
+                  <span>비상장주식은 순이익이 오르기 전에 주당 가치를 평가해 두어야 증여세를 절반 이하로 줄입니다.</span>
+                </div>
+                <span class="chk-pts">+16점</span>
+              </button>
+            </div>
+
+            <aside class="risk-panel" aria-live="polite">
+              <span style="font-family:var(--mono); font-size:11.5px; color:var(--muted); display:block; margin-bottom:6px;">DIAGNOSTIC SCORE</span>
+              <div class="rp-score-row">
+                <strong class="rp-score num" id="riskScoreTxt">26 / 100</strong>
+                <span class="rp-badge" id="riskBadge">주의 · 사전 소명 점검 권장</span>
+              </div>
+              <div class="rp-meter"><div class="rp-fill" id="riskFill"></div></div>
+
+              <div class="rp-advice" id="riskAdvice">
+                현재 <strong>[가지급금·특수관계급여]</strong> 1개 항목이 선택되었습니다. 결산 마감 전 배당·급여·퇴직금 정산 시나리오로 가지급금 잔액을 줄이고 가족 근무 증빙 철을 미리 갖추어 두시는 것을 권장합니다.
+              </div>
+
+              <button type="button" class="btn-pill-light pressable" style="width:100%;" onclick="applyAuditToConsult()">체크한 위험 항목 비공개 진단 신청 →</button>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ========== 04 슬라이드: 세무조사·승계 익명 해결 원장 5선 + 4단계 전담 절차 ========== -->
+        <section class="slide" id="slide-cases">
+          <div class="slide-head">
+            <span class="mono-kicker">04 · CONFIDENTIAL CASE LEDGER &amp; PROCESS</span>
+            <h2>주요 세무조사 방어 · 절세 해결 원장 (익명 5선)</h2>
+            <p>사건을 클릭하면 당시 과세 쟁점과 서진우 자문소의 실제 대응 논리가 펼쳐집니다.</p>
+          </div>
+
+          <div class="boardroom-banner">
+            <img class="prog-img" src="../assets/samples-v2/hs04-boardroom.jpg" alt="서진우 세무·경영 자문소 프라이빗 자문 회의실"  loading="lazy" decoding="async" />
+          </div>
+
+          <div class="case-ledger">
+            <div class="case-item open">
+              <button type="button" class="case-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span class="case-code">CASE #2026-08</span>
+                <span class="case-title">정밀부품 제조업 A사 가업승계 지분 증여 구조 재설계</span>
+                <span class="case-saving">증여세 3.2억 절감 ▾</span>
+              </button>
+              <div class="case-detail">비상장주식 보충적 평가 전 불용 자산 처분과 가업승계 증여세 과세특례(10% 저율 과세) 요건을 사전에 충족시켜 일반 증여 대비 세 부담을 64% 낮추어 승계를 완료했습니다.</div>
+            </div>
+            <div class="case-item">
+              <button type="button" class="case-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span class="case-code">CASE #2026-05</span>
+                <span class="case-title">IT 솔루션 B사 5개년 누락 고용·연구개발 세액공제 경정청구</span>
+                <span class="case-saving">8,400만 원 환급 ▾</span>
+              </button>
+              <div class="case-detail">기존 기장 사무실에서 놓쳤던 청년 정규직 고용증대 세액공제와 기업부설연구소 전담 인건비 공제를 5개년 전수 재검산하여 현장 조사 위험 없이 전액 현금 환급받았습니다.</div>
+            </div>
+            <div class="case-item">
+              <button type="button" class="case-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span class="case-code">CASE #2026-02</span>
+                <span class="case-title">유통법인 C사 정기 법인세 세무조사 전 과정 대리 입회</span>
+                <span class="case-saving">예상 추징액 82% 방어 ▾</span>
+              </button>
+              <div class="case-detail">조사 착수 직후 쟁점이 된 외주 용역비 및 대표 가지급금 소명 자료를 거래 실질 증빙 중심으로 선제 제출하여 과세전적부심 없이 최소 수정만으로 조기 종결했습니다.</div>
+            </div>
+            <div class="case-item">
+              <button type="button" class="case-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span class="case-code">CASE #2025-11</span>
+                <span class="case-title">전문의 의원 D원장 공동개원 지분 약정 및 영업권 법인전환</span>
+                <span class="case-saving">연 소득세 6,100만 절감 ▾</span>
+              </button>
+              <div class="case-detail">고율 누진세 구간에 진입한 전문직 사업장의 경비 구조와 MSO·공동지분 손익분배 비율을 적법한 판례 기준 안에서 재설계하여 매년 반복되던 세 부담을 구조적으로 낮췄습니다.</div>
+            </div>
+            <div class="case-item">
+              <button type="button" class="case-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span class="case-code">CASE #2025-07</span>
+                <span class="case-title">수도권 부동산 취득 자금출처 소명 안내문 무추징 종결</span>
+                <span class="case-saving">증여추정 100% 소명 ▾</span>
+              </button>
+              <div class="case-detail">과거 10년간 소득금액증명, 배당·차입금 상환 이력 및 부부 공동자금 흐름표를 일자별로 정밀 대사하여 차입금 증여 오해를 완벽히 해소하고 무혐의 종결 처리했습니다.</div>
+            </div>
+          </div>
+
+          <div class="proc-grid">
+            <div class="proc-card">
+              <em>STEP 01 · NDA</em>
+              <strong>기밀 서약 &amp; 원장 진단</strong>
+              <p>최근 3개년 재무제표와 신고서를 대표 세무사가 직접 비공개 열람합니다.</p>
+            </div>
+            <div class="proc-card">
+              <em>STEP 02 · MOCK AUDIT</em>
+              <strong>조사관 시선 모의 점검</strong>
+              <p>국세청 전산 분석 기준에서 튀는 계정과목과 추징 위험액을 먼저 뽑아냅니다.</p>
+            </div>
+            <div class="proc-card">
+              <em>STEP 03 · SCENARIO</em>
+              <strong>3안 비교 절세 설계서</strong>
+              <p>보수·중립·적극 3가지 시나리오별 절세액과 법적 근거를 서면 보고합니다.</p>
+            </div>
+            <div class="proc-card">
+              <em>STEP 04 · DEFENSE</em>
+              <strong>신고 실행 &amp; 사후 방어</strong>
+              <p>실제 실행 후 사후관리 기간까지 변동 사항을 분기마다 추적 관리합니다.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== 05 슬라이드: 달력·시간대 선택형 비공개 1:1 자문 예약 ========== -->
+        <section class="slide" id="slide-consult">
+          <div class="slide-head">
+            <span class="mono-kicker">05 · PRIVATE 1:1 CONSULTATION</span>
+            <h2>1:1 비공개 대표 세무사 직접 자문 예약</h2>
+            <p>접수된 내역은 대표 세무사 본인만 열람할 수 있으며, 영업시간 기준 3시간 이내 직접 연락드립니다.</p>
+          </div>
+
+          <div class="consult-layout">
+            <form class="consult-card" onsubmit="submitTaxConsult(event)" novalidate>
+              <div class="c-group">
+                <span class="c-label">자문 희망 분야 <em>필수</em></span>
+                <div class="ind-pills" id="topicPills">
+                  <button type="button" class="ind-pill active pressable" onclick="pickSingle('#topicPills', this)">개인 → 법인 전환 절세</button>
+                  <button type="button" class="ind-pill pressable" onclick="pickSingle('#topicPills', this)">세무조사 대응 · 사전점검</button>
+                  <button type="button" class="ind-pill pressable" onclick="pickSingle('#topicPills', this)">상속 · 증여 · 가업승계</button>
+                  <button type="button" class="ind-pill pressable" onclick="pickSingle('#topicPills', this)">5개년 환급 경정청구</button>
+                </div>
+              </div>
+
+              <div class="c-group">
+                <span class="c-label">선호 자문 방식 &amp; 시간대 선택</span>
+                <div class="ind-pills" id="slotPills">
+                  <button type="button" class="ind-pill active pressable" onclick="pickSingle('#slotPills', this)">집무실 대면 (오후 14시)</button>
+                  <button type="button" class="ind-pill pressable" onclick="pickSingle('#slotPills', this)">집무실 대면 (오후 16시)</button>
+                  <button type="button" class="ind-pill pressable" onclick="pickSingle('#slotPills', this)">야간 프라이빗 (19:30)</button>
+                  <button type="button" class="ind-pill pressable" onclick="pickSingle('#slotPills', this)">보안 화상 · 직통 전화</button>
+                </div>
+              </div>
+
+              <div class="c-row2">
+                <div class="c-field" id="cfName">
+                  <label class="c-label" for="sName">대표님 성함 / 상호 <em>필수</em></label>
+                  <input id="sName" type="text" placeholder="예: 김태현 대표" oninput="saveTaxDraft(); document.getElementById('cfName').classList.remove('has-error');" />
+                  <div class="c-err">성함 또는 상호를 두 글자 이상 적어주세요</div>
+                </div>
+                <div class="c-field" id="cfPhone">
+                  <label class="c-label" for="sPhone">직통 연락처 <em>필수</em></label>
+                  <input id="sPhone" type="tel" inputmode="numeric" maxlength="13" placeholder="010-1234-5678" oninput="this.value=fmtPhone(this.value); saveTaxDraft(); document.getElementById('cfPhone').classList.remove('has-error');" />
+                  <div class="c-err">연락처 숫자 10~11자리를 확인해 주세요</div>
+                </div>
+              </div>
+
+              <div class="c-group c-field">
+                <label class="c-label" for="sMemo">간략한 현황 메모 (시뮬레이터·진단기 연동 지원)</label>
+                <textarea id="sMemo" rows="3" placeholder="예: 연 순이익 3.5억 규모이며 법인 전환 시점과 가지급금 정리 방안을 진단받고 싶습니다" oninput="saveTaxDraft()"></textarea>
+              </div>
+
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                  <button type="button" class="btn-pill-dark pressable" style="min-height:38px; padding:0 14px; font-size:12.5px;" onclick="clearTaxDraft()">내용 비우기</button>
+                  <span style="font-size:12px; color:var(--muted);">※ 한솔 웹스튜디오 전문직 견본 체험</span>
+                </div>
+                <button type="submit" class="btn-pill-light pressable" id="taxSubmitBtn">비공개 1:1 자문 일정 요청하기</button>
+              </div>
+            </form>
+
+            <aside class="office-side num">
+              <div class="os-item">
+                <small>PRIVATE SUITE</small>
+                <strong>동선이 겹치지 않는 단독 예약제</strong>
+                앞뒤 자문 고객이 마주치지 않도록 미팅 사이 30분 간격을 비워 프라이버시를 철저히 보호합니다.
+              </div>
+              <div class="os-item">
+                <small>PREPARATION DOCS</small>
+                <strong>첫 대면 시 준비 서류 (선택)</strong>
+                직전 연도 재무제표 또는 종합소득세 신고서 PDF만 지참하셔도 첫 미팅에서 구체적인 예상 세액을 산출해 드립니다.
+              </div>
+              <div class="os-item">
+                <small>LOCATION &amp; PARKING</small>
+                <strong>서울 강남구 테헤란로 프라이빗 오피스 14층</strong>
+                건물 지하 전용 방문 주차 2시간 무료 지원 · 직통 02-000-4428
+              </div>
+            </aside>
+          </div>
+        </section>
+      </div>
+
+      <footer class="exec-footer num">
+        <span>서진우 세무·경영 자문소 · 대표세무사: 서진우 · 등록번호: 000-00-00000 (가상 견본)</span>
+        <span>한솔 웹스튜디오 1:1 맞춤 전문직·세무·법률 디자인 견본</span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- 모바일 하단 5칸 도크 -->
+  <nav class="mob-exec-dock" aria-label="모바일 메뉴">
+    <button type="button" class="mdk-btn active" data-sl="overview" onclick="goSlide('overview')"><em>01</em><span>대표이력</span></button>
+    <button type="button" class="mdk-btn" data-sl="sim" onclick="goSlide('sim')"><em>02</em><span>절세·비용</span></button>
+    <button type="button" class="mdk-btn" data-sl="audit" onclick="goSlide('audit')"><em>03</em><span>위험진단</span></button>
+    <button type="button" class="mdk-btn" data-sl="cases" onclick="goSlide('cases')"><em>04</em><span>해결원장</span></button>
+    <button type="button" class="mdk-btn" data-sl="consult" onclick="goSlide('consult')"><em>05</em><span>비공개예약</span></button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    if (window.self !== window.top) document.documentElement.classList.add("in-frame");
+    document.querySelectorAll(".prog-img").forEach(img => {
+      if (img.complete) img.classList.add("loaded");
+      else img.addEventListener("load", () => img.classList.add("loaded"), { once: true });
+    });
+
+    /* 정직한 한국 시각 기준 집무실 운영 표시 */
+    (function updateOfficeStatus() {
+      const kst = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Seoul" }));
+      const d = kst.getDay(), m = kst.getHours() * 60 + kst.getMinutes();
+      const open = d >= 1 && d <= 5 && m >= 570 && m < 1110;
+      document.getElementById("officeDot").classList.toggle("off", !open);
+      document.getElementById("officeStatus").textContent = open
+        ? "현재 집무실 정규 자문 시간 (09:30~18:30 · 당일 회신 가능)"
+        : "현재 비공개 온라인 예약 시간 · 익일 오전 대표 세무사 직접 회신";
+    })();
+
+    function goSlide(sl) {
+      const bar = document.getElementById("deckBar");
+      bar.style.opacity = "1"; bar.style.width = "72%";
+      setTimeout(() => { bar.style.width = "100%"; setTimeout(() => { bar.style.opacity = "0"; bar.style.width = "0%"; }, 220); }, 140);
+
+      document.querySelectorAll(".deck-btn, .mdk-btn").forEach(b => b.classList.toggle("active", b.dataset.sl === sl));
+      document.querySelectorAll(".slide").forEach(s => s.classList.toggle("active", s.id === "slide-" + sl));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* 4초(4000ms) 여유 집무실 아카이브 슬라이드 */
+    const EXEC_PHOTOS = [
+      { src: "../assets/samples-v2/hs04-advisor-hero.jpg", cap: "OFFICE 01 / 03 · 단독 대면 브리핑이 진행되는 대표 세무사 집무실" },
+      { src: "../assets/samples-v2/hs04-seal-ledger.jpg", cap: "OFFICE 02 / 03 · 모든 의견서에 직접 날인되는 황동 직인과 비공개 원장" },
+      { src: "../assets/samples-v2/hs04-boardroom.jpg", cap: "OFFICE 03 / 03 · 동선이 겹치지 않는 프라이빗 임원 자문 보드룸" }
+    ];
+    EXEC_PHOTOS.forEach(p => { const im = new Image(); im.src = p.src; });
+    let erIdx = 0, erTimer = null;
+    function syncExecReel() {
+      document.getElementById("erImg").src = EXEC_PHOTOS[erIdx].src;
+      document.getElementById("erCap").textContent = EXEC_PHOTOS[erIdx].cap;
+    }
+    function startExecReel() {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      clearInterval(erTimer);
+      erTimer = setInterval(() => { erIdx = (erIdx + 1) % EXEC_PHOTOS.length; syncExecReel(); }, 4000);
+    }
+    function stepExecReel(d) { erIdx = (erIdx + d + EXEC_PHOTOS.length) % EXEC_PHOTOS.length; syncExecReel(); startExecReel(); }
+    const erEl = document.getElementById("execReel");
+    erEl.addEventListener("mouseenter", () => clearInterval(erTimer));
+    erEl.addEventListener("mouseleave", startExecReel);
+    startExecReel();
+
+    /* 02 슬라이드: 개인 vs 법인 실시간 절세 시뮬레이터 */
+    let indFactor = 1;
+    function pickInd(btn) {
+      indFactor = parseFloat(btn.dataset.rate || "1");
+      document.querySelectorAll("#indPills .ind-pill").forEach(b => b.classList.toggle("active", b === btn));
+      calcTaxSim();
+    }
+    function fmtManWon(man) {
+      const m = Math.round(man);
+      if (m >= 10000) {
+        const uk = Math.floor(m / 10000);
+        const rem = m % 10000;
+        return "약 " + uk + "억" + (rem > 0 ? " " + rem.toLocaleString("ko-KR") + "만 원" : " 원");
+      }
+      return "약 " + m.toLocaleString("ko-KR") + "만 원";
+    }
+    function calcTaxSim() {
+      const val = Number(document.getElementById("taxSlider").value);
+      const uk = (val / 10).toFixed(val % 10 === 0 ? 0 : 1);
+      document.getElementById("profitTxt").textContent = uk + "억 원";
+
+      const profitMan = val * 1000;
+      let indivTax = 0;
+      if (profitMan <= 15000) indivTax = profitMan * 0.26;
+      else if (profitMan <= 30000) indivTax = 3900 + (profitMan - 15000) * 0.38;
+      else if (profitMan <= 50000) indivTax = 9600 + (profitMan - 30000) * 0.41;
+      else indivTax = 17800 + (profitMan - 50000) * 0.44;
+      indivTax = indivTax * indFactor;
+
+      const corpTax = Math.max(profitMan * 0.11, indivTax * 0.59);
+      const save = Math.max(400, indivTax - corpTax);
+
+      document.getElementById("indivTaxTxt").textContent = fmtManWon(indivTax);
+      document.getElementById("corpTaxTxt").textContent = fmtManWon(corpTax);
+      document.getElementById("saveTaxTxt").textContent = "연 " + fmtManWon(save) + " 절감 기대";
+
+      const maxRef = 42000;
+      document.getElementById("indivBar").style.width = Math.min(96, Math.max(16, Math.round((indivTax / maxRef) * 100))) + "%";
+      document.getElementById("corpBar").style.width = Math.min(82, Math.max(10, Math.round((corpTax / maxRef) * 100))) + "%";
+    }
+    calcTaxSim();
+
+    function applySimToConsult() {
+      const p = document.getElementById("profitTxt").textContent;
+      const s = document.getElementById("saveTaxTxt").textContent;
+      document.getElementById("sMemo").value = "연 순이익 " + p + " 기준 법인 전환 진단 희망 (" + s + ")";
+      saveTaxDraft();
+      goSlide("consult");
+      showToast("시뮬레이션 수치를 비공개 상담 메모에 담아두었습니다");
+    }
+
+    /* 03 슬라이드: 세무조사 위험도 5문항 실시간 자가진단기 */
+    function toggleAuditChk(btn) {
+      btn.classList.toggle("checked");
+      evalAuditRisk();
+    }
+    function evalAuditRisk() {
+      let score = 0;
+      const tags = [];
+      document.querySelectorAll("#auditList .chk-card.checked").forEach(c => {
+        score += Number(c.dataset.pts || 0);
+        tags.push(c.dataset.tag);
+      });
+      const scoreEl = document.getElementById("riskScoreTxt");
+      const badgeEl = document.getElementById("riskBadge");
+      const fillEl = document.getElementById("riskFill");
+      const advEl = document.getElementById("riskAdvice");
+
+      scoreEl.textContent = score + " / 100";
+      fillEl.style.width = Math.max(8, score) + "%";
+
+      if (score === 0) {
+        scoreEl.style.color = "#6ee7b7";
+        fillEl.style.background = "#6ee7b7";
+        badgeEl.textContent = "양호 · 정기 세액공제 점검 권장";
+        badgeEl.style.background = "rgba(110,231,183,0.14)"; badgeEl.style.color = "#6ee7b7";
+        advEl.innerHTML = "현재 선택된 급박한 추징 위험 항목이 없습니다. 놓치고 있는 <strong>5개년 고용·연구개발 세액공제 환급액</strong>이 있는지만 가볍게 점검해 보시길 권합니다.";
+      } else if (score <= 45) {
+        scoreEl.style.color = "#d4ad6a";
+        fillEl.style.background = "#d4ad6a";
+        badgeEl.textContent = "주의 · 결산 전 사전 정비 권장";
+        badgeEl.style.background = "rgba(212,173,106,0.16)"; badgeEl.style.color = "#d4ad6a";
+        advEl.innerHTML = "선택된 <strong>[" + tags.join(", ") + "]</strong> 항목은 정기 결산 마감 전에 계약서·근무증빙·가지급금 상계 시나리오를 미리 정돈해 두면 가산세 위험을 크게 낮출 수 있습니다.";
+      } else {
+        scoreEl.style.color = "#f87171";
+        fillEl.style.background = "#f87171";
+        badgeEl.textContent = "집중 관리 · 모의 세무진단 필요";
+        badgeEl.style.background = "rgba(248,113,113,0.16)"; badgeEl.style.color = "#f87171";
+        advEl.innerHTML = "복수의 과세 중점 항목(<strong>" + tags.join(", ") + "</strong>)이 겹쳐 있습니다. 과세관청 소명 안내문이 나오기 전에 전직 조사관 시각의 <strong>비공개 모의 세무진단</strong>으로 방어 논리를 선제 구축하시길 강력히 권합니다.";
+      }
+    }
+    evalAuditRisk();
+
+    function applyAuditToConsult() {
+      const tags = [];
+      document.querySelectorAll("#auditList .chk-card.checked").forEach(c => tags.push(c.dataset.tag));
+      const sc = document.getElementById("riskScoreTxt").textContent;
+      document.getElementById("sMemo").value = "세무위험 자가진단(" + sc + ") 점검 항목: " + (tags.length ? tags.join(", ") : "정기 환급 점검 희망");
+      saveTaxDraft();
+      const tBtns = document.querySelectorAll("#topicPills .ind-pill");
+      tBtns.forEach((b, i) => b.classList.toggle("active", i === 1));
+      goSlide("consult");
+      showToast("선택하신 위험 진단 항목을 비공개 상담 메모에 담았습니다");
+    }
+
+    function pickSingle(sel, btn) {
+      document.querySelectorAll(sel + " .ind-pill").forEach(b => b.classList.toggle("active", b === btn));
+    }
+    function fmtPhone(raw) {
+      const d = String(raw || "").replace(/\D/g, "").slice(0, 11);
+      if (d.length < 4) return d;
+      if (d.length < 8) return d.slice(0, 3) + "-" + d.slice(3);
+      return d.slice(0, 3) + "-" + d.slice(3, d.length - 4) + "-" + d.slice(-4);
+    }
+
+    /* 임시저장 & 4초 [되돌리기] 스낵바 */
+    const TAX_DRAFT = "hs04_tax_draft_v2";
+    let taxBackup = null;
+    function saveTaxDraft() {
+      try {
+        sessionStorage.setItem(TAX_DRAFT, JSON.stringify({
+          n: document.getElementById("sName").value,
+          p: document.getElementById("sPhone").value,
+          m: document.getElementById("sMemo").value
+        }));
+      } catch (_) {}
+    }
+    (function restoreTaxDraft() {
+      try {
+        const d = JSON.parse(sessionStorage.getItem(TAX_DRAFT) || "null");
+        if (d) {
+          document.getElementById("sName").value = d.n || "";
+          document.getElementById("sPhone").value = d.p || "";
+          document.getElementById("sMemo").value = d.m || "";
+        }
+      } catch (_) {}
+    })();
+    function clearTaxDraft() {
+      taxBackup = {
+        n: document.getElementById("sName").value,
+        p: document.getElementById("sPhone").value,
+        m: document.getElementById("sMemo").value
+      };
+      document.getElementById("sName").value = "";
+      document.getElementById("sPhone").value = "";
+      document.getElementById("sMemo").value = "";
+      saveTaxDraft();
+      showToast("작성 메모를 비웠습니다", true);
+    }
+    function undoTaxDraft() {
+      if (!taxBackup) return;
+      document.getElementById("sName").value = taxBackup.n || "";
+      document.getElementById("sPhone").value = taxBackup.p || "";
+      document.getElementById("sMemo").value = taxBackup.m || "";
+      saveTaxDraft();
+      showToast("직전 작성 내용을 복구했습니다");
+    }
+
+    function downloadVcf() {
+      const vcf = ["BEGIN:VCARD","VERSION:3.0","FN:서진우 대표 세무사 (견본)","ORG:서진우 세무·경영 자문소","TEL;TYPE=WORK,VOICE:02-000-4428","END:VCARD"].join("\n");
+      const url = URL.createObjectURL(new Blob([vcf], { type: "text/vcard;charset=utf-8" }));
+      const a = document.createElement("a"); a.href = url; a.download = "seojinwoo-tax-advisor.vcf";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("대표 세무사 디지털 명함(.vcf) 체험 파일을 저장했습니다");
+    }
+
+    function submitTaxConsult(e) {
+      e.preventDefault();
+      const nEl = document.getElementById("sName"), pEl = document.getElementById("sPhone");
+      let bad = null;
+      if (nEl.value.trim().length < 2) { document.getElementById("cfName").classList.add("has-error"); bad = nEl; }
+      if (pEl.value.replace(/\D/g, "").length < 10) { document.getElementById("cfPhone").classList.add("has-error"); if (!bad) bad = pEl; }
+      if (bad) { bad.focus(); return; }
+      const btn = document.getElementById("taxSubmitBtn");
+      btn.disabled = true; btn.textContent = "비공개 상담 코드 생성 중...";
+      setTimeout(() => {
+        btn.textContent = "✓ " + nEl.value.trim() + "님 비공개 접수 완료";
+        showToast("대표 세무사 직통 상담 요청 체험이 완료되었습니다");
+        setTimeout(() => {
+          btn.disabled = false; btn.textContent = "비공개 1:1 자문 일정 요청하기";
+          nEl.value = ""; pEl.value = ""; document.getElementById("sMemo").value = "";
+          saveTaxDraft();
+        }, 2400);
+      }, 550);
+    }
+
+    function showToast(msg, withUndo) {
+      const t = document.getElementById("toast");
+      t.innerHTML = "";
+      const s = document.createElement("span"); s.textContent = msg; t.appendChild(s);
+      if (withUndo) {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "toast-undo"; b.textContent = "되돌리기";
+        b.onclick = undoTaxDraft;
+        t.appendChild(b);
+      }
+      t.classList.add("show");
+      clearTimeout(window._t);
+      window._t = setTimeout(() => t.classList.remove("show"), withUndo ? 4000 : 2500);
+    }
+  </script>
+</body>
+</html>

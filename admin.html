@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <script id="hansol-external-browser-guard">
+    (function () {
+      try {
+        if (!/^https?:$/i.test(location.protocol)) return;
+        var ua = navigator.userAgent || "";
+        var isKakao = /KAKAOTALK/i.test(ua);
+        var isAndroid = /Android/i.test(ua);
+        var isOtherInApp = /Instagram|Barcelona|Threads|NAVER|FBAN|FBAV|Line\//i.test(ua);
+        var guardKey = "__hansol_ext_redirect_" + location.pathname;
+        if (sessionStorage.getItem(guardKey)) return;
+        if (isKakao) {
+          sessionStorage.setItem(guardKey, "1");
+          location.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(location.href);
+          return;
+        }
+        if (isAndroid && isOtherInApp) {
+          sessionStorage.setItem(guardKey, "1");
+          var cleanUrl = location.href.replace(/^https?:\/\//i, "");
+          var scheme = location.protocol === "http:" ? "http" : "https";
+          location.href = "intent://" + cleanUrl + "#Intent;scheme=" + scheme + ";package=com.android.chrome;end";
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>한솔 웹스튜디오 | 통합 관리자 센터</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/gh/sun-typeface/SUITE@2/fonts/variable/woff2/SUITE-Variable.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Firebase Compat SDK (즉시 로드하여 초기화 경쟁 방지) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script defer src="hansol-config.js"></script>
+  <style>
+    /* 545개 기업 도서관 claude/DESIGN.md 1:1 수치 + 한솔 웹스튜디오 샴페인 골드 포인트 */
+    :root {
+      --canvas: #f5f4ed;
+      --surface: #ffffff;
+      --sand: #e8e6dc;
+      --hairline: #f0eee6;
+      --border: #dcd9ce;
+      --border-strong: #c9c5b8;
+      --ink: #141413;
+      --muted: #5e5d59;
+      --ink-dark: #30302e;
+      --gold-deep: #9a7328;
+      --gold-soft: #eed49b;
+      --gold-tint: #fbf6e8;
+      --ok: #2d6a4f;
+      --ok-bg: #eef6f1;
+      --warn: #b45309;
+      --warn-bg: #fef7ec;
+      --info: #1d4ed8;
+      --info-bg: #eff6ff;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --r-sm: 6px;
+      --r-md: 8px;
+      --r-lg: 12px;
+      --r-card: 24px;
+      --font-body: "Plus Jakarta Sans", "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: "Plus Jakarta Sans", "SUITE Variable", "Pretendard Variable", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100dvh;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-synthesis: none;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    h1, h2, h3, h4 { font-family: var(--font-display); margin: 0; font-style: normal; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; }
+    .num { font-variant-numeric: tabular-nums lining-nums; }
+
+    /* 로그인 화면 */
+    .login-shell {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    .login-card {
+      width: min(460px, 100%);
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-card);
+      padding: 32px 28px;
+    }
+    .login-logo-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid rgba(154, 115, 40, 0.35);
+      background: #080a0f;
+      flex-shrink: 0;
+    }
+
+    /* 상단 헤더 */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-wrap { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+    .brand-text strong { display: block; font-size: 0.96rem; font-weight: 800; line-height: 1.25; }
+    .brand-text span { display: block; font-size: 0.76rem; color: var(--gold-deep); font-weight: 700; }
+    .top-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .badge-mode {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--ok-bg);
+      color: var(--ok);
+      border: 1px solid rgba(45, 106, 79, 0.2);
+    }
+    .badge-mode.preview {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border-color: rgba(180, 83, 9, 0.25);
+    }
+    .btn {
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: var(--r-lg);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.86rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover { background: var(--sand); border-color: var(--border-strong); }
+    .btn-primary {
+      background: var(--ink-dark);
+      color: var(--gold-soft);
+      border-color: var(--ink-dark);
+    }
+    .btn-primary:hover { background: var(--ink); border-color: var(--ink); }
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: rgba(185, 28, 28, 0.2);
+    }
+    .btn-danger:hover { background: #fee2e2; }
+
+    /* 본문 & 탭 */
+    .shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 20px calc(40px + env(safe-area-inset-bottom));
+    }
+    .preview-notice {
+      display: none;
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: var(--warn-bg);
+      border: 1px solid rgba(180, 83, 9, 0.28);
+      color: #78350f;
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+    }
+    .preview-notice.show { display: block; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 18px;
+      padding: 16px 18px;
+    }
+    .kpi-label { font-size: 0.8rem; color: var(--muted); font-weight: 600; display: block; margin-bottom: 4px; }
+    .kpi-val { font-size: 1.45rem; font-weight: 800; color: var(--ink); }
+    .kpi-val.gold { color: var(--gold-deep); }
+
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .nav-tab {
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: var(--r-lg);
+      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.5);
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+    .nav-tab:hover { background: var(--surface); color: var(--ink); }
+    .nav-tab.active {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+      box-shadow: 0 2px 10px rgba(20, 20, 19, 0.05);
+    }
+    .tab-count {
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--sand);
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .nav-tab.active .tab-count { background: var(--ink-dark); color: var(--gold-soft); }
+
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-card);
+      padding: 24px;
+    }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .search-input, .finput, .fselect, .ftextarea {
+      font-size: 16px;
+      padding: 10px 14px;
+      border-radius: var(--r-lg);
+      border: 1px solid var(--border);
+      background: #fdfcf9;
+      color: var(--ink);
+    }
+    .search-input:focus, .finput:focus, .fselect:focus, .ftextarea:focus {
+      outline: none;
+      background: var(--surface);
+      border-color: var(--gold-deep);
+      box-shadow: 0 0 0 3px rgba(154, 115, 40, 0.14);
+    }
+    .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .fpill {
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .fpill.active { background: var(--ink-dark); color: #ffffff; border-color: var(--ink-dark); }
+
+    /* 아이템 카드 리스트 */
+    .record-list { display: flex; flex-direction: column; gap: 12px; }
+    .record-card {
+      border: 1px solid var(--hairline);
+      background: #faf9f5;
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .record-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .record-title { font-size: 1rem; font-weight: 800; color: var(--ink); }
+    .record-meta { font-size: 0.84rem; color: var(--muted); margin-top: 3px; }
+    .record-body { font-size: 0.88rem; color: var(--ink); line-height: 1.6; }
+    .record-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid var(--hairline);
+    }
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .st-wait { background: var(--warn-bg); color: var(--warn); }
+    .st-ok { background: var(--ok-bg); color: var(--ok); }
+    .st-work { background: var(--info-bg); color: var(--info); }
+    .st-cancel { background: var(--danger-bg); color: var(--danger); }
+
+    .empty-box {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* 설정 폼 */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .field { margin-bottom: 14px; }
+    .flabel { display: block; font-size: 0.88rem; font-weight: 700; margin-bottom: 6px; }
+    .finput, .fselect, .ftextarea { width: 100%; }
+    .ftextarea { min-height: 90px; resize: vertical; }
+    .bank-preview {
+      margin-top: 14px;
+      padding: 18px;
+      border-radius: 16px;
+      background: #10131b;
+      color: #f4f6fa;
+      border: 1px solid rgba(238, 212, 155, 0.35);
+    }
+    .bank-preview small { color: #9aa4b5; display: block; font-size: 0.78rem; }
+    .bank-preview strong { color: #eed49b; display: block; font-size: 1.02rem; margin-top: 4px; }
+
+    /* 상세 모달 */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(20, 20, 19, 0.56);
+      padding: 20px;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      width: min(740px, 100%);
+      max-height: 88dvh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: var(--r-card);
+      border: 1px solid var(--hairline);
+      padding: 26px;
+    }
+    .media-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .media-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #faf9f5;
+    }
+    .media-item img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+    .media-item a { display: block; padding: 7px 9px; font-size: 0.78rem; font-weight: 700; color: var(--gold-deep); text-decoration: none; text-align: center; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink-dark);
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 70;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 820px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2 { grid-template-columns: 1fr; }
+      .media-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .panel { padding: 18px 16px; border-radius: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ==================== 로그인 화면 ==================== -->
+  <section class="login-shell" id="loginView">
+    <div class="login-card">
+      <div class="login-logo-row">
+        <img id="loginLogoImg" class="brand-logo" src="assets/logo-1a-cropped.jpg" alt="한솔 웹스튜디오 로고" />
+        <div>
+          <strong style="font-size:1.1rem;display:block;">한솔 웹스튜디오</strong>
+          <span style="font-size:0.82rem;color:var(--gold-deep);font-weight:700;">운영자 전용 통합 관리자 센터</span>
+        </div>
+      </div>
+
+      <p style="font-size:0.9rem;color:var(--muted);margin:0 0 18px;">
+        오직 지정된 관리자 계정(<strong style="color:var(--ink);">admin@hansolwebstudio.example</strong>)으로만 주문·질문지·입금 계좌 설정에 접근할 수 있습니다.
+      </p>
+
+      <div id="liveAuthBox">
+        <button type="button" class="btn btn-primary" style="width:100%;min-height:48px;margin-bottom:12px;" onclick="loginWithGoogle()">
+          구글 계정(admin@hansolwebstudio.example)으로 로그인
+        </button>
+        <div style="text-align:center;font-size:0.8rem;color:var(--muted);margin:10px 0;">또는 이메일·비밀번호 로그인</div>
+        <div class="field">
+          <input class="finput" id="loginEmail" type="email" value="admin@hansolwebstudio.example" placeholder="관리자 이메일" />
+        </div>
+        <div class="field">
+          <input class="finput" id="loginPw" type="password" placeholder="비밀번호" onkeydown="if(event.key==='Enter') loginWithEmail()" />
+        </div>
+        <button type="button" class="btn" style="width:100%;min-height:46px;" onclick="loginWithEmail()">이메일로 로그인</button>
+      </div>
+
+      <div id="previewAuthBox" style="display:none;margin-top:14px;padding:14px;border-radius:14px;background:var(--gold-tint);border:1px solid rgba(154,115,40,0.3);">
+        <strong style="font-size:0.88rem;display:block;margin-bottom:4px;color:var(--gold-deep);">새 파이어베이스 프로젝트 연결 대기 중</strong>
+        <p style="font-size:0.82rem;color:var(--muted);margin:0 0 12px;">
+          아직 <code>hansol-config.js</code>에 새 파이어베이스 열쇠가 연결되기 전입니다. 지금은 화면 구성과 로컬 테스트 기록을 미리 체험해 보실 수 있습니다.
+        </p>
+        <button type="button" class="btn btn-primary" style="width:100%;" onclick="enterPreviewMode()">관리자 화면 미리보기 열기 →</button>
+      </div>
+
+      <p id="loginErr" style="color:var(--danger);font-size:0.84rem;font-weight:600;margin:12px 0 0;min-height:20px;"></p>
+    </div>
+  </section>
+
+  <!-- ==================== 관리자 대시보드 ==================== -->
+  <div id="adminApp" style="display:none;">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand-wrap" href="index.html">
+          <img id="appLogoImg" class="brand-logo" src="assets/logo-1a-cropped.jpg" alt="한솔 웹스튜디오 로고" />
+          <div class="brand-text">
+            <strong>한솔 웹스튜디오 관리자 센터</strong>
+            <span id="adminWhoTxt">admin@hansolwebstudio.example</span>
+          </div>
+        </a>
+        <div class="top-tools">
+          <span class="badge-mode" id="modeBadge">● 실서버 연동 중</span>
+          <button type="button" class="btn" onclick="refreshAll()">새로고침</button>
+          <a class="btn" href="index.html" target="_blank" rel="noopener">메인 열기 ↗</a>
+          <a class="btn" href="checklist.html" target="_blank" rel="noopener">질문지 ↗</a>
+          <button type="button" class="btn" onclick="handleLogout()">로그아웃</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="shell">
+      <div class="preview-notice" id="previewNotice">
+        <strong>미리보기(로컬 테스트) 상태입니다.</strong> 새 파이어베이스 프로젝트 설정값을 <code>hansol-config.js</code>에 넣으면 실제 손님이 접수한 주문·질문지·상담과 입금 계좌 설정이 실시간으로 동기화됩니다.
+      </div>
+
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">전체 주문 접수</span>
+          <strong class="kpi-val num" id="kpiOrders">0건</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">입금 대기 중</span>
+          <strong class="kpi-val gold num" id="kpiWaiting">0건</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">5단계 질문지 · 간편상담</span>
+          <strong class="kpi-val num" id="kpiIntake">0 / 0건</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">입금 확인·진행 합계 (VAT포함)</span>
+          <strong class="kpi-val gold num" id="kpiRevenue">0원</strong>
+        </div>
+      </section>
+
+      <nav class="nav-tabs" role="tablist">
+        <button type="button" class="nav-tab active" data-tab="orders" onclick="switchTab('orders')">
+          01 계좌이체 주문함 <span class="tab-count num" id="cntOrders">0</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="checklists" onclick="switchTab('checklists')">
+          02 5단계 질문지함 <span class="tab-count num" id="cntChecklists">0</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="consults" onclick="switchTab('consults')">
+          03 1분 간편상담함 <span class="tab-count num" id="cntConsults">0</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="settings" onclick="switchTab('settings')">
+          04 입금 계좌 · 설정
+        </button>
+      </nav>
+
+      <!-- 탭 1: 주문함 -->
+      <section class="tab-pane active" id="pane-orders">
+        <div class="panel">
+          <div class="toolbar">
+            <div class="filter-pills" id="orderFilterPills">
+              <button type="button" class="fpill active" data-st="전체" onclick="setOrderFilter('전체')">전체</button>
+              <button type="button" class="fpill" data-st="입금 대기" onclick="setOrderFilter('입금 대기')">입금 대기</button>
+              <button type="button" class="fpill" data-st="입금 확인" onclick="setOrderFilter('입금 확인')">입금 확인</button>
+              <button type="button" class="fpill" data-st="제작 중" onclick="setOrderFilter('제작 중')">제작 중</button>
+              <button type="button" class="fpill" data-st="납품 완료" onclick="setOrderFilter('납품 완료')">납품 완료</button>
+              <button type="button" class="fpill" data-st="취소" onclick="setOrderFilter('취소')">취소</button>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <input class="search-input" id="orderSearch" type="search" placeholder="주문번호 · 성함 · 연락처 검색" oninput="renderOrders()" />
+              <button type="button" class="btn" onclick="exportOrdersCsv()">엑셀(CSV) 저장</button>
+            </div>
+          </div>
+          <div class="record-list" id="ordersList"></div>
+        </div>
+      </section>
+
+      <!-- 탭 2: 질문지함 -->
+      <section class="tab-pane" id="pane-checklists">
+        <div class="panel">
+          <div class="toolbar">
+            <div class="filter-pills" id="checklistFilterPills">
+              <button type="button" class="fpill active" data-st="전체" onclick="setChecklistFilter('전체')">전체</button>
+              <button type="button" class="fpill" data-st="검토 전" onclick="setChecklistFilter('검토 전')">검토 전</button>
+              <button type="button" class="fpill" data-st="확인 중" onclick="setChecklistFilter('확인 중')">확인 중</button>
+              <button type="button" class="fpill" data-st="시안 제작" onclick="setChecklistFilter('시안 제작')">시안 제작</button>
+              <button type="button" class="fpill" data-st="완료" onclick="setChecklistFilter('완료')">완료</button>
+              <button type="button" class="fpill" data-st="보류" onclick="setChecklistFilter('보류')">보류</button>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <input class="search-input" id="checklistSearch" type="search" placeholder="상호명 · 주문번호 · 연락처 검색" oninput="renderChecklists()" />
+              <button type="button" class="btn" onclick="exportChecklistsCsv()">엑셀(CSV) 저장</button>
+            </div>
+          </div>
+          <div class="record-list" id="checklistsList"></div>
+        </div>
+      </section>
+
+      <!-- 탭 3: 간편상담함 -->
+      <section class="tab-pane" id="pane-consults">
+        <div class="panel">
+          <div class="toolbar">
+            <div class="filter-pills" id="consultFilterPills">
+              <button type="button" class="fpill active" data-st="전체" onclick="setConsultFilter('전체')">전체</button>
+              <button type="button" class="fpill" data-st="신규" onclick="setConsultFilter('신규')">신규</button>
+              <button type="button" class="fpill" data-st="상담 중" onclick="setConsultFilter('상담 중')">상담 중</button>
+              <button type="button" class="fpill" data-st="완료" onclick="setConsultFilter('완료')">완료</button>
+              <button type="button" class="fpill" data-st="보류" onclick="setConsultFilter('보류')">보류</button>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <input class="search-input" id="consultSearch" type="search" placeholder="성함 · 업종 · 연락처 검색" oninput="renderConsults()" />
+              <button type="button" class="btn" onclick="exportConsultsCsv()">엑셀(CSV) 저장</button>
+            </div>
+          </div>
+          <div class="record-list" id="consultsList"></div>
+        </div>
+      </section>
+
+      <!-- 탭 4: 입금 계좌 & 운영 설정 -->
+      <section class="tab-pane" id="pane-settings">
+        <div class="panel">
+          <h2 style="font-size:1.15rem;font-weight:800;margin-bottom:6px;">사업용 입금 계좌 · 주문 완료 화면 안내 설정</h2>
+          <p style="font-size:0.88rem;color:var(--muted);margin:0 0 18px;">
+            실제 계좌번호는 홈페이지 공개 코드에 적히지 않고 별도 설정에 보관됩니다. 여기에 저장해 두시면 <strong>손님이 주문을 접수한 직후 완료 화면</strong>에 자동으로 불러와 안내합니다.
+          </p>
+          <form id="bankSettingsForm" onsubmit="saveBankSettings(event)">
+            <div class="grid-2">
+              <div class="field">
+                <label class="flabel" for="setBankName">은행명 *</label>
+                <input class="finput" id="setBankName" type="text" placeholder="예: 카카오뱅크" required oninput="updateBankPreview()" />
+              </div>
+              <div class="field">
+                <label class="flabel" for="setAccountHolder">예금주 *</label>
+                <input class="finput" id="setAccountHolder" type="text" placeholder="예: 한솔광고(이승자)" required oninput="updateBankPreview()" />
+              </div>
+              <div class="field">
+                <label class="flabel" for="setAccountNumber">사업용 계좌번호 *</label>
+                <input class="finput num" id="setAccountNumber" type="text" placeholder="예: 3333-00-0000000" required oninput="updateBankPreview()" />
+              </div>
+              <div class="field">
+                <label class="flabel" for="setKakaoUrl">한솔 공식 카카오 채널 채팅 주소</label>
+                <input class="finput" id="setKakaoUrl" type="url" placeholder="https://pf.kakao.com/_htxbDX/chat" oninput="updateBankPreview()" />
+              </div>
+            </div>
+            <div class="field">
+              <label class="flabel" for="setDepositNotice">주문 완료 화면 입금 안내 문구</label>
+              <input class="finput" id="setDepositNotice" type="text" placeholder="예: 입금 확인 후 제작 순서가 확정됩니다." oninput="updateBankPreview()" />
+            </div>
+            <button type="submit" class="btn btn-primary" id="saveBankBtn">입금 계좌 설정 안전 저장</button>
+          </form>
+
+          <div class="bank-preview">
+            <small id="pvNotice">입금 계좌 안내 (입금 확인 후 제작 순서 확정)</small>
+            <strong id="pvLine" class="num">카카오뱅크 · 예금주 한솔광고(이승자) · (계좌번호를 입력해 주세요)</strong>
+            <small style="margin-top:6px;">▲ 손님이 주문을 완료했을 때 실제로 보게 되는 계좌 안내 모양입니다.</small>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 상세 보기 모달 -->
+  <div class="modal-bg" id="detailModal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeDetailModal()">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+        <h2 id="detailTitle" style="font-size:1.18rem;font-weight:800;">상세 정보</h2>
+        <button type="button" class="btn" onclick="closeDetailModal()">닫기 ✕</button>
+      </div>
+      <pre id="detailBody" style="background:#faf9f5;border:1px solid var(--hairline);border-radius:14px;padding:16px;font-size:0.86rem;white-space:pre-wrap;line-height:1.65;max-height:46dvh;overflow-y:auto;margin:0 0 14px;"></pre>
+      <div id="detailMediaWrap" style="display:none;margin-bottom:14px;">
+        <strong style="font-size:0.9rem;">첨부 사진 파일</strong>
+        <div class="media-strip" id="detailMediaGrid"></div>
+      </div>
+      <div class="field">
+        <label class="flabel" for="detailMemoInput">운영자 내부 메모 (손님에게 보이지 않음)</label>
+        <textarea class="ftextarea" id="detailMemoInput" style="min-height:70px;" placeholder="예: 12/1 입금 확인 완료, 시안 1차 발송 예정"></textarea>
+      </div>
+      <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn" onclick="copyDetailBody()">전체 내용 복사</button>
+        <button type="button" class="btn btn-primary" onclick="saveDetailMemo()">메모 저장</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastEl" role="status" aria-live="polite"></div>
+
+  <script>
+    const EMBED = window.__EMBED_ASSETS__ || (window.parent && window.parent.__EMBED_ASSETS__) || null;
+    function assetSrc(key, fallback) { return (EMBED && EMBED[key]) ? EMBED[key] : fallback; }
+    function escapeHtml(s) {
+      return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+    }
+    function safeImgSrc(src) {
+      const s = String(src || "").trim();
+      if (!s || /^\/\//.test(s)) return "";
+      return /^(https?:\/\/|\.\/|\.\.\/|\/|assets\/|samples\/|data:image\/(png|jpeg|jpg|webp);base64,)/i.test(s) ? s : "";
+    }
+    function fmtWon(n) { return Number(n || 0).toLocaleString("ko-KR") + "원"; }
+    function fmtDate(val) {
+      if (!val) return "-";
+      const d = (val && typeof val.toDate === "function") ? val.toDate() : new Date(val);
+      if (isNaN(d.getTime())) return String(val).slice(0, 16);
+      return `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getDate()).padStart(2,"0")} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;
+    }
+
+    const LOCAL_ORDERS_KEY = "hansol_local_orders_v5";
+    const LOCAL_CHECKLISTS_KEY = "hansol_local_checklists_v5";
+    const LOCAL_CONSULTS_KEY = "hansol_local_consults_v5";
+    const LOCAL_BANK_KEY = "hansol_local_bank_v5";
+
+    const adminState = {
+      isLive: false,
+      db: null,
+      auth: null,
+      orders: [],
+      checklists: [],
+      consults: [],
+      bank: { bankName: "카카오뱅크", accountHolder: "한솔광고(이승자)", accountNumber: "", depositNotice: "입금 확인 후 제작 순서가 확정됩니다.", kakaoUrl: "https://pf.kakao.com/_htxbDX/chat" },
+      orderFilter: "전체",
+      checklistFilter: "전체",
+      consultFilter: "전체",
+      activeDetail: null
+    };
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toastEl");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    async function copyTextSafe(txt) {
+      try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(txt); return true; } } catch (e) {}
+      const ta = document.createElement("textarea");
+      ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      return true;
+    }
+
+    function statusClass(st) {
+      if (st === "입금 확인" || st === "납품 완료" || st === "완료") return "st-ok";
+      if (st === "제작 중" || st === "시안 제작" || st === "상담 중" || st === "확인 중") return "st-work";
+      if (st === "취소" || st === "보류") return "st-cancel";
+      return "st-wait";
+    }
+
+    async function loginWithGoogle() {
+      const errEl = document.getElementById("loginErr");
+      errEl.textContent = "";
+      if (!adminState.auth && window.HANSOL_NET) {
+        const fb = await window.HANSOL_NET.initFirebase();
+        if (fb.ready && fb.auth) { adminState.db = fb.db; adminState.auth = fb.auth; }
+      }
+      if (!adminState.auth) { errEl.textContent = "파이어베이스 연결 설정이 아직 비어 있습니다."; return; }
+      try {
+        const provider = new firebase.auth.GoogleAuthProvider();
+        provider.setCustomParameters({ login_hint: "admin@hansolwebstudio.example" });
+        const res = await adminState.auth.signInWithPopup(provider);
+        checkAuthorizedUser(res.user);
+      } catch (err) {
+        const code = (err && err.code) || "";
+        if (code === "auth/unauthorized-domain" || code === "auth/operation-not-supported-in-this-environment") {
+          errEl.textContent = "비밀 웹 서랍(미리보기 창)에서는 구글 보안 정책상 팝업 로그인이 제한됩니다. 정식 웹 주소에 올리면 바로 로그인됩니다!";
+        } else if (code === "auth/popup-blocked") {
+          errEl.textContent = "브라우저 팝업 차단을 해제한 뒤 다시 눌러주세요.";
+        } else if (code === "auth/popup-closed-by-user") {
+          errEl.textContent = "로그인 창이 닫혔습니다. 다시 시도해 주세요.";
+        } else {
+          errEl.textContent = `구글 로그인 실패 (${code || "오류"}). 설정을 확인해 주세요.`;
+        }
+      }
+    }
+
+    async function loginWithEmail() {
+      const errEl = document.getElementById("loginErr");
+      errEl.textContent = "";
+      if (!adminState.auth && window.HANSOL_NET) {
+        const fb = await window.HANSOL_NET.initFirebase();
+        if (fb.ready && fb.auth) { adminState.db = fb.db; adminState.auth = fb.auth; }
+      }
+      if (!adminState.auth) { errEl.textContent = "파이어베이스 연결 설정이 아직 비어 있습니다."; return; }
+      const email = (document.getElementById("loginEmail").value || "").trim();
+      const pw = document.getElementById("loginPw").value || "";
+      if (!email || !pw) { errEl.textContent = "이메일과 비밀번호를 입력해 주세요."; return; }
+      try {
+        const res = await adminState.auth.signInWithEmailAndPassword(email, pw);
+        checkAuthorizedUser(res.user);
+      } catch (err) {
+        errEl.textContent = "아이디 또는 비밀번호를 확인해 주세요.";
+      }
+    }
+
+    async function checkAuthorizedUser(user) {
+      const errEl = document.getElementById("loginErr");
+      const allowed = (window.HANSOL_CONFIG && window.HANSOL_CONFIG.adminEmail) || "admin@hansolwebstudio.example";
+      if (!user) return;
+      if (String(user.email || "").toLowerCase() !== allowed.toLowerCase()) {
+        errEl.textContent = `허용되지 않은 계정(${user.email})입니다. ${allowed} 계정으로 로그인해 주세요.`;
+        try { await adminState.auth.signOut(); } catch (e) {}
+        return;
+      }
+      if (user.emailVerified === false) {
+        errEl.textContent = "이메일 인증이 완료된 관리자 계정만 접속할 수 있습니다. Google 로그인을 이용해 주세요.";
+        try { await adminState.auth.signOut(); } catch (e) {}
+        return;
+      }
+      adminState.isLive = true;
+      document.getElementById("loginView").style.display = "none";
+      document.getElementById("adminApp").style.display = "block";
+      document.getElementById("adminWhoTxt").textContent = user.email;
+      document.getElementById("modeBadge").textContent = "● 실서버 연동 중";
+      document.getElementById("modeBadge").classList.remove("preview");
+      document.getElementById("previewNotice").classList.remove("show");
+      await refreshAll();
+    }
+
+    function enterPreviewMode() {
+      adminState.isLive = false;
+      document.getElementById("loginView").style.display = "none";
+      document.getElementById("adminApp").style.display = "block";
+      document.getElementById("adminWhoTxt").textContent = "미리보기 모드 (admin@hansolwebstudio.example 예정)";
+      document.getElementById("modeBadge").textContent = "● 연결 대기 · 미리보기";
+      document.getElementById("modeBadge").classList.add("preview");
+      document.getElementById("previewNotice").classList.add("show");
+      refreshAll();
+    }
+
+    async function handleLogout() {
+      if (adminState.isLive && adminState.auth) {
+        try { await adminState.auth.signOut(); } catch (e) {}
+      }
+      document.getElementById("adminApp").style.display = "none";
+      document.getElementById("loginView").style.display = "flex";
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      document.querySelectorAll(".tab-pane").forEach(p => p.classList.toggle("active", p.id === "pane-" + tab));
+    }
+
+    async function refreshAll() {
+      if (adminState.isLive && adminState.db) {
+        try {
+          const [oSnap, cSnap, qSnap, bSnap] = await Promise.all([
+            adminState.db.collection("hansol_orders").orderBy("createdAt", "desc").limit(200).get(),
+            adminState.db.collection("hansol_checklists").orderBy("createdAt", "desc").limit(200).get(),
+            adminState.db.collection("hansol_consults").orderBy("createdAt", "desc").limit(200).get(),
+            adminState.db.collection("hansol_settings").doc("public_bank").get()
+          ]);
+          adminState.orders = oSnap.docs.map(d => Object.assign({ id: d.id }, d.data()));
+          adminState.checklists = cSnap.docs.map(d => Object.assign({ id: d.id }, d.data()));
+          adminState.consults = qSnap.docs.map(d => Object.assign({ id: d.id }, d.data()));
+          if (bSnap.exists) adminState.bank = Object.assign({}, adminState.bank, bSnap.data());
+        } catch (err) {
+          showToast("데이터 불러오기 오류: 보안 규칙 및 로그인 상태를 확인해 주세요.");
+        }
+      } else {
+        try { adminState.orders = JSON.parse(localStorage.getItem(LOCAL_ORDERS_KEY) || "[]"); } catch (e) { adminState.orders = []; }
+        try { adminState.checklists = JSON.parse(localStorage.getItem(LOCAL_CHECKLISTS_KEY) || "[]"); } catch (e) { adminState.checklists = []; }
+        try { adminState.consults = JSON.parse(localStorage.getItem(LOCAL_CONSULTS_KEY) || "[]"); } catch (e) { adminState.consults = []; }
+        try {
+          const b = JSON.parse(localStorage.getItem(LOCAL_BANK_KEY) || "null");
+          if (b) adminState.bank = Object.assign({}, adminState.bank, b);
+        } catch (e) {}
+      }
+      renderKpis();
+      renderOrders();
+      renderChecklists();
+      renderConsults();
+      fillBankSettingsForm();
+    }
+
+    function renderKpis() {
+      document.getElementById("kpiOrders").textContent = `${adminState.orders.length}건`;
+      const waitCnt = adminState.orders.filter(o => o.status === "입금 대기").length;
+      document.getElementById("kpiWaiting").textContent = `${waitCnt}건`;
+      document.getElementById("kpiIntake").textContent = `${adminState.checklists.length} / ${adminState.consults.length}건`;
+      const rev = adminState.orders
+        .filter(o => ["입금 확인", "제작 중", "납품 완료"].includes(o.status))
+        .reduce((acc, o) => acc + Number(o.vatInc || 0), 0);
+      document.getElementById("kpiRevenue").textContent = fmtWon(rev);
+      document.getElementById("cntOrders").textContent = adminState.orders.length;
+      document.getElementById("cntChecklists").textContent = adminState.checklists.length;
+      document.getElementById("cntConsults").textContent = adminState.consults.length;
+    }
+
+    function setOrderFilter(st) {
+      adminState.orderFilter = st;
+      document.querySelectorAll("#orderFilterPills .fpill").forEach(b => b.classList.toggle("active", b.dataset.st === st));
+      renderOrders();
+    }
+    function setChecklistFilter(st) {
+      adminState.checklistFilter = st;
+      document.querySelectorAll("#checklistFilterPills .fpill").forEach(b => b.classList.toggle("active", b.dataset.st === st));
+      renderChecklists();
+    }
+    function setConsultFilter(st) {
+      adminState.consultFilter = st;
+      document.querySelectorAll("#consultFilterPills .fpill").forEach(b => b.classList.toggle("active", b.dataset.st === st));
+      renderConsults();
+    }
+
+    function isOverdue24h(createdAt, status, pendingStatuses) {
+      if (!pendingStatuses.includes(status)) return false;
+      try {
+        const d = createdAt && typeof createdAt.toDate === "function" ? createdAt.toDate() : new Date(createdAt);
+        if (isNaN(d.getTime())) return false;
+        return (Date.now() - d.getTime()) >= 24 * 60 * 60 * 1000;
+      } catch (e) { return false; }
+    }
+
+    function fmtPhoneLink(phone) {
+      const raw = String(phone || "").trim();
+      const digits = raw.replace(/[^0-9+]/g, "");
+      if (!digits) return escapeHtml(raw);
+      return `<a href="tel:${escapeHtml(digits)}" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">${escapeHtml(raw)}</a>`;
+    }
+
+    function sourceBadge(src) {
+      if (!src) return "";
+      return `<span style="display:inline-block;margin-left:6px;padding:2px 7px;border-radius:999px;font-size:0.74rem;font-weight:700;background:#f3f1ea;color:#5e5a52;">유입: ${escapeHtml(src)}</span>`;
+    }
+
+    function overdueBadge(flag) {
+      if (!flag) return "";
+      return `<span style="display:inline-block;margin-left:6px;padding:2px 7px;border-radius:999px;font-size:0.74rem;font-weight:800;background:#fdeaea;color:#b42318;">24h+ 미응답</span>`;
+    }
+
+    function renderOrders() {
+      const q = (document.getElementById("orderSearch").value || "").trim().toLowerCase();
+      const list = adminState.orders.filter(o => {
+        if (adminState.orderFilter !== "전체" && o.status !== adminState.orderFilter) return false;
+        if (!q) return true;
+        return `${o.orderNo} ${o.name} ${o.phone} ${o.depositor} ${o.plan} ${o.source || ""}`.toLowerCase().includes(q);
+      });
+      const wrap = document.getElementById("ordersList");
+      if (!list.length) {
+        wrap.innerHTML = `<div class="empty-box">표시할 계좌이체 주문 내역이 없습니다.</div>`;
+        return;
+      }
+      const statuses = ["입금 대기", "입금 확인", "제작 중", "납품 완료", "취소"];
+      wrap.innerHTML = list.map(o => {
+        const overdue = isOverdue24h(o.createdAt, o.status, ["입금 대기"]);
+        const linkedChecklist = adminState.checklists.find(c => c.orderNo && c.orderNo === o.orderNo);
+        return `
+        <article class="record-card">
+          <div class="record-top">
+            <div>
+              <div class="record-title"><span class="num">${escapeHtml(o.orderNo)}</span> · ${escapeHtml(o.name)} (${fmtPhoneLink(o.phone)})${sourceBadge(o.source)}${overdueBadge(overdue)}</div>
+              <div class="record-meta">${fmtDate(o.createdAt)} · 입금자명: ${escapeHtml(o.depositor)} · 증빙: ${escapeHtml(o.receipt)}${o.isCare ? " · <strong>월 관리 포함</strong>" : ""}</div>
+            </div>
+            <span class="status-tag ${statusClass(o.status)}">${escapeHtml(o.status)}</span>
+          </div>
+          <div class="record-body">
+            <strong>${escapeHtml(o.plan)}</strong>${(o.addons && o.addons.length) ? ` + ${escapeHtml(o.addons.join(", "))}` : ""}<br>
+            공급가 <span class="num">${fmtWon(o.supply)}</span> · <strong>입금 예정액(부가세 포함) <span class="num">${fmtWon(o.vatInc)}</span></strong>
+            ${o.adminMemo ? `<div style="margin-top:6px;color:var(--gold-deep);font-size:0.84rem;">메모: ${escapeHtml(o.adminMemo)}</div>` : ""}
+          </div>
+          <div class="record-actions">
+            <select class="fselect" style="width:auto;min-height:44px;padding:6px 10px;font-size:16px;" data-status-col="hansol_orders" data-id="${escapeHtml(o.id)}">
+              ${statuses.map(s => `<option value="${s}" ${o.status === s ? "selected" : ""}>${s}</option>`).join("")}
+            </select>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              ${linkedChecklist ? `<button type="button" class="btn btn-primary" data-act="detail" data-type="checklists" data-id="${escapeHtml(linkedChecklist.id)}">연결된 질문지 보기</button>` : ""}
+              <button type="button" class="btn" data-act="detail" data-type="orders" data-id="${escapeHtml(o.id)}">상세 · 메모</button>
+              <button type="button" class="btn" data-act="copy-bank" data-id="${escapeHtml(o.id)}">입금안내 복사</button>
+              <button type="button" class="btn btn-danger" data-act="delete" data-col="hansol_orders" data-id="${escapeHtml(o.id)}">삭제</button>
+            </div>
+          </div>
+        </article>
+      `;
+      }).join("");
+    }
+
+    function renderChecklists() {
+      const q = (document.getElementById("checklistSearch").value || "").trim().toLowerCase();
+      const list = adminState.checklists.filter(c => {
+        if (adminState.checklistFilter !== "전체" && c.status !== adminState.checklistFilter) return false;
+        if (!q) return true;
+        return `${c.orderNo} ${c.brandName} ${c.contactName} ${c.phone} ${c.plan} ${c.source || ""}`.toLowerCase().includes(q);
+      });
+      const wrap = document.getElementById("checklistsList");
+      if (!list.length) {
+        wrap.innerHTML = `<div class="empty-box">표시할 5단계 맞춤 질문지 내역이 없습니다.</div>`;
+        return;
+      }
+      const statuses = ["검토 전", "확인 중", "시안 제작", "완료", "보류"];
+      wrap.innerHTML = list.map(c => {
+        const overdue = isOverdue24h(c.createdAt, c.status, ["검토 전"]);
+        return `
+        <article class="record-card">
+          <div class="record-top">
+            <div>
+              <div class="record-title">${escapeHtml(c.brandName)} · ${escapeHtml(c.contactName)} (${fmtPhoneLink(c.phone)})${sourceBadge(c.source)}${overdueBadge(overdue)}</div>
+              <div class="record-meta">${fmtDate(c.createdAt)} ${c.orderNo ? `· 주문번호 <span class="num">${escapeHtml(c.orderNo)}</span>` : ""} · 첨부사진 <span class="num">${Number(c.mediaCount || 0)}장</span></div>
+            </div>
+            <span class="status-tag ${statusClass(c.status)}">${escapeHtml(c.status)}</span>
+          </div>
+          <div class="record-body">
+            <strong>${escapeHtml(c.plan)}</strong>${(c.addons && c.addons.length) ? ` + ${escapeHtml(c.addons.join(", "))}` : ""}
+            ${c.slogan ? `<br>슬로건: ${escapeHtml(c.slogan)}` : ""}
+            ${c.adminMemo ? `<div style="margin-top:6px;color:var(--gold-deep);font-size:0.84rem;">메모: ${escapeHtml(c.adminMemo)}</div>` : ""}
+          </div>
+          <div class="record-actions">
+            <select class="fselect" style="width:auto;min-height:44px;padding:6px 10px;font-size:16px;" data-status-col="hansol_checklists" data-id="${escapeHtml(c.id)}">
+              ${statuses.map(s => `<option value="${s}" ${c.status === s ? "selected" : ""}>${s}</option>`).join("")}
+            </select>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" data-act="detail" data-type="checklists" data-id="${escapeHtml(c.id)}">원고 · 첨부사진 보기</button>
+              <button type="button" class="btn btn-danger" data-act="delete" data-col="hansol_checklists" data-id="${escapeHtml(c.id)}">삭제</button>
+            </div>
+          </div>
+        </article>
+      `;
+      }).join("");
+    }
+
+    function renderConsults() {
+      const q = (document.getElementById("consultSearch").value || "").trim().toLowerCase();
+      const list = adminState.consults.filter(c => {
+        if (adminState.consultFilter !== "전체" && c.status !== adminState.consultFilter) return false;
+        if (!q) return true;
+        return `${c.name} ${c.phone} ${c.industry} ${c.memo} ${c.source || ""}`.toLowerCase().includes(q);
+      });
+      const wrap = document.getElementById("consultsList");
+      if (!list.length) {
+        wrap.innerHTML = `<div class="empty-box">표시할 1분 간편 상담 내역이 없습니다.</div>`;
+        return;
+      }
+      const statuses = ["신규", "상담 중", "완료", "보류"];
+      wrap.innerHTML = list.map(c => {
+        const overdue = isOverdue24h(c.createdAt, c.status, ["신규"]);
+        return `
+        <article class="record-card">
+          <div class="record-top">
+            <div>
+              <div class="record-title">${escapeHtml(c.name)} (${fmtPhoneLink(c.phone)})${sourceBadge(c.source)}${overdueBadge(overdue)}</div>
+              <div class="record-meta">${fmtDate(c.createdAt)} · 업종: ${escapeHtml(c.industry || "미입력")} · 오프라인 제작물: ${c.printBundle ? "함께 희망" : "홈페이지만"}</div>
+            </div>
+            <span class="status-tag ${statusClass(c.status)}">${escapeHtml(c.status)}</span>
+          </div>
+          <div class="record-body">
+            관심 견적: <strong>${escapeHtml(c.quotePlan || "미정")}</strong>${c.quoteTotal ? ` (<span class="num">${fmtWon(c.quoteTotal)}</span>)` : ""}<br>
+            ${c.memo ? escapeHtml(c.memo) : "(메모 없음)"}
+            ${c.adminMemo ? `<div style="margin-top:6px;color:var(--gold-deep);font-size:0.84rem;">관리자 메모: ${escapeHtml(c.adminMemo)}</div>` : ""}
+          </div>
+          <div class="record-actions">
+            <select class="fselect" style="width:auto;min-height:44px;padding:6px 10px;font-size:16px;" data-status-col="hansol_consults" data-id="${escapeHtml(c.id)}">
+              ${statuses.map(s => `<option value="${s}" ${c.status === s ? "selected" : ""}>${s}</option>`).join("")}
+            </select>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn" data-act="detail" data-type="consults" data-id="${escapeHtml(c.id)}">상세 · 메모</button>
+              <button type="button" class="btn btn-danger" data-act="delete" data-col="hansol_consults" data-id="${escapeHtml(c.id)}">삭제</button>
+            </div>
+          </div>
+        </article>
+      `;
+      }).join("");
+    }
+
+    let _busyAction = false;
+    let _detailReqSeq = 0;
+
+    async function updateStatus(col, id, nextStatus) {
+      if (_busyAction) return;
+      _busyAction = true;
+      const nowIso = new Date().toISOString();
+      try {
+        if (adminState.isLive && adminState.db) {
+          try {
+            await adminState.db.collection(col).doc(id).update({ status: nextStatus, updatedAt: nowIso });
+            showToast(`상태가 '${nextStatus}'(으)로 변경되었습니다.`);
+            await refreshAll();
+          } catch (err) { showToast("상태 변경 실패: 권한을 확인해 주세요."); }
+        } else {
+          const keyMap = { hansol_orders: LOCAL_ORDERS_KEY, hansol_checklists: LOCAL_CHECKLISTS_KEY, hansol_consults: LOCAL_CONSULTS_KEY };
+          const arr = JSON.parse(localStorage.getItem(keyMap[col]) || "[]");
+          const item = arr.find(x => x.id === id);
+          if (item) { item.status = nextStatus; item.updatedAt = nowIso; localStorage.setItem(keyMap[col], JSON.stringify(arr)); }
+          showToast(`미리보기 상태가 '${nextStatus}'(으)로 변경되었습니다.`);
+          refreshAll();
+        }
+      } finally { _busyAction = false; }
+    }
+
+    async function deleteRecord(col, id) {
+      if (_busyAction) return;
+      if (!confirm("정말 이 기록을 삭제하시겠습니까? (연습 기록 정리에 유용합니다)")) return;
+      _busyAction = true;
+      try {
+        if (adminState.isLive && adminState.db) {
+          try {
+            const batch = adminState.db.batch();
+            if (col === "hansol_checklists") {
+              const mediaSnap = await adminState.db.collection("hansol_checklist_media").where("checklistId", "==", id).get();
+              mediaSnap.docs.forEach(doc => batch.delete(doc.ref));
+            }
+            batch.delete(adminState.db.collection(col).doc(id));
+            await batch.commit();
+            showToast("기록이 안전하게 삭제되었습니다.");
+            await refreshAll();
+          } catch (err) { showToast("삭제에 실패했습니다."); }
+        } else {
+          const keyMap = { hansol_orders: LOCAL_ORDERS_KEY, hansol_checklists: LOCAL_CHECKLISTS_KEY, hansol_consults: LOCAL_CONSULTS_KEY };
+          const arr = JSON.parse(localStorage.getItem(keyMap[col]) || "[]").filter(x => x.id !== id);
+          localStorage.setItem(keyMap[col], JSON.stringify(arr));
+          showToast("로컬 기록이 삭제되었습니다.");
+          refreshAll();
+        }
+      } finally { _busyAction = false; }
+    }
+
+    async function openDetail(type, id) {
+      const reqSeq = ++_detailReqSeq;
+      const list = adminState[type] || [];
+      const item = list.find(x => x.id === id);
+      if (!item) return;
+      const colMap = { orders: "hansol_orders", checklists: "hansol_checklists", consults: "hansol_consults" };
+      adminState.activeDetail = { type, col: colMap[type], id, item };
+
+      let title = "상세 정보";
+      let body = "";
+      if (type === "orders") {
+        title = `주문 상세 · ${item.orderNo}`;
+        body = [
+          `주문번호: ${item.orderNo}`,
+          `상태: ${item.status} / 접수시각: ${fmtDate(item.createdAt)}${item.source ? " / 유입: " + item.source : ""}`,
+          `주문자: ${item.name} (${item.phone}) ${item.email ? "/ " + item.email : ""}`,
+          `입금자명: ${item.depositor} / 증빙: ${item.receipt}`,
+          `선택 구성: ${item.plan}${(item.addons && item.addons.length) ? " + " + item.addons.join(", ") : ""}`,
+          `공급가: ${fmtWon(item.supply)} / 부가세 포함 입금예정액: ${fmtWon(item.vatInc)}`
+        ].join("\n");
+      } else if (type === "checklists") {
+        title = `5단계 질문지 · ${item.brandName}`;
+        body = item.formattedSummary || JSON.stringify(item, null, 2);
+      } else {
+        title = `1분 간편상담 · ${item.name}`;
+        body = [
+          `접수시각: ${fmtDate(item.createdAt)} / 상태: ${item.status}${item.source ? " / 유입: " + item.source : ""}`,
+          `성함/상호: ${item.name} (${item.phone})`,
+          `업종: ${item.industry || "미입력"} / 관심사례: ${item.refWork || "미선택"}`,
+          `예상 견적: ${item.quotePlan || "미정"} ${(item.quoteAddons && item.quoteAddons.length) ? "+ " + item.quoteAddons.join(", ") : ""}`,
+          `오프라인 제작물: ${item.printBundle ? "함께 상담 희망" : "홈페이지만"}`,
+          `메모:\n${item.memo || "없음"}`
+        ].join("\n");
+      }
+
+      document.getElementById("detailTitle").textContent = title;
+      document.getElementById("detailBody").textContent = body;
+      document.getElementById("detailMemoInput").value = item.adminMemo || "";
+
+      const mediaWrap = document.getElementById("detailMediaWrap");
+      const mediaGrid = document.getElementById("detailMediaGrid");
+      mediaWrap.style.display = "none";
+      mediaGrid.innerHTML = "";
+      document.getElementById("detailModal").classList.add("open");
+
+      if (type === "checklists" && Number(item.mediaCount || 0) > 0) {
+        let photos = [];
+        if (adminState.isLive && adminState.db) {
+          try {
+            const snap = await adminState.db.collection("hansol_checklist_media").where("checklistId", "==", id).get();
+            photos = snap.docs.map(d => d.data());
+          } catch (e) {}
+        } else if (Array.isArray(item.mediaPreview)) {
+          photos = item.mediaPreview;
+        }
+        if (reqSeq !== _detailReqSeq) return;
+        if (photos.length) {
+          mediaWrap.style.display = "block";
+          mediaGrid.innerHTML = photos.map(m => `
+            <div class="media-item">
+              <img src="${safeImgSrc(m.dataUrl)}" alt="${escapeHtml(m.fileName)}" />
+              <a href="${safeImgSrc(m.dataUrl)}" download="${escapeHtml(m.fileName)}">⬇ ${escapeHtml(m.fileName)}</a>
+            </div>
+          `).join("");
+        }
+      }
+    }
+
+    function closeDetailModal() { document.getElementById("detailModal").classList.remove("open"); }
+    async function copyDetailBody() {
+      await copyTextSafe(document.getElementById("detailBody").textContent);
+      showToast("상세 내용이 복사되었습니다!");
+    }
+
+    async function saveDetailMemo() {
+      if (!adminState.activeDetail) return;
+      const { col, id } = adminState.activeDetail;
+      const memo = (document.getElementById("detailMemoInput").value || "").trim().slice(0, 2000);
+      const nowIso = new Date().toISOString();
+      if (adminState.isLive && adminState.db) {
+        try {
+          await adminState.db.collection(col).doc(id).update({ adminMemo: memo, updatedAt: nowIso });
+          showToast("관리자 메모가 저장되었습니다.");
+          closeDetailModal();
+          await refreshAll();
+        } catch (err) { showToast("메모 저장 실패"); }
+      } else {
+        const keyMap = { hansol_orders: LOCAL_ORDERS_KEY, hansol_checklists: LOCAL_CHECKLISTS_KEY, hansol_consults: LOCAL_CONSULTS_KEY };
+        const arr = JSON.parse(localStorage.getItem(keyMap[col]) || "[]");
+        const item = arr.find(x => x.id === id);
+        if (item) { item.adminMemo = memo; item.updatedAt = nowIso; localStorage.setItem(keyMap[col], JSON.stringify(arr)); }
+        showToast("로컬 메모가 저장되었습니다.");
+        closeDetailModal();
+        refreshAll();
+      }
+    }
+
+    async function copyDepositGuide(id) {
+      const o = adminState.orders.find(x => x.id === id);
+      if (!o) return;
+      const b = adminState.bank;
+      const acctLine = b.accountNumber
+        ? `${b.bankName} ${b.accountNumber} (예금주: ${b.accountHolder})`
+        : `${b.bankName} · 예금주 ${b.accountHolder} (04 설정 탭에서 계좌번호를 먼저 저장해 주세요)`;
+      const msg = [
+        `안녕하세요, 한솔 웹스튜디오입니다.`,
+        `${o.name}님 주문(${o.orderNo})이 정상 접수되었습니다.`,
+        `• 구성: ${o.plan}${(o.addons && o.addons.length) ? " + " + o.addons.join(", ") : ""}`,
+        `• 입금 예정 금액: ${fmtWon(o.vatInc)} (부가세 포함)`,
+        `• 입금 계좌: ${acctLine}`,
+        `입금해 주시면 확인 즉시 제작 일정 안내드리겠습니다. 감사합니다!`
+      ].join("\n");
+      await copyTextSafe(msg);
+      showToast("손님께 보낼 입금 안내 문구가 복사되었습니다!");
+    }
+
+    function csvSafeCell(v) {
+      let s = String(v == null ? "" : v);
+      if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+      return `"${s.replace(/"/g, '""')}"`;
+    }
+
+    function downloadCsvFile(filename, headers, rows) {
+      const csv = "\uFEFF" + [headers.map(csvSafeCell).join(","), ...rows.map(r => r.map(csvSafeCell).join(","))].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }
+
+    function exportOrdersCsv() {
+      if (!adminState.orders.length) { showToast("내려받을 주문 내역이 없습니다."); return; }
+      const headers = ["주문번호","접수시각","상태","주문자","연락처","입금자명","증빙","선택등급","추가옵션","공급가","부가세포함","유입경로","관리자메모"];
+      const rows = adminState.orders.map(o => [
+        o.orderNo, fmtDate(o.createdAt), o.status, o.name, o.phone, o.depositor, o.receipt,
+        o.plan, (o.addons || []).join(" / "), o.supply, o.vatInc, o.source || "", o.adminMemo || ""
+      ]);
+      downloadCsvFile(`한솔웹스튜디오_주문내역_${new Date().toISOString().slice(0,10)}.csv`, headers, rows);
+    }
+
+    function exportChecklistsCsv() {
+      if (!adminState.checklists.length) { showToast("내려받을 질문지 내역이 없습니다."); return; }
+      const headers = ["접수시각","상태","주문번호","상호명","담당자","연락처","업종","선택등급","추가옵션","첨부사진수","유입경로","관리자메모"];
+      const rows = adminState.checklists.map(c => [
+        fmtDate(c.createdAt), c.status, c.orderNo || "", c.brandName, c.contactName, c.phone,
+        c.industry || "", c.plan || "", (c.addons || []).join(" / "), Number(c.mediaCount || 0), c.source || "", c.adminMemo || ""
+      ]);
+      downloadCsvFile(`한솔웹스튜디오_질문지내역_${new Date().toISOString().slice(0,10)}.csv`, headers, rows);
+    }
+
+    function exportConsultsCsv() {
+      if (!adminState.consults.length) { showToast("내려받을 상담 내역이 없습니다."); return; }
+      const headers = ["접수시각","상태","성함/상호","연락처","업종","관심견적","예상금액","오프라인함께","유입경로","고객메모","관리자메모"];
+      const rows = adminState.consults.map(c => [
+        fmtDate(c.createdAt), c.status, c.name, c.phone, c.industry || "", c.quotePlan || "",
+        c.quoteTotal || 0, c.printBundle ? "예" : "아니오", c.source || "", c.memo || "", c.adminMemo || ""
+      ]);
+      downloadCsvFile(`한솔웹스튜디오_간편상담_${new Date().toISOString().slice(0,10)}.csv`, headers, rows);
+    }
+
+    function fillBankSettingsForm() {
+      const b = adminState.bank;
+      document.getElementById("setBankName").value = b.bankName || "";
+      document.getElementById("setAccountHolder").value = b.accountHolder || "";
+      document.getElementById("setAccountNumber").value = b.accountNumber || "";
+      document.getElementById("setDepositNotice").value = b.depositNotice || "";
+      document.getElementById("setKakaoUrl").value = b.kakaoUrl || "";
+      updateBankPreview();
+    }
+
+    function updateBankPreview() {
+      const bank = (document.getElementById("setBankName").value || "").trim() || "은행명";
+      const holder = (document.getElementById("setAccountHolder").value || "").trim() || "예금주";
+      const num = (document.getElementById("setAccountNumber").value || "").trim() || "(계좌번호 미입력)";
+      const notice = (document.getElementById("setDepositNotice").value || "").trim() || "입금 확인 후 제작 순서 확정";
+      document.getElementById("pvNotice").textContent = `입금 계좌 안내 (${notice})`;
+      document.getElementById("pvLine").textContent = `${bank} · ${num} · 예금주 ${holder}`;
+    }
+
+    async function saveBankSettings(e) {
+      e.preventDefault();
+      const payload = {
+        bankName: (document.getElementById("setBankName").value || "").trim().slice(0, 60),
+        accountHolder: (document.getElementById("setAccountHolder").value || "").trim().slice(0, 80),
+        accountNumber: (document.getElementById("setAccountNumber").value || "").trim().slice(0, 60),
+        depositNotice: (document.getElementById("setDepositNotice").value || "").trim().slice(0, 500),
+        kakaoUrl: (document.getElementById("setKakaoUrl").value || "").trim().slice(0, 300),
+        updatedAt: new Date().toISOString()
+      };
+      if (!payload.bankName || !payload.accountHolder || !payload.accountNumber) {
+        showToast("은행명, 예금주, 계좌번호를 모두 입력해 주세요.");
+        return;
+      }
+      if (payload.kakaoUrl && !/^https:\/\//i.test(payload.kakaoUrl)) {
+        showToast("카카오 채널 주소는 https:// 로 시작해야 합니다.");
+        return;
+      }
+      adminState.bank = payload;
+      if (adminState.isLive && adminState.db) {
+        try {
+          await adminState.db.collection("hansol_settings").doc("public_bank").set(payload);
+          showToast("입금 계좌 설정이 보안 서버에 안전하게 저장되었습니다!");
+        } catch (err) { showToast("저장 실패: 보안 규칙 및 로그인 상태를 확인해 주세요."); }
+      } else {
+        try { localStorage.setItem(LOCAL_BANK_KEY, JSON.stringify(payload)); } catch (e) {}
+        showToast("미리보기 계좌 설정이 저장되었습니다. (서버 연결 후 실반영)");
+      }
+    }
+
+    async function initAdminPage() {
+      const logoSrc = safeImgSrc(assetSrc("logo1a", "assets/logo-1a-cropped.jpg"));
+      document.getElementById("loginLogoImg").src = logoSrc;
+      document.getElementById("appLogoImg").src = logoSrc;
+
+      // 안전한 이벤트 위임 (문서 ID 기반 속성 주입 원천 차단)
+      const adminMain = document.querySelector("#adminApp main");
+      if (adminMain) {
+        adminMain.addEventListener("click", e => {
+          const btn = e.target.closest("[data-act]");
+          if (!btn) return;
+          const act = btn.dataset.act;
+          const id = btn.dataset.id;
+          if (act === "detail") openDetail(btn.dataset.type, id);
+          else if (act === "copy-bank") copyDepositGuide(id);
+          else if (act === "delete") deleteRecord(btn.dataset.col, id);
+        });
+        adminMain.addEventListener("change", e => {
+          const sel = e.target.closest("[data-status-col]");
+          if (!sel) return;
+          updateStatus(sel.dataset.statusCol, sel.dataset.id, sel.value);
+        });
+      }
+
+      if (window.HANSOL_NET && window.HANSOL_NET.isFirebaseConfigured()) {
+        const fb = await window.HANSOL_NET.initFirebase();
+        if (fb.ready && fb.auth) {
+          adminState.db = fb.db;
+          adminState.auth = fb.auth;
+          fb.auth.onAuthStateChanged(user => {
+            if (user) checkAuthorizedUser(user);
+          });
+          // 비밀 웹 서랍(미리보기 창)에서는 구글 팝업 보안 제한이 있으므로 미리보기 버튼도 함께 제공
+          if (EMBED || location.protocol === "about:" || location.protocol === "blob:") {
+            const pvBox = document.getElementById("previewAuthBox");
+            pvBox.style.display = "block";
+            pvBox.querySelector("strong").textContent = "파이어베이스(hansol-web-studio) 연결 완료 · 비밀 서랍 미리보기 안내";
+            pvBox.querySelector("p").innerHTML = "새 서버 연결은 끝났습니다! 다만 비밀 웹 서랍 창 안에서는 구글 보안상 팝업 로그인이 막힐 수 있어, 정식 웹 주소 배포 후 로그인하시면 실데이터가 바로 열립니다.";
+          }
+          return;
+        }
+      }
+      document.getElementById("liveAuthBox").style.opacity = "0.55";
+      document.getElementById("previewAuthBox").style.display = "block";
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initAdminPage);
+    } else {
+      initAdminPage();
+    }
+  </script>
+</body>
+</html>

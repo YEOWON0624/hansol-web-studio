@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>아뜰리에 율 · 세라믹 &amp; 향 오브제 매거진 — 한솔 웹스튜디오 견본 05</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    /* 545개 기업 기준표: 29cm/DESIGN.md (#000/#181818, 오렌지 #ff4800, 직각 2~4px) + 백자 한지(#FAF8F4) 매거진 쇼케이스
+       + 고유 골격: 중앙 대형 잡지 제호(Masthead) + 비대칭 화보×에세이 + 작품 실측 크기 비교 모달 + 보자기 각인 + 물레 클래스 예약 + 우측 쇼핑백 서랍 */
+    :root {
+      --canvas: #faf8f4;
+      --white: #ffffff;
+      --surface: #f1ede4;
+      --ink: #181818;
+      --body: #3f3d3a;
+      --muted: #76716a;
+      --accent: #ff4800;
+      --accent-soft: #fff2ec;
+      --sage: #3f5a4a;
+      --border: #dcd6ca;
+      --danger: #d9381e;
+      --serif-ko: "Gowun Batang", Georgia, serif;
+      --serif-en: "Cormorant Garamond", Georgia, serif;
+      --sans: "Pretendard Variable", Pretendard, -apple-system, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--canvas); color: var(--ink);
+      font-family: var(--sans); font-synthesis: none; line-height: 1.65;
+      overflow-x: hidden; -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    button, input { font-family: inherit; }
+    .num { font-variant-numeric: tabular-nums; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .pressable { transition: transform .12s ease, background-color .15s ease, color .15s ease, border-color .15s ease; }
+    .pressable:active:not(:disabled) { transform: scale(0.97); }
+    .prog-img { filter: blur(8px); opacity: 0.85; transition: filter .4s ease, opacity .4s ease; }
+    .prog-img.loaded { filter: blur(0); opacity: 1; }
+
+    .mag-progress {
+      position: fixed; top: 0; left: 0; height: 2.5px; width: 0%;
+      background: var(--accent); z-index: 120; pointer-events: none; transition: width .12s linear;
+    }
+
+    .hs-bar {
+      background: #141414; color: #f4efe6;
+      border-bottom: 1px solid rgba(224,191,126,0.28);
+      padding: 8px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      font-size: 12.5px;
+    }
+    html.in-frame .hs-bar { display: none; }
+    .hs-bar-tag { color: #e0bf7e; font-weight: 700; }
+    .hs-bar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hs-bar-link {
+      display: inline-flex; align-items: center; min-height: 36px; padding: 6px 14px; border-radius: 999px;
+      text-decoration: none; font-size: 12.5px; font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.2); color: #f4efe6;
+    }
+    .hs-bar-link.gold { background: #e0bf7e; color: #141414; border-color: #e0bf7e; }
+
+    /* 잡지 제호형(Magazine Masthead) 헤더 */
+    .mag-masthead {
+      position: sticky; top: 0; z-index: 65;
+      background: rgba(250,248,244,0.96); backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--ink);
+    }
+    .mh-top {
+      max-width: 1220px; margin: 0 auto; padding: 12px 24px;
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px;
+    }
+    .mh-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .mh-issue { font-family: var(--serif-en); font-size: 13px; letter-spacing: 0.15em; font-weight: 700; color: var(--accent); }
+    .mh-open-pill { font-size: 11.5px; font-weight: 700; padding: 2px 8px; border: 1px solid var(--border); background: var(--white); color: var(--body); }
+    .mh-logo {
+      text-decoration: none; color: var(--ink); text-align: center;
+      font-family: var(--serif-en); font-size: clamp(24px, 2.9vw, 34px); font-weight: 700; letter-spacing: 0.14em; line-height: 1;
+    }
+    .mh-right { display: flex; justify-content: flex-end; align-items: center; gap: 14px; }
+    .mh-links { display: flex; gap: 14px; font-size: 13.5px; font-weight: 700; }
+    .mh-links a { text-decoration: none; color: var(--body); white-space: nowrap; }
+    .mh-links a:hover { color: var(--accent); }
+    .btn-bag {
+      border: 1px solid var(--ink); background: var(--ink); color: #fff;
+      padding: 0 16px; min-height: 42px; border-radius: 2px;
+      font-size: 13.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .btn-bag em { font-style: normal; color: #ff7a45; margin-left: 4px; }
+
+    .mag-wrap { max-width: 1220px; margin: 0 auto; padding: 34px 24px 68px; }
+
+    /* 1단: 비대칭 인화지 매트 룩북(4초 여유 전환) × 도예가 에세이 */
+    .cover-spread {
+      display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+      gap: 36px; align-items: center; padding-bottom: 48px; border-bottom: 1px solid var(--border);
+    }
+    .photo-matte {
+      position: relative; background: var(--white); border: 1px solid var(--border);
+      padding: 14px 14px 16px; box-shadow: 0 16px 38px rgba(24,24,24,0.06);
+    }
+    .photo-matte::before, .photo-matte::after {
+      content: "┼"; position: absolute; font-size: 12px; color: #b8b0a2; line-height: 1;
+    }
+    .photo-matte::before { top: 4px; left: 6px; }
+    .photo-matte::after { bottom: 4px; right: 6px; }
+    .photo-matte img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 12px; }
+    .pm-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--muted); }
+    .pm-foot strong { color: var(--ink); font-family: var(--serif-ko); }
+    .pm-btns { display: flex; gap: 6px; flex-shrink: 0; }
+    .pm-btn { width: 40px; height: 40px; border: 1px solid var(--border); background: var(--canvas); cursor: pointer; font-weight: 700; font-size: 16px; }
+
+    .essay-col .kicker { font-size: 12px; font-weight: 800; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 10px; display: block; }
+    .essay-col h1 {
+      margin: 0 0 16px; font-family: var(--serif-ko); font-size: clamp(26px, 3.1vw, 38px);
+      font-weight: 700; line-height: 1.35; word-break: keep-all;
+    }
+    .essay-col p { margin: 0 0 18px; font-size: 15.2px; color: var(--body); line-height: 1.78; word-break: keep-all; }
+    .craft-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+      padding: 14px 0; margin-bottom: 20px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+    .craft-stats strong { display: block; font-family: var(--serif-en); font-size: 21px; color: var(--ink); }
+    .craft-stats span { font-size: 12px; color: var(--muted); }
+
+    .btn-29 {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--ink); color: #fff; border: 1px solid var(--ink); text-decoration: none;
+      padding: 0 22px; min-height: 48px; border-radius: 2px; font-size: 14.5px; font-weight: 700; cursor: pointer;
+    }
+    .btn-29:hover { background: #303030; }
+    .btn-29.ghost { background: var(--white); color: var(--ink); border-color: var(--border); }
+    .btn-29.accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    /* 공통 섹션 */
+    .sec-mag { padding: 48px 0; border-bottom: 1px solid var(--border); scroll-margin-top: 74px; }
+    .sec-mag-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap; margin-bottom: 22px; }
+    .sec-mag-head h2 { margin: 4px 0 0; font-family: var(--serif-ko); font-size: clamp(22px, 2.6vw, 30px); line-height: 1.35; }
+    .sec-mag-head span { font-size: 13.8px; color: var(--muted); }
+
+    /* ========== 2단: 카테고리 필터 6종 컬렉션 + 클릭 시 열리는 『실측 크기 비교 상세 모달』 ========== */
+    .cat-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .cat-chip {
+      border: 1px solid var(--border); background: var(--white); color: var(--body);
+      padding: 8px 16px; min-height: 42px; font-size: 13.5px; font-weight: 700; cursor: pointer;
+    }
+    .cat-chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .shop-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .item-card { display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--border); padding: 12px; }
+    .item-img {
+      position: relative; aspect-ratio: 4 / 3; overflow: hidden; margin-bottom: 12px;
+      background: var(--surface); cursor: pointer;
+    }
+    .item-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .32s ease; }
+    .item-card:hover .item-img img { transform: scale(1.04); }
+    .item-badge { position: absolute; top: 8px; left: 8px; background: var(--ink); color: #fff; font-size: 10.5px; font-weight: 700; padding: 3px 8px; }
+    .item-badge.hot { background: var(--accent); }
+    .quick-zoom-pill {
+      position: absolute; right: 8px; bottom: 8px;
+      background: rgba(255,255,255,0.94); color: var(--ink); border: 1px solid var(--border);
+      padding: 4px 10px; font-size: 11.5px; font-weight: 700;
+    }
+    .item-card h3 { margin: 0 0 4px; font-size: 16px; font-weight: 700; word-break: keep-all; cursor: pointer; }
+    .item-card p { margin: 0 0 10px; font-size: 13.2px; color: var(--muted); flex: 1; word-break: keep-all; }
+    .item-price { font-size: 17px; font-weight: 800; margin-bottom: 12px; font-variant-numeric: tabular-nums; }
+    .item-price em { font-style: normal; color: var(--accent); margin-right: 6px; font-size: 14px; }
+    .item-actions { display: grid; grid-template-columns: 1fr 1.25fr; gap: 8px; }
+    .btn-spec {
+      min-height: 42px; border: 1px solid var(--border); background: var(--canvas); color: var(--body);
+      font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .btn-put {
+      min-height: 42px; border: 1px solid var(--ink); background: var(--ink); color: #fff;
+      font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .btn-put:hover { background: var(--accent); border-color: var(--accent); }
+
+    /* ========== 3단: 모시 보자기 색상 & 한지 띠지 문구 실시간 인쇄 스튜디오 ========== */
+    .bojagi-studio {
+      display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+      gap: 32px; align-items: center; background: var(--white); border: 1px solid var(--border); padding: 28px;
+    }
+    .bojagi-stage { position: relative; overflow: hidden; border: 1px solid var(--border); }
+    .bojagi-stage img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: filter .25s ease; }
+    .live-gift-band {
+      position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%);
+      width: min(88%, 370px);
+      background: rgba(251, 249, 243, 0.96);
+      border: 1.5px solid #bdb3a2;
+      outline: 1px solid rgba(24,24,24,0.18); outline-offset: -5px;
+      padding: 12px 18px; text-align: center;
+      box-shadow: 0 10px 26px rgba(24,24,24,0.18);
+    }
+    .lgb-top { font-family: var(--serif-en); font-size: 10.5px; letter-spacing: 0.18em; color: var(--accent); font-weight: 700; display: block; margin-bottom: 4px; }
+    .lgb-msg { font-family: var(--serif-ko); font-size: 15.5px; font-weight: 700; color: var(--ink); display: block; margin-bottom: 3px; word-break: keep-all; }
+    .lgb-from { font-family: var(--serif-ko); font-size: 12px; color: var(--body); display: block; }
+
+    .phrase-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+    .ph-chip {
+      border: 1px solid var(--border); background: var(--canvas); color: var(--body);
+      padding: 8px 12px; min-height: 40px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .ph-chip.active { border-color: var(--accent); color: var(--accent); background: #fff; font-weight: 700; }
+    .eng-input {
+      width: 100%; padding: 11px 14px; border: 1px solid var(--border);
+      font-size: 16px; min-height: 46px; margin-bottom: 10px; background: var(--canvas);
+    }
+
+    /* ========== 4단 (신규 심화): 서촌 원데이 물레 · 조향 클래스 잔여석 예약 보드 ========== */
+    .class-board {
+      display: grid; grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+      gap: 28px; align-items: stretch; background: var(--white); border: 1px solid var(--border); padding: 24px;
+    }
+    .wheel-photo { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .wheel-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--border); }
+    .wheel-note { background: var(--canvas); border: 1px solid var(--border); padding: 14px 16px; font-size: 13.5px; color: var(--body); }
+    .wheel-note strong { display: block; color: var(--ink); margin-bottom: 4px; font-family: var(--serif-ko); font-size: 15px; }
+
+    .session-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+    .sess-btn {
+      width: 100%; border: 1px solid var(--border); background: var(--canvas);
+      padding: 12px 14px; min-height: 52px; text-align: left; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .sess-btn.active { border: 2px solid var(--ink); background: var(--white); }
+    .sess-btn strong { display: block; font-size: 14.5px; color: var(--ink); }
+    .sess-btn span { font-size: 12.5px; color: var(--muted); }
+    .seat-pill { font-size: 11.5px; font-weight: 800; padding: 3px 8px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+
+    .class-book-row {
+      display: grid; grid-template-columns: auto 1fr 1fr; gap: 8px; margin-bottom: 10px;
+    }
+    .qty-box { display: inline-flex; align-items: center; border: 1px solid var(--border); background: var(--white); height: 46px; }
+    .qty-box button { width: 38px; height: 100%; border: 0; background: transparent; font-size: 16px; font-weight: 700; cursor: pointer; }
+    .qty-box b { min-width: 44px; text-align: center; font-size: 14px; }
+
+    /* ========== 5단: 서촌 가마 작업실 4단계 공정 & 향 피라미드 ========== */
+    .kiln-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 28px; align-items: center; }
+    .kiln-photo { border: 1px solid var(--border); padding: 10px; background: var(--white); }
+    .kiln-photo img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 12px; }
+    .kiln-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 12px; }
+    .kiln-steps div { background: var(--canvas); padding: 8px 10px; border: 1px solid var(--border); }
+    .kiln-steps b { display: block; color: var(--accent); font-family: var(--serif-en); font-size: 13px; }
+    .scent-pyramid { border-top: 2px solid var(--ink); }
+    .sp-tier { padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .sp-tier small { display: block; font-family: var(--serif-en); font-size: 12px; letter-spacing: 0.12em; color: var(--accent); font-weight: 700; }
+    .sp-tier strong { font-family: var(--serif-ko); font-size: 16px; display: block; margin: 2px 0; }
+    .sp-tier span { font-size: 13.5px; color: var(--muted); }
+
+    /* ========== 6단 (신규 심화): 실구매·수강 후기 & 서촌 쇼룸 일러스트 약도(SVG) · FAQ ========== */
+    .rev-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 36px; }
+    .b-rev { background: var(--white); border: 1px solid var(--border); padding: 16px; display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 14px; align-items: center; }
+    .b-rev img { width: 92px; height: 92px; object-fit: cover; border: 1px solid var(--border); }
+    .b-rev small { display: block; font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+    .b-rev p { margin: 0; font-size: 13.8px; color: var(--body); word-break: keep-all; }
+
+    .map-faq-grid { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 24px; align-items: start; }
+    .map-card { background: var(--white); border: 1px solid var(--border); padding: 18px; }
+    .map-svg { width: 100%; height: auto; background: #f6f2e9; border: 1px solid var(--border); margin-bottom: 12px; }
+    .faq-stack { border-top: 2px solid var(--ink); background: var(--white); }
+    .fq-row { border-bottom: 1px solid var(--border); }
+    .fq-btn {
+      width: 100%; border: 0; background: transparent; padding: 15px 14px; min-height: 50px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      font-size: 14.5px; font-weight: 700; text-align: left; cursor: pointer; color: var(--ink);
+    }
+    .fq-ans { display: none; padding: 0 14px 15px; font-size: 13.5px; color: var(--body); word-break: keep-all; }
+    .fq-row.open .fq-ans { display: block; }
+
+    /* ========== 작품 클릭 시 열리는 『실측 크기 비교 & 도자기 관리법』 퀵뷰 모달 ========== */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(24,24,24,0.58); z-index: 140;
+      opacity: 0; pointer-events: none; transition: opacity .22s ease;
+      display: grid; place-items: center; padding: 16px;
+    }
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+    .qv-dialog {
+      width: min(820px, 100%); max-height: 90dvh; overflow-y: auto;
+      background: var(--white); border: 2px solid var(--ink);
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.28);
+    }
+    .qv-left { background: var(--canvas); padding: 18px; border-right: 1px solid var(--border); display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .qv-left img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--border); }
+    .size-guide-box { background: var(--white); border: 1px solid var(--border); padding: 12px; text-align: center; }
+    .size-guide-box small { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+    .qv-right { padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .care-table { width: 100%; border-collapse: collapse; font-size: 12.8px; margin: 10px 0; }
+    .care-table td { padding: 7px 8px; border-bottom: 1px solid var(--border); }
+    .care-table td:first-child { color: var(--muted); font-weight: 700; width: 106px; }
+
+    /* 우측 쇼핑백 서랍 */
+    .cart-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.48); z-index: 150;
+      opacity: 0; pointer-events: none; transition: opacity .22s;
+    }
+    .cart-backdrop.open { opacity: 1; pointer-events: auto; }
+    .cart-drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 100vw);
+      background: var(--white); z-index: 155;
+      transform: translateX(102%); transition: transform .26s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex; flex-direction: column; box-shadow: -16px 0 42px rgba(0,0,0,0.18);
+    }
+    .cart-drawer.open { transform: translateX(0); }
+    .cd-head { padding: 18px 20px; border-bottom: 2px solid var(--ink); display: flex; justify-content: space-between; align-items: center; }
+    .cd-head strong { font-size: 17px; font-weight: 800; }
+    .cd-close { width: 42px; height: 42px; border: 1px solid var(--border); background: #fff; font-size: 18px; cursor: pointer; }
+    .cd-ship { padding: 14px 20px; background: var(--canvas); border-bottom: 1px solid var(--border); font-size: 13px; }
+    .cd-ship strong { color: var(--accent); }
+    .cd-bar { height: 6px; background: var(--border); margin-top: 8px; overflow: hidden; }
+    .cd-fill { height: 100%; background: var(--accent); width: 0%; transition: width .25s; }
+    .cd-items { padding: 16px 20px; overflow-y: auto; flex: 1; }
+    .cd-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .cd-row strong { display: block; font-size: 14px; }
+    .cd-row span { font-size: 12.8px; color: var(--muted); }
+    .cd-qty { display: inline-flex; align-items: center; border: 1px solid var(--border); }
+    .cd-qty button { width: 32px; height: 32px; border: 0; background: #fff; font-weight: 700; cursor: pointer; }
+    .cd-qty b { min-width: 28px; text-align: center; font-size: 13px; }
+    .cd-foot { padding: 18px 20px calc(18px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--border); background: var(--canvas); }
+    .cd-sum-line { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 6px; font-variant-numeric: tabular-nums; }
+    .cd-total { display: flex; justify-content: space-between; font-size: 19px; font-weight: 800; padding-top: 10px; margin-bottom: 14px; border-top: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+    .cd-total em { font-style: normal; color: var(--accent); }
+
+    .mag-footer { padding-top: 32px; font-size: 12.5px; color: var(--muted); line-height: 1.75; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+    .toast {
+      position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(16px);
+      background: var(--ink); color: #fff; padding: 12px 18px; font-size: 13.5px; font-weight: 700;
+      opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 180; max-width: 92vw;
+      display: inline-flex; align-items: center; gap: 12px;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+    .toast-undo { border: 0; background: var(--accent); color: #fff; padding: 5px 10px; font-size: 12px; font-weight: 800; cursor: pointer; }
+
+    @media (max-width: 980px) {
+      .mh-top { grid-template-columns: auto 1fr auto; }
+      .mh-left, .mh-links { display: none; }
+      .mh-logo { text-align: left; font-size: 22px; }
+      .cover-spread, .bojagi-studio, .class-board, .kiln-grid, .map-faq-grid, .qv-dialog { grid-template-columns: 1fr; }
+      .qv-left { border-right: 0; border-bottom: 1px solid var(--border); }
+      .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .rev-cards { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .shop-grid, .class-book-row { grid-template-columns: 1fr; }
+      .kiln-steps { grid-template-columns: repeat(2, 1fr); }
+      .mag-wrap { padding: 22px 16px 52px; }
+      .bojagi-studio, .class-board { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="mag-progress" id="magProgress" aria-hidden="true"></div>
+
+  <div class="hs-bar">
+    <span class="hs-bar-tag">한솔 웹스튜디오 견본 05 · 소상공인 브랜드 (29CM 매거진 · 실측 상세모달 · 보자기 각인 · 물레 예약형)</span>
+    <div class="hs-bar-actions">
+      <a class="hs-bar-link pressable" href="../index.html#works">← 한솔로 돌아가기</a>
+      <a class="hs-bar-link gold pressable" href="../index.html#quote">이 구성 견적에 담기 →</a>
+    </div>
+  </div>
+
+  <!-- 중앙 대형 잡지 제호 헤더 -->
+  <header class="mag-masthead">
+    <div class="mh-top">
+      <div class="mh-left">
+        <span class="mh-issue">ISSUE 04 · SEOCHON</span>
+        <span class="mh-open-pill num" id="showroomBadge">서촌 쇼룸 운영 확인 중</span>
+      </div>
+      <a class="mh-logo" href="#top">ATELIER YUL</a>
+      <div class="mh-right">
+        <nav class="mh-links" aria-label="섹션 이동">
+          <a href="#collection">오브제 숍</a>
+          <a href="#bojagi">보자기 각인</a>
+          <a href="#oneday">원데이 물레</a>
+          <a href="#visit">쇼룸·후기</a>
+        </nav>
+        <button type="button" class="btn-bag pressable" onclick="openCart()">쇼핑백 <em id="bagCount">1</em></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mag-wrap" id="top">
+    <!-- 1단: 인화지 매트 룩북 (4초 여유 전환) × 도예가 에세이 -->
+    <section class="cover-spread">
+      <div class="photo-matte" id="lbStage">
+        <img id="lbImg" class="prog-img" src="../assets/samples-v2/hs05-brand-hero.jpg" alt="아뜰리에 율 무광 백자 화병과 시더우드 룸 디퓨저"  loading="lazy" decoding="async" />
+        <div class="pm-foot">
+          <strong id="lbCap">LOOK 01 / 05 · 무광 백자 달항아리 오브제 &amp; 시더우드 디퓨저</strong>
+          <div class="pm-btns">
+            <button type="button" class="pm-btn pressable" onclick="stepLb(-1)" aria-label="이전 룩북">‹</button>
+            <button type="button" class="pm-btn pressable" onclick="stepLb(1)" aria-label="다음 룩북">›</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="essay-col">
+        <span class="kicker">2026 WINTER EDITION · HANDCRAFTED IN SEOCHON</span>
+        <h1>손끝의 흙결과 은은한<br />삼나무 향이 머무는 식탁</h1>
+        <p>
+          아뜰리에 율은 공장형 석고 틀을 쓰지 않습니다. 서촌 작업실에서 매달 120점만 물레로 직접 빚어 1,250℃ 환원 가마에서 구워낸 백자 기물과, 인공 발향제 없이 블렌딩한 천연 우드 향 오브제를 소개합니다.
+        </p>
+        <div class="craft-stats num">
+          <div><strong>1,250℃</strong><span>고온 환원 소성 백자</span></div>
+          <div><strong>120 PCS</strong><span>매월 한정 수작업 기물</span></div>
+          <div><strong>100%</strong><span>무알코올 식물성 베이스</span></div>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn-29 pressable" href="#collection">컬렉션 &amp; 실측 크기 보기</a>
+          <a class="btn-29 ghost pressable" href="#oneday">서촌 원데이 물레 예약</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2단: 카테고리 필터 6종 컬렉션 + 클릭 시 열리는 상세 모달 -->
+    <section class="sec-mag" id="collection">
+      <div class="sec-mag-head">
+        <div>
+          <span style="font-size:12px; font-weight:800; color:var(--accent);">01 · CURATED OBJECTS</span>
+          <h2>시그니처 세라믹 &amp; 향 컬렉션</h2>
+        </div>
+        <span>작품을 누르면 <strong>종이컵 대비 실측 크기 그림과 관리법 안내창</strong>이 열립니다 · 70,000원 이상 무료배송</span>
+      </div>
+
+      <div class="cat-bar" id="catBar">
+        <button type="button" class="cat-chip active pressable" data-cat="all" onclick="filterCatalog('all', this)">전체 오브제 (6)</button>
+        <button type="button" class="cat-chip pressable" data-cat="ceramic" onclick="filterCatalog('ceramic', this)">백자 · 분청 기물 (2)</button>
+        <button type="button" class="cat-chip pressable" data-cat="scent" onclick="filterCatalog('scent', this)">천연 우드 향 (2)</button>
+        <button type="button" class="cat-chip pressable" data-cat="gift" onclick="filterCatalog('gift', this)">보자기 선물 에디션 (2)</button>
+      </div>
+
+      <div class="shop-grid" id="shopGrid">
+        <article class="item-card" data-cat="scent">
+          <div class="item-img" onclick="openQuickView('diffuser')">
+            <span class="item-badge hot">BEST</span>
+            <img class="prog-img" src="../assets/samples-v2/hs05-brand-hero.jpg" alt="시더우드 앰버 룸 디퓨저 200ml"  loading="lazy" decoding="async" />
+            <span class="quick-zoom-pill">🔍 실측 크기·향 보기</span>
+          </div>
+          <h3 onclick="openQuickView('diffuser')">시더우드 앰버 디퓨저 (200ml)</h3>
+          <p>비 온 뒤 삼나무 숲과 젖은 이끼의 차분한 잔향 · 백자 용기 포함</p>
+          <div class="item-price"><em>10%</em>42,000원</div>
+          <div class="item-actions">
+            <button type="button" class="btn-spec pressable" onclick="openQuickView('diffuser')">실측 · 관리법</button>
+            <button type="button" class="btn-put pressable" onclick="addCartItem('diffuser')">쇼핑백 담기</button>
+          </div>
+        </article>
+
+        <article class="item-card" data-cat="ceramic">
+          <div class="item-img" onclick="openQuickView('cup')">
+            <span class="item-badge">HANDMADE</span>
+            <img class="prog-img" src="../assets/samples-v2/hs05-brand-ceramic.jpg" alt="수제 분청 찻잔 2인 세트"  loading="lazy" decoding="async" />
+            <span class="quick-zoom-pill">🔍 실측 크기·관리법</span>
+          </div>
+          <h3 onclick="openQuickView('cup')">무광 흙결 찻잔 2인 세트</h3>
+          <p>입술이 닿는 전 부분을 얇게 깎아 차의 온도와 향을 살린 수제 다기</p>
+          <div class="item-price">36,000원</div>
+          <div class="item-actions">
+            <button type="button" class="btn-spec pressable" onclick="openQuickView('cup')">실측 · 관리법</button>
+            <button type="button" class="btn-put pressable" onclick="addCartItem('cup')">쇼핑백 담기</button>
+          </div>
+        </article>
+
+        <article class="item-card" data-cat="scent">
+          <div class="item-img" onclick="openQuickView('incense')">
+            <span class="item-badge">SCENT</span>
+            <img class="prog-img" src="../assets/samples-v2/hs05-brand-incense.jpg" alt="브러시드 황동 인센스 홀더 세트"  loading="lazy" decoding="async" />
+            <span class="quick-zoom-pill">🔍 실측 크기·구성</span>
+          </div>
+          <h3 onclick="openQuickView('incense')">황동 인센스 홀더 &amp; 백단향 스틱</h3>
+          <p>묵직한 통황동 재받침 트레이와 국내 수제 백단향 선향 30개비</p>
+          <div class="item-price"><em>12%</em>29,000원</div>
+          <div class="item-actions">
+            <button type="button" class="btn-spec pressable" onclick="openQuickView('incense')">실측 · 관리법</button>
+            <button type="button" class="btn-put pressable" onclick="addCartItem('incense')">쇼핑백 담기</button>
+          </div>
+        </article>
+
+        <article class="item-card" data-cat="gift">
+          <div class="item-img" onclick="openQuickView('giftset')">
+            <span class="item-badge hot">GIFT SET</span>
+            <img class="prog-img" src="../assets/samples-v2/hs05-gift-bojagi.jpg" alt="모시 보자기 집들이 답례 세트"  loading="lazy" decoding="async" />
+            <span class="quick-zoom-pill">🔍 실측 크기·포장</span>
+          </div>
+          <h3 onclick="openQuickView('giftset')">서촌 집들이 보자기 선물 에디션</h3>
+          <p>디퓨저 + 찻잔 2인 + 아이보리 모시 보자기 &amp; 맞춤 한지 띠지 포함</p>
+          <div class="item-price"><em>15%</em>72,000원</div>
+          <div class="item-actions">
+            <button type="button" class="btn-spec pressable" onclick="openQuickView('giftset')">실측 · 관리법</button>
+            <button type="button" class="btn-put pressable" onclick="addCartItem('giftset')">쇼핑백 담기</button>
+          </div>
+        </article>
+
+        <article class="item-card" data-cat="ceramic">
+          <div class="item-img" onclick="openQuickView('moonjar')">
+            <span class="item-badge">LIMITED</span>
+            <img class="prog-img" src="../assets/samples-v2/hs05-kiln-studio.jpg" alt="서촌 미니 백자 달항아리 화병"  loading="lazy" decoding="async" />
+            <span class="quick-zoom-pill">🔍 실측 크기·관리법</span>
+          </div>
+          <h3 onclick="openQuickView('moonjar')">백자 미니 달항아리 오브제 화병</h3>
+          <p>계절 나뭇가지 한 줄기만 꽂아두어도 공간의 여백이 살아나는 무광 백자</p>
+          <div class="item-price">54,000원</div>
+          <div class="item-actions">
+            <button type="button" class="btn-spec pressable" onclick="openQuickView('moonjar')">실측 · 관리법</button>
+            <button type="button" class="btn-put pressable" onclick="addCartItem('moonjar')">쇼핑백 담기</button>
+          </div>
+        </article>
+
+        <article class="item-card" data-cat="gift">
+          <div class="item-img" onclick="openQuickView('vipset')">
+            <span class="item-badge">VIP 답례</span>
+            <img class="prog-img" src="../assets/samples-v2/hs05-wheel-hands.jpg" alt="도예가 친필 엽서 다기 예단 세트"  loading="lazy" decoding="async" />
+            <span class="quick-zoom-pill">🔍 실측 크기·구성</span>
+          </div>
+          <h3 onclick="openQuickView('vipset')">오동나무함 다기 &amp; 황동 홀더 세트</h3>
+          <p>소중한 은사님·결혼 인사 선물용 맞춤 오동나무 보관함과 노리개 포장</p>
+          <div class="item-price"><em>10%</em>96,000원</div>
+          <div class="item-actions">
+            <button type="button" class="btn-spec pressable" onclick="openQuickView('vipset')">실측 · 관리법</button>
+            <button type="button" class="btn-put pressable" onclick="addCartItem('vipset')">쇼핑백 담기</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3단: 모시 보자기 색상 & 한지 띠지 문구 실시간 인쇄 미리보기 -->
+    <section class="sec-mag" id="bojagi">
+      <div class="sec-mag-head">
+        <div>
+          <span style="font-size:12px; font-weight:800; color:var(--accent);">02 · LIVE GIFT BAND STUDIO</span>
+          <h2>모시 보자기 &amp; 한지 띠지 문구 실시간 각인 스튜디오</h2>
+        </div>
+        <span>보자기 색감과 축하 문구를 고르면 왼쪽 사진 위 한지 띠지에 즉시 합성 인쇄됩니다</span>
+      </div>
+
+      <div class="bojagi-studio">
+        <div class="bojagi-stage">
+          <img id="bojagiImg" class="prog-img" src="../assets/samples-v2/hs05-gift-bojagi.jpg" alt="아이보리 모시 보자기와 소나무 가지 선물 포장"  loading="lazy" decoding="async" />
+          <div class="live-gift-band" id="liveGiftBand" aria-live="polite">
+            <span class="lgb-top" id="previewCloth">ATELIER YUL · 백자 아이보리 모시</span>
+            <strong class="lgb-msg" id="previewMsg">새로운 공간에 따뜻한 향기가 가득하길 바랍니다</strong>
+            <span class="lgb-from" id="previewFrom">2026. 12 · 마음을 담아 드림</span>
+          </div>
+        </div>
+
+        <div>
+          <span style="display:block; font-size:13.5px; font-weight:700; margin-bottom:8px;">1. 보자기 원단 색감 선택</span>
+          <div class="phrase-chips" id="clothChips">
+            <button type="button" class="ph-chip active pressable" onclick="pickCloth(this, '백자 아이보리 모시', 'none', '#bdb3a2')">백자 아이보리 모시</button>
+            <button type="button" class="ph-chip pressable" onclick="pickCloth(this, '쑥빛 청자 모시', 'sepia(0.18) hue-rotate(48deg) saturate(0.95)', '#5c7a67')">쑥빛 청자 모시</button>
+            <button type="button" class="ph-chip pressable" onclick="pickCloth(this, '먹색 린넨 보자기', 'contrast(1.08) brightness(0.86) grayscale(0.35)', '#2b2b2b')">먹색 린넨 보자기</button>
+          </div>
+
+          <span style="display:block; font-size:13.5px; font-weight:700; margin-bottom:8px;">2. 추천 축하 문구 빠른 선택</span>
+          <div class="phrase-chips" id="phraseChips">
+            <button type="button" class="ph-chip active pressable" onclick="pickPhrase(this, '새로운 공간에 따뜻한 향기가 가득하길 바랍니다')">집들이 축하</button>
+            <button type="button" class="ph-chip pressable" onclick="pickPhrase(this, '귀한 걸음 해 주셔서 진심으로 감사합니다')">웨딩·행사 답례</button>
+            <button type="button" class="ph-chip pressable" onclick="pickPhrase(this, '당신의 고요한 저녁에 편안한 쉼을 선물합니다')">생일·감사 인사</button>
+          </div>
+
+          <label style="display:block; font-size:13.5px; font-weight:700; margin-bottom:6px;" for="customMsg">인쇄할 축하 문구 직접 입력 (최대 28자)</label>
+          <input id="customMsg" class="eng-input" type="text" maxlength="28" value="새로운 공간에 따뜻한 향기가 가득하길 바랍니다" oninput="updateBandPreview()" />
+
+          <label style="display:block; font-size:13.5px; font-weight:700; margin-bottom:6px;" for="customFrom">보내는 분 성함 · 날짜</label>
+          <input id="customFrom" class="eng-input" type="text" maxlength="22" value="2026. 12 · 마음을 담아 드림" oninput="updateBandPreview()" />
+
+          <button type="button" class="btn-29 pressable" style="width:100%; margin-top:6px;" onclick="addEngravedBojagi()">이 각인 보자기 포장 쇼핑백에 추가 (+3,500원)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4단 (신규 심화): 서촌 원데이 물레 · 조향 클래스 요일별 잔여석 예약 보드 -->
+    <section class="sec-mag" id="oneday">
+      <div class="sec-mag-head">
+        <div>
+          <span style="font-size:12px; font-weight:800; color:var(--accent);">03 · SEOCHON POTTERY &amp; SCENT CLASS</span>
+          <h2>서촌 원데이 물레 · 우드 조향 클래스 잔여석 예약</h2>
+        </div>
+        <span>회당 최대 4명 소수정예 · 가마 재벌 소성 및 안전 택배 발송비 전액 포함 (1인 65,000원)</span>
+      </div>
+
+      <div class="class-board">
+        <div class="wheel-photo">
+          <img class="prog-img" src="../assets/samples-v2/hs05-wheel-hands.jpg" alt="서촌 아뜰리에 율 공방에서 백자 흙을 빚는 도예가의 손길"  loading="lazy" decoding="async" />
+          <div class="wheel-note">
+            <strong>처음 흙을 만져보시는 분도 반듯한 기물을 완성합니다</strong>
+            윤율 도예가가 물레 중심 잡기부터 굽 깎기까지 1:1로 손을 잡아드리며, 3주간 건조·초벌·1,250℃ 본벌 소성을 거쳐 집으로 안전하게 보내드립니다.
+          </div>
+        </div>
+
+        <form onsubmit="submitWheelClass(event)" novalidate>
+          <span style="display:block; font-size:13.5px; font-weight:700; margin-bottom:8px;">이번 주 예약 가능 회차 선택</span>
+          <div class="session-list" id="wheelSessions">
+            <button type="button" class="sess-btn active pressable" data-title="금요일 15:00 · 백자 찻잔 물레 클래스" onclick="pickWheelSess(this)">
+              <div>
+                <strong>금요일 15:00 — 백자 찻잔 &amp; 디저트 접시 물레 (100분)</strong>
+                <span>초보자 추천 · 웰컴 백차 시음 포함</span>
+              </div>
+              <span class="seat-pill num">잔여 2석</span>
+            </button>
+            <button type="button" class="sess-btn pressable" data-title="토요일 11:00 · 미니 달항아리 화병 물레" onclick="pickWheelSess(this)">
+              <div>
+                <strong>토요일 11:00 — 미니 달항아리 오브제 화병 물레 (110분)</strong>
+                <span>커플·친구 인기 1위 클래스</span>
+              </div>
+              <span class="seat-pill num">마감임박 1석</span>
+            </button>
+            <button type="button" class="sess-btn pressable" data-title="토요일 15:30 · 시더우드 룸 디퓨저 조향" onclick="pickWheelSess(this)">
+              <div>
+                <strong>토요일 15:30 — 나만의 우드 향 블렌딩 &amp; 백자 보틀 (90분)</strong>
+                <span>당일 완성 작품 즉시 수령 가능</span>
+              </div>
+              <span class="seat-pill num">잔여 3석</span>
+            </button>
+          </div>
+
+          <div class="class-book-row">
+            <div class="qty-box num" aria-label="수강 인원 선택">
+              <button type="button" onclick="stepClassCnt(-1)" aria-label="인원 감소">−</button>
+              <b id="classCntTxt">2명</b>
+              <button type="button" onclick="stepClassCnt(1)" aria-label="인원 증가">+</button>
+            </div>
+            <input id="clName" class="eng-input" style="margin:0;" type="text" placeholder="예약자 성함 (필수)" />
+            <input id="clPhone" class="eng-input" style="margin:0;" type="tel" inputmode="numeric" maxlength="13" placeholder="010-1234-5678" oninput="this.value=fmtPhone(this.value)" />
+          </div>
+
+          <button type="submit" class="btn-29 accent pressable" style="width:100%;" id="classSubmitBtn">2인 · 130,000원 원데이 클래스 예약 체험하기</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 5단: 서촌 1,250℃ 가마 제작 과정 & 향 노트 피라미드 -->
+    <section class="sec-mag" id="kiln">
+      <div class="sec-mag-head">
+        <div>
+          <span style="font-size:12px; font-weight:800; color:var(--accent);">04 · KILN ARCHIVE &amp; SCENT PYRAMID</span>
+          <h2>21일의 기다림으로 완성되는 가마 공정 &amp; 향 노트</h2>
+        </div>
+      </div>
+      <div class="kiln-grid">
+        <div class="kiln-photo">
+          <img class="prog-img" src="../assets/samples-v2/hs05-kiln-studio.jpg" alt="서촌 아뜰리에 율 물레와 초벌 백자 건조 선반"  loading="lazy" decoding="async" />
+          <div class="kiln-steps">
+            <div><b>DAY 01–05</b>여주 백자토 수비 &amp; 물레 성형</div>
+            <div><b>DAY 06–12</b>그늘 자연 건조 &amp; 850℃ 초벌</div>
+            <div><b>DAY 13–18</b>천연 재유 시유 &amp; 1,250℃ 본벌</div>
+            <div><b>DAY 19–21</b>바닥 굽 연마 &amp; 이중 완충 검수</div>
+          </div>
+        </div>
+        <div class="scent-pyramid">
+          <div class="sp-tier">
+            <small>TOP NOTE · 첫인상</small>
+            <strong>제주 청귤 껍질 · 베르가못 · 이슬 맺힌 솔잎</strong>
+            <span>공간을 맑게 환기하는 청량하고 시트러스한 첫 숨결</span>
+          </div>
+          <div class="sp-tier">
+            <small>HEART NOTE · 중심향</small>
+            <strong>비 온 뒤 편백나무 · 무화과 잎 · 백차</strong>
+            <span>머리가 아프지 않고 차분히 가라앉는 우디 그린 밸런스</span>
+          </div>
+          <div class="sp-tier">
+            <small>BASE NOTE · 긴 여운</small>
+            <strong>히말라야 시더우드 · 샌달우드 · 앰버</strong>
+            <span>오래된 한옥 마루처럼 따뜻하고 깊이 남는 잔향</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6단 (신규 심화): 실구매·수강 포토 후기 & 서촌 쇼룸 일러스트 약도 · FAQ -->
+    <section class="sec-mag" id="visit" style="border-bottom:0; padding-bottom:12px;">
+      <div class="sec-mag-head">
+        <div>
+          <span style="font-size:12px; font-weight:800; color:var(--accent);">05 · REVIEWS &amp; SEOCHON SHOWROOM</span>
+          <h2>구매 고객 후기 &amp; 서촌 쇼룸 찾아오시는 길</h2>
+        </div>
+      </div>
+
+      <div class="rev-cards">
+        <article class="b-rev">
+          <img class="prog-img" src="../assets/samples-v2/hs05-gift-bojagi.jpg" alt="집들이 보자기 선물 후기 사진"  loading="lazy" decoding="async" />
+          <div>
+            <small>김*은 님 · 서촌 집들이 보자기 에디션 구매 · ★★★★★</small>
+            <p>“친구 신혼집 선물로 한지 띠지에 날짜까지 새겨 보냈더니 포장 뜯기 아깝다며 사진을 열 장이나 찍어 보냈어요. 향도 인위적이지 않고 고급스럽습니다.”</p>
+          </div>
+        </article>
+        <article class="b-rev">
+          <img class="prog-img" src="../assets/samples-v2/hs05-brand-ceramic.jpg" alt="무광 흙결 찻잔 구매 후기 사진"  loading="lazy" decoding="async" />
+          <div>
+            <small>박*현 님 · 무광 흙결 찻잔 2인 세트 구매 · ★★★★★</small>
+            <p>“화면에서 종이컵이랑 크기 비교 그림을 미리 보고 사서 생각했던 아담한 다기 사이즈 그대로였어요! 입술 닿는 두께가 얇아 차 마실 때마다 기분이 좋습니다.”</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="map-faq-grid">
+        <div class="map-card">
+          <strong style="display:block; font-family:var(--serif-ko); font-size:17px; margin-bottom:10px;">서촌 쇼룸 &amp; 가마 작업실 약도</strong>
+          <svg class="map-svg" viewBox="0 0 420 210" fill="none" aria-label="경복궁역 2번 출구에서 아뜰리에 율 서촌 쇼룸까지 도보 6분 약도">
+            <rect width="420" height="210" fill="#f6f2e9" />
+            <path d="M50 185 L50 30 M50 120 L370 120 M230 120 L230 48 L335 48" stroke="#cfc6b4" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M50 165 L50 120 L230 120 L230 48 L315 48" stroke="#ff4800" stroke-width="3" stroke-dasharray="5 5" />
+            <circle cx="50" cy="170" r="9" fill="#181818" />
+            <text x="68" y="175" fill="#181818" font-size="12" font-weight="700">경복궁역 2번 출구 (도보 6분)</text>
+            <rect x="122" y="92" width="76" height="22" rx="3" fill="#fff" stroke="#bfb6a4" />
+            <text x="160" y="107" text-anchor="middle" fill="#555" font-size="11" font-weight="700">통인시장 입구</text>
+            <circle cx="322" cy="48" r="11" fill="#ff4800" />
+            <text x="322" y="52" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">율</text>
+            <text x="315" y="78" text-anchor="end" fill="#181818" font-size="12.5" font-weight="800">아뜰리에 율 쇼룸 (2층)</text>
+          </svg>
+          <div style="font-size:13px; color:var(--body); line-height:1.65;" class="num">
+            서울 종로구 자하문로 7길 19 한옥 양옥집 2층 · 화~일 12:00~19:30 (월요일 휴무)<br />
+            골목 주차가 어려우니 인근 신교공영주차장 이용을 권장드립니다.
+          </div>
+        </div>
+
+        <div class="faq-stack">
+          <div class="fq-row open">
+            <button type="button" class="fq-btn" onclick="this.parentElement.classList.toggle('open')">
+              <span>Q. 도자기 택배 배송 중 깨지면 어떻게 처리되나요?</span><span>▾</span>
+            </button>
+            <div class="fq-ans">친환경 벌집 종이 완충재로 3중 포장해 발송하며, 만약 배송 중 파손이 발생하면 수령 후 48시간 이내 사진만 보내주셔도 100% 무상 새 상품으로 즉시 재발송해 드립니다.</div>
+          </div>
+          <div class="fq-row">
+            <button type="button" class="fq-btn" onclick="this.parentElement.classList.toggle('open')">
+              <span>Q. 수제 백자 기물은 전자레인지나 식기세척기에 써도 되나요?</span><span>▾</span>
+            </button>
+            <div class="fq-ans">1,250℃ 고온 소성 자기이므로 일상적인 전자레인지 데우기와 식기세척기 사용이 가능합니다. 다만 금속 수세미 대신 부드러운 천연 수세미 세척을 권장합니다.</div>
+          </div>
+          <div class="fq-row">
+            <button type="button" class="fq-btn" onclick="this.parentElement.classList.toggle('open')">
+              <span>Q. 기업 답례품이나 웨딩 소량 단체 주문(20개 이상)도 가능한가요?</span><span>▾</span>
+            </button>
+            <div class="fq-ans">20세트 이상 단체 선물은 기업 로고 또는 혼주 성함이 인쇄된 전용 한지 띠지를 무료 제작해 드리며, 희망 납기일 최소 2주 전 문의를 부탁드립니다.</div>
+          </div>
+          <div class="fq-row">
+            <button type="button" class="fq-btn" onclick="this.parentElement.classList.toggle('open')">
+              <span>Q. 쇼룸에 방문하면 전 제품의 시향과 현장 구매가 가능한가요?</span><span>▾</span>
+            </button>
+            <div class="fq-ans">네, 예약 없이 서촌 쇼룸 운영 시간 내 언제든 방문하셔서 모든 우드 향을 시향하시고 수제 기물의 흙결을 직접 만져보신 뒤 현장 구매하실 수 있습니다.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="mag-footer num">
+      <span>아뜰리에 율 (ATELIER YUL) · 대표: 윤율 · 서촌 쇼룸: 종로구 자하문로 7길 19 2층 · 사업자번호: 000-00-00000 (가상 견본)</span>
+      <span>한솔 웹스튜디오 1:1 맞춤 소상공인 브랜드·편집숍 디자인 견본</span>
+    </footer>
+  </main>
+
+  <!-- 작품 클릭 시 열리는 『실측 cm 크기 비교 & 관리법』 상세 모달 -->
+  <div class="modal-backdrop" id="qvBackdrop" onclick="if(event.target===this)closeQuickView()">
+    <div class="qv-dialog" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
+      <div class="qv-left">
+        <img id="qvImg" src="../assets/samples-v2/hs05-brand-ceramic.jpg" alt="선택한 오브제 확대 사진"  loading="lazy" decoding="async" />
+        <div class="size-guide-box">
+          <small>실측 크기 체감 가이드 (일반 종이컵 높이 7.5cm 기준 비교)</small>
+          <svg viewBox="0 0 280 96" width="100%" height="88" fill="none" aria-hidden="true">
+            <line x1="24" y1="82" x2="256" y2="82" stroke="#bfb6a4" stroke-width="1.5" />
+            <!-- 기준 종이컵 -->
+            <polygon points="62,38 92,38 88,82 66,82" fill="#f1ede4" stroke="#8c8478" stroke-width="1.5" />
+            <text x="77" y="29" text-anchor="middle" fill="#76716a" font-size="10.5" font-weight="700">종이컵 (7.5cm)</text>
+            <!-- 선택한 오브제 실루엣 -->
+            <rect id="qvSvgRect" x="158" y="22" width="54" height="60" rx="6" fill="#fff2ec" stroke="#ff4800" stroke-width="2" />
+            <text id="qvSvgDim" x="185" y="15" text-anchor="middle" fill="#ff4800" font-size="11" font-weight="800">지름 8.5 × 높이 11cm</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="qv-right">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+            <span style="font-size:11.5px; font-weight:800; color:var(--accent);">OBJECT SPECIFICATION</span>
+            <button type="button" class="cd-close pressable" style="width:34px; height:34px; font-size:15px;" onclick="closeQuickView()" aria-label="상세창 닫기">✕</button>
+          </div>
+          <h3 id="qvTitle" style="margin:6px 0 6px; font-family:var(--serif-ko); font-size:22px;">무광 흙결 찻잔 2인 세트</h3>
+          <strong id="qvPrice" class="num" style="display:block; font-size:20px; color:var(--ink); margin-bottom:10px;">36,000원</strong>
+          <p id="qvDesc" style="margin:0 0 12px; font-size:14px; color:var(--body); word-break:keep-all;"></p>
+
+          <table class="care-table">
+            <tr><td>실측 규격</td><td id="qvSize" class="num"></td></tr>
+            <tr><td>소재 · 산지</td><td id="qvMat"></td></tr>
+            <tr><td>사용 · 관리법</td><td id="qvCare"></td></tr>
+          </table>
+        </div>
+
+        <button type="button" class="btn-29 pressable" style="width:100%;" id="qvAddBtn">쇼핑백 서랍에 담기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 우측에서 스르륵 열리는 쇼핑백 & 무료배송 서랍 -->
+  <div class="cart-backdrop" id="cartBackdrop" onclick="closeCart()"></div>
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="cd-head">
+      <strong id="cartTitle">쇼핑백 · 무료배송 계산기</strong>
+      <button type="button" class="cd-close pressable" onclick="closeCart()" aria-label="쇼핑백 닫기">✕</button>
+    </div>
+    <div class="cd-ship">
+      <div id="shipNotice"></div>
+      <div class="cd-bar"><div class="cd-fill" id="shipBarFill"></div></div>
+    </div>
+    <div class="cd-items" id="cartList"></div>
+    <div class="cd-foot">
+      <div class="cd-sum-line"><span>상품 합계</span><strong id="cdSub">0원</strong></div>
+      <div class="cd-sum-line"><span>배송비 (70,000원 이상 무료)</span><strong id="cdShip">0원</strong></div>
+      <div class="cd-total"><span>결제 예상 금액</span><em id="cdTotal">0원</em></div>
+      <button type="button" class="btn-29 pressable" style="width:100%;" onclick="checkoutBrandSample()">선택 구성으로 주문 접수 체험하기</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    if (window.self !== window.top) document.documentElement.classList.add("in-frame");
+    document.querySelectorAll(".prog-img").forEach(img => {
+      if (img.complete) img.classList.add("loaded");
+      else img.addEventListener("load", () => img.classList.add("loaded"), { once: true });
+    });
+
+    window.addEventListener("scroll", () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      document.getElementById("magProgress").style.width = (h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0) + "%";
+    }, { passive: true });
+
+    /* 정직한 한국 시각 기준 서촌 쇼룸 영업 여부 표시 */
+    (function syncShowroomClock() {
+      const kst = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Seoul" }));
+      const d = kst.getDay(), m = kst.getHours() * 60 + kst.getMinutes();
+      const open = d !== 1 && m >= 720 && m < 1170;
+      document.getElementById("showroomBadge").textContent = d === 1
+        ? "월요일 가마 소성 휴무 · 온라인 출고 정상"
+        : (open ? "● 서촌 쇼룸 오픈 중 (19:30 마감)" : "서촌 쇼룸 화~일 12:00~19:30");
+    })();
+
+    /* 4초(4000ms) 여유 룩북 슬라이드 (스와이프 + 호버 일시정지) */
+    const LOOKS = [
+      { src: "../assets/samples-v2/hs05-brand-hero.jpg", cap: "LOOK 01 / 05 · 무광 백자 달항아리 오브제 & 시더우드 디퓨저" },
+      { src: "../assets/samples-v2/hs05-brand-ceramic.jpg", cap: "LOOK 02 / 05 · 서촌 가마 수제 흙결 찻잔 2인 세트" },
+      { src: "../assets/samples-v2/hs05-wheel-hands.jpg", cap: "LOOK 03 / 05 · 매달 120점만 손물레로 성형하는 서촌 공방" },
+      { src: "../assets/samples-v2/hs05-brand-incense.jpg", cap: "LOOK 04 / 05 · 브러시드 통황동 인센스 홀더 & 백단향" },
+      { src: "../assets/samples-v2/hs05-kiln-studio.jpg", cap: "LOOK 05 / 05 · 1,250℃ 환원 소성 전 건조 선반 아카이브" }
+    ];
+    LOOKS.forEach(l => { const im = new Image(); im.src = l.src; });
+    let lbIdx = 0, lbTimer = null;
+    function syncLb() {
+      document.getElementById("lbImg").src = LOOKS[lbIdx].src;
+      document.getElementById("lbCap").textContent = LOOKS[lbIdx].cap;
+    }
+    function startLb() {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      clearInterval(lbTimer);
+      lbTimer = setInterval(() => { lbIdx = (lbIdx + 1) % LOOKS.length; syncLb(); }, 4000);
+    }
+    function stepLb(d) { lbIdx = (lbIdx + d + LOOKS.length) % LOOKS.length; syncLb(); startLb(); }
+    const lbEl = document.getElementById("lbStage");
+    lbEl.addEventListener("mouseenter", () => clearInterval(lbTimer));
+    lbEl.addEventListener("mouseleave", startLb);
+    let lbTx = 0;
+    lbEl.addEventListener("touchstart", e => { lbTx = e.changedTouches[0].clientX; }, { passive: true });
+    lbEl.addEventListener("touchend", e => {
+      const dx = e.changedTouches[0].clientX - lbTx;
+      if (Math.abs(dx) > 40) stepLb(dx < 0 ? 1 : -1);
+    }, { passive: true });
+    startLb();
+
+    /* 카테고리 필터 */
+    function filterCatalog(cat, btn) {
+      document.querySelectorAll("#catBar .cat-chip").forEach(b => b.classList.toggle("active", b === btn));
+      document.querySelectorAll("#shopGrid .item-card").forEach(card => {
+        card.style.display = (cat === "all" || card.dataset.cat === cat) ? "" : "none";
+      });
+    }
+
+    /* 상품 데이터베이스 & 실측 비교 모달 */
+    const PRODUCTS = [
+      { id: "diffuser", name: "시더우드 앰버 디퓨저 (200ml)", price: 42000, qty: 1, img: "../assets/samples-v2/hs05-brand-hero.jpg", size: "백자 병 지름 7.8cm × 높이 12.5cm (리드 포함 23cm)", mat: "서촌 수제 백자 보틀 · 식물성 발효 베이스 & 천연 에센셜 오일", care: "약 3~4개월 은은하게 발향되며 다 쓴 백자 병은 한 송이 화병으로 재사용하세요.", svgH: 60, svgW: 46 },
+      { id: "cup", name: "무광 흙결 찻잔 2인 세트", price: 36000, qty: 0, img: "../assets/samples-v2/hs05-brand-ceramic.jpg", size: "윗지름 7.6cm × 높이 6.4cm · 만수 용량 135ml (2개입)", mat: "여주 분청·백자 혼합토 · 천연 무광 재유 (국내 서촌 수작업)", care: "전자레인지·식기세척기 사용 가능 / 수작업 특성상 미세한 철점과 유약 흐름이 자연스럽게 맺힙니다.", svgH: 38, svgW: 44 },
+      { id: "incense", name: "황동 인센스 홀더 & 백단향 스틱", price: 29000, qty: 0, img: "../assets/samples-v2/hs05-brand-incense.jpg", size: "황동 트레이 가로 11.5cm × 세로 4.2cm · 선향 길이 14cm", mat: "무코팅 브러시드 통황동 · 국내 천연 백단향 나무 분말 선향 30개비", care: "시간이 지날수록 황동 고유의 깊은 빈티지 빛깔이 더해지며 마른 천으로 가볍게 닦아 관리합니다.", svgH: 20, svgW: 68 },
+      { id: "giftset", name: "서촌 집들이 보자기 선물 에디션", price: 72000, qty: 0, img: "../assets/samples-v2/hs05-gift-bojagi.jpg", size: "선물 패키지 가로 24cm × 세로 19cm × 높이 11cm", mat: "디퓨저 200ml + 찻잔 2인 + 국내산 모시 보자기 & 한지 맞춤 띠지", care: "70,000원 이상 무료배송 대상이며 선물용 손잡이 쇼핑백이 기본 동봉됩니다.", svgH: 52, svgW: 76 },
+      { id: "moonjar", name: "백자 미니 달항아리 오브제 화병", price: 54000, qty: 0, img: "../assets/samples-v2/hs05-kiln-studio.jpg", size: "몸통 최대 지름 13.5cm × 높이 14.2cm · 입구 지름 4.2cm", mat: "1,250℃ 환원 소성 순백자 · 반무광 유약", care: "물 담아 생화를 꽂거나 마른 소재·오브제 단독 배치 모두 가능하며 바닥 미끄럼 방지 패드가 부착됩니다.", svgH: 64, svgW: 62 },
+      { id: "vipset", name: "오동나무함 다기 & 황동 홀더 세트", price: 96000, qty: 0, img: "../assets/samples-v2/hs05-wheel-hands.jpg", size: "맞춤 오동나무함 가로 27cm × 세로 21cm × 높이 12cm", mat: "무광 찻잔 2인 + 다관 + 통황동 인센스 세트 + 도예가 친필 개런티 카드", care: "귀한 분께 드리는 예단·승진·정년 선물용 최상위 에디션으로 무료 각인 띠지가 포함됩니다.", svgH: 56, svgW: 82 },
+      { id: "bojagi", name: "맞춤 각인 모시 보자기 포장", price: 3500, qty: 0, note: "" }
+    ];
+
+    function fmt(n) { return n.toLocaleString("ko-KR") + "원"; }
+
+    function openQuickView(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("qvImg").src = p.img;
+      document.getElementById("qvTitle").textContent = p.name;
+      document.getElementById("qvPrice").textContent = fmt(p.price);
+      document.getElementById("qvSize").textContent = p.size;
+      document.getElementById("qvMat").textContent = p.mat;
+      document.getElementById("qvCare").textContent = p.care;
+      document.getElementById("qvDesc").textContent = "서촌 아뜰리에 율에서 직접 빚고 조향한 소량 제작 에디션입니다.";
+
+      const rect = document.getElementById("qvSvgRect");
+      const y = 82 - p.svgH;
+      const x = 185 - Math.round(p.svgW / 2);
+      rect.setAttribute("x", String(x));
+      rect.setAttribute("y", String(y));
+      rect.setAttribute("width", String(p.svgW));
+      rect.setAttribute("height", String(p.svgH));
+      document.getElementById("qvSvgDim").textContent = p.size.split("·")[0].trim();
+
+      const btn = document.getElementById("qvAddBtn");
+      btn.onclick = () => { closeQuickView(); addCartItem(p.id); };
+      document.getElementById("qvBackdrop").classList.add("open");
+    }
+    function closeQuickView() { document.getElementById("qvBackdrop").classList.remove("open"); }
+
+    /* 보자기 색상 & 한지 띠지 문구 실시간 인쇄 프리뷰 */
+    let selectedCloth = "백자 아이보리 모시";
+    function pickCloth(btn, name, filterCss, borderHex) {
+      selectedCloth = name;
+      document.querySelectorAll("#clothChips .ph-chip").forEach(b => b.classList.toggle("active", b === btn));
+      document.getElementById("bojagiImg").style.filter = filterCss;
+      document.getElementById("liveGiftBand").style.borderColor = borderHex;
+      document.getElementById("previewCloth").textContent = "ATELIER YUL · " + name;
+    }
+    function pickPhrase(btn, text) {
+      document.querySelectorAll("#phraseChips .ph-chip").forEach(b => b.classList.toggle("active", b === btn));
+      document.getElementById("customMsg").value = text;
+      updateBandPreview();
+    }
+    function updateBandPreview() {
+      const m = document.getElementById("customMsg").value.trim() || "소중한 마음을 담아 전합니다";
+      const f = document.getElementById("customFrom").value.trim() || "아뜰리에 율 드림";
+      document.getElementById("previewMsg").textContent = m;
+      document.getElementById("previewFrom").textContent = f;
+    }
+
+    /* 원데이 물레 클래스 예약 */
+    let classCnt = 2, curWheelTitle = "금요일 15:00 · 백자 찻잔 물레 클래스";
+    function pickWheelSess(btn) {
+      curWheelTitle = btn.dataset.title;
+      document.querySelectorAll("#wheelSessions .sess-btn").forEach(b => b.classList.toggle("active", b === btn));
+    }
+    function stepClassCnt(d) {
+      classCnt = Math.min(4, Math.max(1, classCnt + d));
+      document.getElementById("classCntTxt").textContent = classCnt + "명";
+      document.getElementById("classSubmitBtn").textContent = classCnt + "인 · " + fmt(classCnt * 65000) + " 원데이 클래스 예약 체험하기";
+    }
+    function fmtPhone(raw) {
+      const d = String(raw || "").replace(/\D/g, "").slice(0, 11);
+      if (d.length < 4) return d;
+      if (d.length < 8) return d.slice(0, 3) + "-" + d.slice(3);
+      return d.slice(0, 3) + "-" + d.slice(3, d.length - 4) + "-" + d.slice(-4);
+    }
+    function submitWheelClass(e) {
+      e.preventDefault();
+      const nEl = document.getElementById("clName"), pEl = document.getElementById("clPhone");
+      if (nEl.value.trim().length < 2) { nEl.focus(); showToast("클래스 예약자 성함을 두 글자 이상 적어주세요"); return; }
+      if (pEl.value.replace(/\D/g, "").length < 10) { pEl.focus(); showToast("연락처 숫자 10~11자리를 확인해 주세요"); return; }
+      showToast("[" + curWheelTitle + " · " + classCnt + "명] 클래스 예약 체험이 접수되었어요");
+      nEl.value = ""; pEl.value = "";
+    }
+
+    /* 쇼핑백 서랍 & 4초 되돌리기 복구 */
+    let removedBackup = null;
+    function openCart() { document.getElementById("cartBackdrop").classList.add("open"); document.getElementById("cartDrawer").classList.add("open"); }
+    function closeCart() { document.getElementById("cartBackdrop").classList.remove("open"); document.getElementById("cartDrawer").classList.remove("open"); }
+    document.addEventListener("keydown", e => { if (e.key === "Escape") { closeCart(); closeQuickView(); } });
+
+    function addCartItem(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (p) p.qty += 1;
+      renderCart(); openCart();
+    }
+    function addEngravedBojagi() {
+      const p = PRODUCTS.find(x => x.id === "bojagi");
+      p.qty += 1;
+      p.note = selectedCloth + " · 각인: " + (document.getElementById("customMsg").value.trim() || "축하 문구");
+      renderCart(); openCart();
+      showToast("맞춤 각인 보자기 포장을 쇼핑백에 담았어요");
+    }
+    function modQty(id, d) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      if (p.qty + d <= 0) {
+        removedBackup = { id: p.id, qty: p.qty, note: p.note };
+        p.qty = 0;
+        renderCart();
+        showToast("쇼핑백에서 상품을 빼두었어요", true);
+        return;
+      }
+      p.qty = p.qty + d;
+      renderCart();
+    }
+    function undoRemoveItem() {
+      if (!removedBackup) return;
+      const p = PRODUCTS.find(x => x.id === removedBackup.id);
+      if (p) { p.qty = removedBackup.qty; p.note = removedBackup.note || ""; renderCart(); }
+      removedBackup = null;
+      showToast("쇼핑백 상품을 다시 복구했어요");
+    }
+
+    function renderCart() {
+      const box = document.getElementById("cartList");
+      box.innerHTML = "";
+      let sub = 0, cnt = 0;
+      const active = PRODUCTS.filter(p => p.qty > 0);
+      if (!active.length) {
+        box.innerHTML = '<div style="padding:36px 12px;text-align:center;color:var(--muted);font-size:14px;">쇼핑백이 비어 있어요.<br/>마음에 드는 오브제를 담아보세요.</div>';
+      } else {
+        active.forEach(p => {
+          sub += p.price * p.qty;
+          cnt += p.qty;
+          const row = document.createElement("div");
+          row.className = "cd-row";
+          row.innerHTML = `<div><strong></strong><span></span></div><div class="cd-qty"><button type="button" aria-label="수량 감소">-</button><b></b><button type="button" aria-label="수량 증가">+</button></div>`;
+          row.querySelector("strong").textContent = p.name;
+          row.querySelector("span").textContent = fmt(p.price) + (p.note ? " · " + p.note : "");
+          row.querySelector("b").textContent = String(p.qty);
+          const btns = row.querySelectorAll("button");
+          btns[0].onclick = () => modQty(p.id, -1);
+          btns[1].onclick = () => modQty(p.id, 1);
+          box.appendChild(row);
+        });
+      }
+      const freeLimit = 70000;
+      const ship = cnt === 0 ? 0 : (sub >= freeLimit ? 0 : 3500);
+      document.getElementById("bagCount").textContent = String(cnt);
+      document.getElementById("cdSub").textContent = fmt(sub);
+      document.getElementById("cdShip").textContent = (cnt > 0 && ship === 0) ? "무료배송" : fmt(ship);
+      document.getElementById("cdTotal").textContent = fmt(sub + ship);
+      const rem = Math.max(0, freeLimit - sub);
+      document.getElementById("shipNotice").innerHTML = (cnt > 0 && rem === 0)
+        ? "<strong>✓ 무료배송 달성!</strong> 서촌 3중 완충 안전 패키지로 발송됩니다."
+        : "<strong>" + fmt(rem) + "</strong> 더 담으시면 무료배송 혜택이 적용됩니다.";
+      document.getElementById("shipBarFill").style.width = Math.min(100, Math.round((sub / freeLimit) * 100)) + "%";
+    }
+    renderCart();
+
+    function checkoutBrandSample() {
+      const tot = document.getElementById("cdTotal").textContent;
+      showToast("결제 예상 금액 " + tot + " 주문 접수 체험이 완료되었어요");
+      closeCart();
+    }
+    function showToast(msg, withUndo) {
+      const t = document.getElementById("toast");
+      t.innerHTML = "";
+      const s = document.createElement("span"); s.textContent = msg; t.appendChild(s);
+      if (withUndo) {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "toast-undo"; b.textContent = "되돌리기";
+        b.onclick = undoRemoveItem;
+        t.appendChild(b);
+      }
+      t.classList.add("show");
+      clearTimeout(window._t);
+      window._t = setTimeout(() => t.classList.remove("show"), withUndo ? 4000 : 2500);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+Allow: /llms.txt
+Disallow: /admin.html
+Disallow: /admin
+
+User-agent: Yeti
+Allow: /
+Disallow: /admin.html
+Disallow: /admin
+
+User-agent: Googlebot
+Allow: /
+Disallow: /admin.html
+Disallow: /admin
+
+Sitemap: https://hansolwebstudio.kr/sitemap.xml

@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>결(GYEOL) 제주 저온압착 동백 오일 앰플 — 한솔 웹스튜디오 견본 06</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    /* 545개 기업 기준표: kurly/DESIGN.md (#5f0080 퍼플, #333333 본문, #f7f7f7 보조면)
+       + 정통 커머스 11단 연속 설득 롱폼 상세페이지 + 크몽 상위 디자이너 5대 합성 공식 + 방울 계산기 & 피부결 전후 비교 커튼 */
+    :root {
+      --primary: #5f0080;
+      --primary-dark: #46005e;
+      --primary-soft: #f6effa;
+      --gold: #c99738;
+      --gold-soft: #fdf8ed;
+      --canvas: #ffffff;
+      --warm-bg: #faf7f2;
+      --fg: #262629;
+      --body: #464c52;
+      --muted: #868e96;
+      --border: #dfe4eb;
+      --serif: "Gowun Batang", Georgia, serif;
+      --sans: "Pretendard Variable", Pretendard, -apple-system, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      margin: 0; padding: 0;
+      background: #ece9f0; color: var(--fg);
+      font-family: var(--sans); font-synthesis: none; line-height: 1.65;
+      overflow-x: hidden; -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    button, input { font-family: inherit; }
+    .num { font-variant-numeric: tabular-nums; }
+    :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    .pressable { transition: transform .12s ease, background-color .15s ease, border-color .15s ease, color .15s ease; }
+    .pressable:active:not(:disabled) { transform: scale(0.97); }
+    .prog-img { filter: blur(8px); opacity: 0.85; transition: filter .4s ease, opacity .4s ease; }
+    .prog-img.loaded { filter: blur(0); opacity: 1; }
+
+    .detail-progress {
+      position: fixed; top: 0; left: 0; height: 2.5px; width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--gold));
+      z-index: 120; pointer-events: none; transition: width .12s linear;
+    }
+
+    .hs-bar {
+      background: #120d18; color: #f4efe6;
+      border-bottom: 1px solid rgba(224,191,126,0.28);
+      padding: 8px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      font-size: 12.5px;
+    }
+    html.in-frame .hs-bar { display: none; }
+    .hs-bar-tag { color: #e0bf7e; font-weight: 700; }
+    .hs-bar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hs-bar-link {
+      display: inline-flex; align-items: center; min-height: 36px; padding: 6px 14px; border-radius: 999px;
+      text-decoration: none; font-size: 12.5px; font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.2); color: #f4efe6;
+    }
+    .hs-bar-link.gold { background: #e0bf7e; color: #120d18; border-color: #e0bf7e; }
+
+    /* 상단 빠른 구간 점프 바 (스크롤 스파이 연동) */
+    .anchor-bar {
+      position: sticky; top: 0; z-index: 65;
+      background: rgba(255,255,255,0.97); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .ab-inner {
+      max-width: 900px; margin: 0 auto; padding: 0 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; overflow-x: auto;
+    }
+    .ab-brand { font-size: 15px; font-weight: 800; color: var(--primary); white-space: nowrap; padding: 12px 0; }
+    .ab-links { display: flex; gap: 2px; }
+    .ab-links a {
+      text-decoration: none; color: var(--body); padding: 14px 11px;
+      font-size: 13.2px; font-weight: 600; border-bottom: 2.5px solid transparent; white-space: nowrap;
+    }
+    .ab-links a:hover, .ab-links a.current { color: var(--primary); border-bottom-color: var(--primary); font-weight: 800; }
+
+    /* 정통 상세페이지 중앙 캔버스 (900px) */
+    .longform-sheet {
+      max-width: 900px; margin: 0 auto;
+      background: var(--canvas);
+      box-shadow: 0 14px 48px rgba(28, 16, 42, 0.09);
+      padding-bottom: calc(114px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* 1단: 안개 경계 녹임 포스터 + 강조점(• • • •) + 순백 역광 원료 돋보기 콜아웃 */
+    .sec-poster {
+      background: linear-gradient(180deg, #faf5ee 0%, #ffffff 54%, #f7f1fa 100%);
+      padding: 46px 34px 36px; text-align: center; scroll-margin-top: 54px;
+    }
+    .sub-rule {
+      display: inline-block; padding: 5px 16px; margin-bottom: 16px;
+      border-top: 1px solid var(--primary); border-bottom: 1px solid var(--primary);
+      font-size: 13px; font-weight: 700; color: var(--primary); letter-spacing: 0.05em;
+    }
+    .sec-poster h1 {
+      margin: 0 0 14px; font-size: clamp(28px, 4.3vw, 44px);
+      font-weight: 800; line-height: 1.33; letter-spacing: -0.025em; word-break: keep-all;
+    }
+    .em-dots {
+      color: var(--primary);
+      -webkit-text-emphasis: filled circle var(--primary);
+      text-emphasis: filled circle var(--primary);
+      -webkit-text-emphasis-position: over;
+      text-emphasis-position: over;
+    }
+    .hl-gold {
+      background: linear-gradient(180deg, transparent 58%, rgba(201,151,56,0.34) 58%);
+      padding: 0 4px;
+    }
+    .poster-lead { margin: 0 auto 24px; max-width: 580px; font-size: 16px; color: var(--body); word-break: keep-all; }
+
+    .hero-artwork { position: relative; max-width: 740px; margin: 0 auto 22px; }
+    .mist-img {
+      width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 86%, transparent 100%);
+      mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 86%, transparent 100%);
+    }
+    .loupe-badge {
+      position: absolute; right: 14px; bottom: 18px;
+      display: flex; align-items: center; gap: 12px;
+      background: rgba(255,255,255,0.97); border: 2px solid var(--primary);
+      border-radius: 999px; padding: 6px 18px 6px 6px;
+      box-shadow: 0 14px 32px rgba(95,0,128,0.18);
+    }
+    .loupe-img { width: 82px; height: 82px; border-radius: 50%; overflow: hidden; border: 2px solid var(--gold); flex-shrink: 0; background: #fff; }
+    .loupe-img img { width: 100%; height: 100%; object-fit: cover; }
+    .loupe-txt { text-align: left; }
+    .loupe-txt strong { display: block; font-size: 14px; color: var(--primary); }
+    .loupe-txt span { font-size: 12px; color: var(--body); }
+    .dash-svg { position: absolute; right: 222px; bottom: 60px; width: 84px; height: 34px; pointer-events: none; }
+
+    .cert-pills { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .cert-pill {
+      background: #fff; border: 1px solid var(--border); border-radius: 999px;
+      padding: 7px 15px; font-size: 12.8px; font-weight: 700; color: var(--fg);
+    }
+    .cert-pill b { color: var(--primary); }
+
+    /* 공통 섹션 패딩 */
+    .sec-pad { padding: 50px 36px; border-top: 1px solid var(--border); scroll-margin-top: 56px; }
+    .sec-pad.warm { background: var(--warm-bg); }
+    .center-hd { text-align: center; margin-bottom: 28px; }
+    .center-hd small { display: block; font-size: 12px; font-weight: 800; color: var(--primary); letter-spacing: 0.1em; margin-bottom: 6px; }
+    .center-hd h2 { margin: 0 0 8px; font-size: clamp(23px, 3vw, 31px); font-weight: 800; line-height: 1.35; word-break: keep-all; }
+    .center-hd p { margin: 0; font-size: 15.2px; color: var(--body); word-break: keep-all; }
+
+    /* 2단: 문제 공감 체크 */
+    .pain-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .pain-card { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 20px; text-align: left; }
+    .pain-card span { display: inline-block; font-size: 12px; font-weight: 800; color: var(--primary); background: var(--primary-soft); padding: 3px 8px; border-radius: 4px; margin-bottom: 8px; }
+    .pain-card strong { display: block; font-size: 16px; margin-bottom: 6px; word-break: keep-all; }
+    .pain-card p { margin: 0; font-size: 13.8px; color: var(--body); word-break: keep-all; }
+
+    /* 3단: 제주 동백 숲 산지 풀화보 + 3단계 냉압착 공정 카드 */
+    .origin-banner { position: relative; color: #fff; overflow: hidden; scroll-margin-top: 56px; }
+    .origin-banner img { width: 100%; aspect-ratio: 16 / 8.2; object-fit: cover; }
+    .origin-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(18,13,24,0.88) 0%, rgba(18,13,24,0.48) 62%, transparent 100%);
+      display: flex; flex-direction: column; justify-content: center; padding: 32px 40px;
+    }
+    .origin-overlay small { font-size: 12px; letter-spacing: 0.14em; color: #f3d999; font-weight: 700; margin-bottom: 8px; }
+    .origin-overlay h2 { margin: 0 0 10px; font-family: var(--serif); font-size: clamp(22px, 3vw, 32px); line-height: 1.38; max-width: 470px; word-break: keep-all; }
+    .origin-overlay p { margin: 0; font-size: 14.5px; color: rgba(255,255,255,0.9); max-width: 450px; word-break: keep-all; }
+
+    .process-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .proc-step { background: #fff; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; text-align: left; }
+    .proc-step img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-bottom: 1px solid var(--border); }
+    .proc-body { padding: 16px; }
+    .proc-body em { display: inline-block; font-style: normal; font-size: 11.5px; font-weight: 800; color: var(--gold); margin-bottom: 4px; }
+    .proc-body strong { display: block; font-size: 15.5px; margin-bottom: 5px; word-break: keep-all; }
+    .proc-body p { margin: 0; font-size: 13.5px; color: var(--body); word-break: keep-all; }
+
+    /* ========== 4단 (신규 심화): 일반 고온 추출 오일 vs 결 28℃ 냉압착 5항목 비교표 ========== */
+    .vs-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
+    .vs-table { width: 100%; min-width: 580px; border-collapse: collapse; font-size: 14px; }
+    .vs-table th, .vs-table td { padding: 14px 16px; border-bottom: 1px solid var(--border); text-align: center; }
+    .vs-table thead th { background: var(--warm-bg); font-size: 14px; font-weight: 800; }
+    .vs-table td:first-child, .vs-table th:first-child { text-align: left; font-weight: 700; color: var(--fg); width: 24%; background: #fafafa; }
+    .vs-table .col-ours { background: var(--primary-soft); color: var(--primary-dark); font-weight: 800; border-left: 2px solid var(--primary); border-right: 2px solid var(--primary); }
+    .vs-table thead .col-ours { background: var(--primary); color: #fff; }
+    .vs-table tbody tr:last-child td { border-bottom: 0; }
+    .vs-table tbody tr:last-child .col-ours { border-bottom: 2px solid var(--primary); }
+
+    /* 5단: 3D 상승 화살표·파동 도해 & 임상 보습 그래프 */
+    .sci-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: center; }
+    .svg-photo-box { position: relative; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
+    .svg-photo-box img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .svg-photo-box svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+    .clin-bars { background: var(--warm-bg); border-radius: 8px; padding: 22px; border: 1px solid var(--border); }
+    .cb-item { margin-bottom: 16px; }
+    .cb-item:last-child { margin-bottom: 0; }
+    .cb-head { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+    .cb-head em { font-style: normal; color: var(--primary); font-variant-numeric: tabular-nums; }
+    .cb-track { height: 10px; background: #e5e0eb; border-radius: 999px; overflow: hidden; }
+    .cb-fill { height: 100%; background: linear-gradient(90deg, var(--primary), #9c36b5); border-radius: 999px; }
+
+    /* ========== 6단 (신규 체감 기능 ①): 내 피부 고민·계절별 아침/저녁 방울 수 & 사용 기간 계산기 ========== */
+    .drop-calc {
+      background: linear-gradient(135deg, #f8f2fc 0%, #fdf8ef 100%);
+      border: 1.5px solid #d7b8e8; border-radius: 12px; padding: 26px;
+      display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 24px; align-items: center;
+    }
+    .dc-label { display: block; font-size: 13.5px; font-weight: 800; color: var(--fg); margin-bottom: 8px; }
+    .dc-pills { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 16px; }
+    .dc-pill {
+      border: 1px solid #d0c4da; background: #fff; color: var(--body);
+      padding: 8px 14px; min-height: 42px; border-radius: 999px; font-size: 13.5px; font-weight: 700; cursor: pointer;
+    }
+    .dc-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .dc-result {
+      background: #fff; border: 2px solid var(--primary); border-radius: 10px; padding: 20px; text-align: left;
+      box-shadow: 0 10px 26px rgba(95,0,128,0.08);
+    }
+    .dc-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .dc-stat { background: var(--primary-soft); border-radius: 8px; padding: 11px 12px; }
+    .dc-stat small { display: block; font-size: 11.5px; color: var(--muted); font-weight: 700; }
+    .dc-stat strong { font-size: 18px; font-weight: 800; color: var(--primary); }
+    .dc-tip { margin: 0 0 14px; font-size: 13.5px; color: var(--body); word-break: keep-all; line-height: 1.6; }
+
+    /* ========== 7단 (체감 신기능 ②): 실제 피부결 매크로 화보 기반 Before ↔ After 슬라이더 커튼 ========== */
+    .curtain-quick-btns { display: flex; justify-content: center; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .cq-btn {
+      border: 1px solid var(--border); background: #fff; color: var(--body);
+      padding: 7px 14px; min-height: 38px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .cq-btn.active { background: var(--fg); color: #fff; border-color: var(--fg); }
+
+    .curtain-wrap {
+      position: relative; max-width: 700px; margin: 0 auto;
+      border-radius: 12px; overflow: hidden; border: 1px solid var(--border);
+      aspect-ratio: 4 / 3; user-select: none; touch-action: pan-y;
+    }
+    .curtain-after, .curtain-before { position: absolute; inset: 0; }
+    .curtain-after img { width: 100%; height: 100%; object-fit: cover; filter: saturate(112%) brightness(103%); }
+    .curtain-before {
+      width: 50%; overflow: hidden; border-right: 3px solid #ffffff;
+    }
+    .curtain-before img {
+      width: 700px; max-width: none; height: 100%; object-fit: cover;
+      filter: grayscale(82%) contrast(92%) brightness(93%);
+    }
+    .cap-pill {
+      position: absolute; bottom: 16px; padding: 6px 16px; border-radius: 999px;
+      font-size: 13px; font-weight: 800; z-index: 4;
+    }
+    .cap-pill.bef { left: 16px; background: rgba(75,85,99,0.92); color: #fff; }
+    .cap-pill.aft { right: 16px; background: var(--primary); color: #fff; }
+    .curtain-handle {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--primary); color: #fff; border: 3px solid #fff;
+      display: grid; place-items: center; font-size: 14px; font-weight: 900;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.32); z-index: 5; pointer-events: none;
+    }
+    .curtain-range {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      opacity: 0; cursor: ew-resize; z-index: 6; margin: 0;
+    }
+
+    /* 8단: 사계절 리추얼 & 3가지 투명 전성분 카드 */
+    .ritual-grid { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 24px; align-items: center; margin-bottom: 24px; }
+    .ritual-photo { border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
+    .ritual-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .ritual-steps { display: flex; flex-direction: column; gap: 12px; }
+    .r-step { background: var(--warm-bg); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; text-align: left; }
+    .r-step strong { display: block; font-size: 15.5px; color: var(--primary); margin-bottom: 3px; }
+    .r-step span { font-size: 14px; color: var(--body); word-break: keep-all; }
+
+    .ingred-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .ing-card { border: 1px solid var(--border); border-radius: 8px; padding: 16px; background: #fff; text-align: left; }
+    .ing-card b { display: inline-block; background: #e6fcf5; color: #087f5b; font-size: 11.5px; padding: 2px 8px; border-radius: 4px; margin-bottom: 6px; }
+    .ing-card strong { display: block; font-size: 15.5px; margin-bottom: 4px; }
+    .ing-card span { font-size: 13px; color: var(--body); word-break: keep-all; }
+
+    /* 9단: 피부타입별 필터 실구매 포토·베스트 후기 6건 */
+    .skin-chips { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .sk-chip {
+      border: 1px solid var(--border); background: #fff; color: var(--body);
+      padding: 8px 16px; min-height: 42px; border-radius: 999px; font-size: 13.5px; font-weight: 700; cursor: pointer;
+    }
+    .sk-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .rev-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .rev-box { border: 1px solid var(--border); border-radius: 8px; padding: 16px; background: #fff; text-align: left; display: flex; flex-direction: column; gap: 8px; }
+    .rev-top { display: flex; align-items: center; gap: 12px; }
+    .rev-thumb { width: 56px; height: 56px; border-radius: 6px; object-fit: cover; border: 1px solid var(--border); flex-shrink: 0; }
+    .rev-meta { font-size: 12.5px; font-weight: 700; color: var(--primary); }
+    .rev-box p { margin: 0; font-size: 13.8px; color: var(--body); word-break: keep-all; }
+
+    /* 10단 (신규 심화): 구매 전 자주 묻는 질문 Q&A 5선 + 전성분 고시 아코디언 */
+    .acc-box { border-top: 2px solid var(--fg); }
+    .acc-item { border-bottom: 1px solid var(--border); }
+    .acc-btn {
+      width: 100%; border: 0; background: transparent; padding: 16px 10px; min-height: 52px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      font-size: 15px; font-weight: 700; color: var(--fg); cursor: pointer; text-align: left;
+    }
+    .acc-body { display: none; padding: 0 10px 18px; font-size: 13.8px; color: var(--body); line-height: 1.72; text-align: left; word-break: keep-all; }
+    .acc-item.open .acc-body { display: block; }
+
+    /* 화면 하단 고정 세트 할인 구매 바 */
+    .sticky-buy-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 85;
+      background: rgba(255,255,255,0.98); backdrop-filter: blur(10px);
+      border-top: 2px solid var(--primary);
+      box-shadow: 0 -10px 30px rgba(28,16,42,0.12);
+    }
+    .sbb-inner {
+      max-width: 900px; margin: 0 auto;
+      padding: 10px 20px calc(10px + env(safe-area-inset-bottom, 0px));
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .set-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .set-pill {
+      border: 1px solid var(--border); background: #fff; color: var(--body);
+      padding: 8px 12px; min-height: 42px; border-radius: 4px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .set-pill.active { border: 2px solid var(--primary); background: var(--primary-soft); color: var(--primary); }
+    .sbb-right { display: flex; align-items: center; gap: 14px; margin-left: auto; }
+    .sbb-price { font-size: 21px; font-weight: 800; color: var(--primary); font-variant-numeric: tabular-nums; }
+    .btn-buy-now {
+      background: var(--primary); color: #fff; border: 0; border-radius: 4px;
+      padding: 0 22px; min-height: 46px; font-size: 15px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+    .btn-buy-now:hover { background: var(--primary-dark); }
+
+    /* 바로 구매 확인 모달 시트 */
+    .order-backdrop {
+      position: fixed; inset: 0; background: rgba(18,13,24,0.55); z-index: 145;
+      opacity: 0; pointer-events: none; transition: opacity .2s ease;
+      display: grid; place-items: center; padding: 16px;
+    }
+    .order-backdrop.open { opacity: 1; pointer-events: auto; }
+    .order-sheet {
+      width: min(460px, 100%); background: #fff; border-radius: 12px; padding: 24px;
+      border-top: 4px solid var(--primary); box-shadow: 0 20px 48px rgba(0,0,0,0.26);
+    }
+
+    .toast {
+      position: fixed; bottom: 96px; left: 50%; transform: translateX(-50%) translateY(16px);
+      background: var(--primary); color: #fff; padding: 12px 22px; border-radius: 999px;
+      font-size: 14px; font-weight: 700; opacity: 0; pointer-events: none;
+      transition: opacity .2s, transform .2s; z-index: 160; max-width: 92vw; text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 780px) {
+      .sec-pad, .sec-poster { padding: 36px 18px; }
+      .pain-cards, .process-trio, .sci-split, .drop-calc, .ritual-grid, .ingred-3, .rev-grid { grid-template-columns: 1fr; }
+      .loupe-badge { position: static; margin-top: 12px; justify-content: center; }
+      .dash-svg { display: none; }
+      .origin-banner img { aspect-ratio: 16 / 11; }
+      .origin-overlay { padding: 20px; }
+      .sbb-inner { flex-direction: column; align-items: stretch; gap: 8px; }
+      .sbb-right { width: 100%; justify-content: space-between; }
+    }
+  </style>
+</head>
+<body>
+  <div class="detail-progress" id="detailProgress" aria-hidden="true"></div>
+
+  <div class="hs-bar">
+    <span class="hs-bar-tag">한솔 웹스튜디오 견본 06 · 설득형 상품 상세페이지 (11단 롱폼 · 냉압착 비교표 · 방울 계산기 · 피부결 커튼형)</span>
+    <div class="hs-bar-actions">
+      <a class="hs-bar-link pressable" href="../index.html#works">← 한솔로 돌아가기</a>
+      <a class="hs-bar-link gold pressable" href="../index.html#quote">이 구성 견적에 담기 →</a>
+    </div>
+  </div>
+
+  <!-- 상단 빠른 구간 점프 바 -->
+  <header class="anchor-bar">
+    <div class="ab-inner">
+      <span class="ab-brand">GYEOL · 결 동백 앰플</span>
+      <nav class="ab-links" id="abLinks" aria-label="상세 구간 이동">
+        <a href="#intro" data-sec="intro" class="current">핵심 소개</a>
+        <a href="#origin" data-sec="origin">3단계 공정</a>
+        <a href="#compare" data-sec="compare">타사 비교</a>
+        <a href="#calc" data-sec="calc">방울 계산기</a>
+        <a href="#curtain" data-sec="curtain">피부결 전후</a>
+        <a href="#reviews" data-sec="reviews">후기 (6)</a>
+        <a href="#qna" data-sec="qna">Q&amp;A·전성분</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="longform-sheet">
+    <!-- 1단: 안개 경계 녹임 포스터 + 강조점 + 순백 역광 원료 돋보기 콜아웃 -->
+    <section class="sec-poster" id="intro">
+      <span class="sub-rule">제주 서귀포 11월 야생 수확 · 28℃ 비정제 1차 냉압착</span>
+      <h1>
+        속당김 없는 <span class="em-dots">첫방울</span>의 밀도<br />
+        <span class="hl-gold">제주 저온압착 동백 오일 앰플</span>
+      </h1>
+      <p class="poster-lead">
+        겉돌고 무거운 오일의 편견을 지웠습니다. 열을 가하지 않고 28℃에서 천천히 눌러 짠 첫 압착 동백씨 원액이 물처럼 스며 72시간 보습 장벽을 세웁니다.
+      </p>
+
+      <div class="hero-artwork">
+        <img class="mist-img prog-img" src="../assets/samples-v2/hs06-detail-hero.jpg" alt="제주 현무암과 붉은 동백 꽃잎 위 황금빛 동백 오일 앰플"  loading="lazy" decoding="async" />
+        <svg class="dash-svg" viewBox="0 0 90 36" fill="none" aria-hidden="true">
+          <path d="M4 8 C 34 8, 52 26, 86 26" stroke="#5f0080" stroke-width="2" stroke-dasharray="4 4" />
+          <circle cx="4" cy="8" r="4" fill="#5f0080" />
+        </svg>
+        <div class="loupe-badge">
+          <div class="loupe-img">
+            <img class="prog-img" src="../assets/samples-v2/hs06-coldpress-oil.jpg" alt="순백 역광 제주 동백씨와 피펫 황금 오일 방울 확대컷"  loading="lazy" decoding="async" />
+          </div>
+          <div class="loupe-txt">
+            <strong>야생 동백씨 원액 98.4%</strong>
+            <span>정제수·인공향·실리콘 0%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cert-pills num">
+        <span class="cert-pill"><b>0.00</b> 피부 무자극 임상 판정</span>
+        <span class="cert-pill"><b>EWG 그린</b> 전성분 단 3가지</span>
+        <span class="cert-pill"><b>14일</b> 트러블 안심 환불 보장</span>
+      </div>
+    </section>
+
+    <!-- 2단: 문제 공감 체크 -->
+    <section class="sec-pad warm">
+      <div class="center-hd">
+        <small>WHY GYEOL AMPOULE</small>
+        <h2>수분크림을 덧발라도 오후만 되면 왜 또 당길까요?</h2>
+        <p>수분을 채운 뒤 ‘얇은 식물성 지질막’으로 뚜껑을 덮어주지 않으면 피부 속 수분이 그대로 증발하기 때문입니다.</p>
+      </div>
+      <div class="pain-cards">
+        <article class="pain-card">
+          <span>고민 01</span>
+          <strong>세안 10분 뒤 찾아오는 속건조</strong>
+          <p>겉은 번들거리는데 피부 안쪽은 찢어질 듯 당기는 수분 부족형 건조</p>
+        </article>
+        <article class="pain-card">
+          <span>고민 02</span>
+          <strong>오일 특유의 겉돌음과 베개 묻어남</strong>
+          <p>무거운 광물성·정제 오일 대신 피부 지질과 닮은 올레산 82% 워터오일 제형</p>
+        </article>
+        <article class="pain-card">
+          <span>고민 03</span>
+          <strong>오후 3시 들뜨는 베이스 메이크업</strong>
+          <p>파운데이션 전 단 1~2방울로 각질을 잠재워 퇴근 때까지 매끈한 윤기 유지</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3단: 제주 산지 풀화보 + 수확→선별→28℃ 초압착 3단계 공정 카드 -->
+    <section class="origin-banner" id="origin">
+      <img class="prog-img" src="../assets/samples-v2/hs06-jeju-grove.jpg" alt="새벽 안개가 낀 제주 서귀포 야생 동백나무 숲과 현무암 돌담"  loading="lazy" decoding="async" />
+      <div class="origin-overlay">
+        <small>ORIGIN · JEJU SEOGWIPO CAMELLIA GROVE</small>
+        <h2>차가운 해풍을 견디고 피어난<br />제주 동백 씨앗 1,200알의 응축</h2>
+        <p>볶거나 화학 용매를 쓰지 않습니다. 오직 물리적인 압력으로 단 한 번만 짜낸 맑은 황금빛 초압착 오일만을 앰플 한 병에 담았습니다.</p>
+      </div>
+    </section>
+
+    <section class="sec-pad">
+      <div class="center-hd">
+        <small>3-STEP COLD-PRESS CRAFT</small>
+        <h2>열에 약한 항산화 성분을 지키는 <span class="hl-gold">28℃ 초압착 3공정</span></h2>
+        <p>수율을 높이기 위해 씨앗을 볶으면 고소한 냄새 대신 유효 지방산이 파괴됩니다. 결은 느리더라도 저온 방식을 고집합니다.</p>
+      </div>
+
+      <div class="process-trio">
+        <article class="proc-step">
+          <img class="prog-img" src="../assets/samples-v2/hs06-jeju-grove.jpg" alt="제주 서귀포 동백 열매 수작업 수확"  loading="lazy" decoding="async" />
+          <div class="proc-body">
+            <em>STEP 01 · HARVEST</em>
+            <strong>11월 서귀포 야생 동백 수작업 채취</strong>
+            <p>땅에 떨어져 산패된 열매는 배제하고, 가지에서 여문 단단한 씨앗만을 손으로 수확합니다.</p>
+          </div>
+        </article>
+        <article class="proc-step">
+          <img class="prog-img" src="../assets/samples-v2/hs06-detail-camellia-macro.jpg" alt="해풍 그늘 건조 후 속씨 선별"  loading="lazy" decoding="async" />
+          <div class="proc-body">
+            <em>STEP 02 · AIR-DRYING</em>
+            <strong>15일 해풍 그늘 건조 &amp; 2차 광학 선별</strong>
+            <p>열풍기 없이 제주 바람으로 수분을 말린 뒤 껍질을 벗겨 상처 없는 최상급 속씨만 골라냅니다.</p>
+          </div>
+        </article>
+        <article class="proc-step">
+          <img class="prog-img" src="../assets/samples-v2/hs06-coldpress-oil.jpg" alt="순백 역광 28도 냉압착 첫 방울 추출"  loading="lazy" decoding="async" />
+          <div class="proc-body">
+            <em>STEP 03 · 28℃ FIRST PRESS</em>
+            <strong>무가열 단 1회 물리 압착 &amp; 한지 여과</strong>
+            <p>화학 헥산 용매 없이 28℃ 이하 저온에서 천천히 눌러 짜 맑고 가벼운 첫 방울만 병입합니다.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4단 (신규 심화): 일반 고온·정제 오일 vs 결 28℃ 비정제 냉압착 5항목 비교표 -->
+    <section class="sec-pad warm" id="compare">
+      <div class="center-hd">
+        <small>OBJECTIVE COMPARISON</small>
+        <h2>왜 기존 페이스 오일과 <span class="em-dots">흡수감</span>부터 다를까요?</h2>
+        <p>추출 온도와 정제 방식의 차이가 피부 위 무게감을 결정합니다.</p>
+      </div>
+
+      <div class="vs-table-wrap">
+        <table class="vs-table" aria-label="일반 추출 오일과 결 냉압착 앰플 비교">
+          <thead>
+            <tr>
+              <th>비교 항목</th>
+              <th>일반 고온 로스팅 · 정제 오일</th>
+              <th class="col-ours">결(GYEOL) 28℃ 비정제 초압착 앰플</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>추출 온도 · 방식</td>
+              <td>160℃ 이상 가열 압착 또는 용매 정제</td>
+              <td class="col-ours">28℃ 이하 무가열 물리적 1차 냉압착</td>
+            </tr>
+            <tr>
+              <td>피부 도포 후 잔여감</td>
+              <td>피부 겉에 막이 씌워진 듯 무겁고 번들거림</td>
+              <td class="col-ours">수분 세럼처럼 3초 내 스며 속당김만 해결</td>
+            </tr>
+            <tr>
+              <td>유효 올레산 · 비타민E</td>
+              <td>고열 처리 과정에서 자연 항산화 성분 손실</td>
+              <td class="col-ours">식물성 올레산 82% · 천연 토코페롤 그대로 보존</td>
+            </tr>
+            <tr>
+              <td>인공향 · 실리콘 첨가</td>
+              <td>특유의 기름취를 가리기 위해 합성향료 배합</td>
+              <td class="col-ours">인공향·색소·실리콘 0% (은은한 원물 무취)</td>
+            </tr>
+            <tr>
+              <td>제조 신선도 관리</td>
+              <td>대량 생산 후 장기 창고 보관 유통</td>
+              <td class="col-ours">매월 소량 착유 · 병 라벨 착유일 직접 표기</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5단: 3D 상승 화살표·파동 도해 & 임상 보습 그래프 -->
+    <section class="sec-pad" id="science">
+      <div class="center-hd">
+        <small>ABSORPTION &amp; CLINICAL PROOF</small>
+        <h2>물처럼 번지고 <span class="hl-gold">장벽처럼 감싸는</span> 흡수 과학</h2>
+        <p>인체적용시험으로 검증된 72시간 보습 지속력과 피부 자극 0.00 무자극 판정</p>
+      </div>
+      <div class="sci-split">
+        <div class="svg-photo-box">
+          <img class="prog-img" src="../assets/samples-v2/hs06-detail-drop-texture.jpg" alt="스포이드에서 떨어지는 황금빛 동백 오일 방울"  loading="lazy" decoding="async" />
+          <svg viewBox="0 0 400 300" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="upGrad" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0%" stop-color="#5f0080" stop-opacity="0.15" />
+                <stop offset="100%" stop-color="#5f0080" stop-opacity="0.85" />
+              </linearGradient>
+            </defs>
+            <circle cx="200" cy="205" r="46" stroke="#5f0080" stroke-opacity="0.38" stroke-width="2" stroke-dasharray="5 4" />
+            <circle cx="200" cy="205" r="78" stroke="#c99738" stroke-opacity="0.45" stroke-width="1.5" />
+            <path d="M326 245 L326 92 L308 92 L338 50 L368 92 L350 92 L350 245 Z" fill="url(#upGrad)" />
+            <text x="338" y="268" text-anchor="middle" fill="#5f0080" font-size="13" font-weight="800">보습 밀도 +148%</text>
+          </svg>
+        </div>
+
+        <div class="clin-bars">
+          <div class="cb-item">
+            <div class="cb-head"><span>1회 도포 직후 속보습 개선율</span><em>+148.2%</em></div>
+            <div class="cb-track"><div class="cb-fill" style="width:94%;"></div></div>
+          </div>
+          <div class="cb-item">
+            <div class="cb-head"><span>72시간 경과 후 수분 손실 방어력</span><em>91.6% 유지</em></div>
+            <div class="cb-track"><div class="cb-fill" style="width:91%;"></div></div>
+          </div>
+          <div class="cb-item">
+            <div class="cb-head"><span>끈적임 없는 흡수 만족도 (성인 32명)</span><em>96.8% 만족</em></div>
+            <div class="cb-track"><div class="cb-fill" style="width:97%;"></div></div>
+          </div>
+          <p style="margin:12px 0 0; font-size:12px; color:var(--muted);">※ 한국피부임상연구센터 성인 32명 2주 시험 예시 수치 (포트폴리오 가상 견본)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6단 (신규 체감 기능 ①): 내 피부 고민·계절별 적정 방울 수 & 사용 기간 계산기 -->
+    <section class="sec-pad warm" id="calc">
+      <div class="center-hd">
+        <small>PERSONALIZED DROP CALCULATOR</small>
+        <h2>내 피부에는 하루 몇 방울이 딱 맞을까요?</h2>
+        <p>피부 타입과 계절을 고르면 번들거림 없는 1회 적정량과 30ml 한 병 예상 사용 기간을 바로 계산해 드립니다.</p>
+      </div>
+
+      <div class="drop-calc">
+        <div>
+          <span class="dc-label">1. 평소 내 피부 타입</span>
+          <div class="dc-pills" id="dcSkinPills">
+            <button type="button" class="dc-pill active pressable" data-sk="dry" onclick="setDropSkin(this)">악건성 · 속당김 심함</button>
+            <button type="button" class="dc-pill pressable" data-sk="combo" onclick="setDropSkin(this)">수부지 · T존 복합성</button>
+            <button type="button" class="dc-pill pressable" data-sk="sens" onclick="setDropSkin(this)">얇고 예민한 민감성</button>
+          </div>
+
+          <span class="dc-label">2. 주로 사용하실 계절 · 환경</span>
+          <div class="dc-pills" id="dcSeasonPills" style="margin-bottom:0;">
+            <button type="button" class="dc-pill active pressable" data-ss="winter" onclick="setDropSeason(this)">찬바람 · 히터 건조기</button>
+            <button type="button" class="dc-pill pressable" data-ss="daily" onclick="setDropSeason(this)">사계절 · 실내 에어컨</button>
+          </div>
+        </div>
+
+        <div class="dc-result" aria-live="polite">
+          <div class="dc-grid2 num">
+            <div class="dc-stat">
+              <small>아침 / 저녁 권장량</small>
+              <strong id="dcDrops">아침 2방울 · 저녁 3방울</strong>
+            </div>
+            <div class="dc-stat">
+              <small>30ml 1병 사용 기간</small>
+              <strong id="dcDays">약 52일 사용</strong>
+            </div>
+          </div>
+          <p class="dc-tip" id="dcTip">
+            <strong>맞춤 바르는 법:</strong> 세안 직후 토너 물기가 마르기 전 아침 2방울을 감싸듯 흡수시키고, 저녁에는 수분크림에 3방울을 섞어 수면 보습막을 씌워주세요.
+          </p>
+          <button type="button" class="btn-buy-now pressable" style="width:100%; border-radius:6px;" id="dcApplyBtn" onclick="applyRecommendedBundle()">추천 구성: 2병 집중세트(22% 할인) 선택하기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7단 (체감 신기능 ②): 실제 피부결 매크로 화보 기반 Before ↔ After 슬라이더 커튼 -->
+    <section class="sec-pad" id="curtain">
+      <div class="center-hd">
+        <small>INTERACTIVE SKIN TEXTURE CURTAIN</small>
+        <h2>가운데 손잡이를 좌우로 밀어 <span class="em-dots">피부결 윤기</span>를 비교해 보세요</h2>
+        <p>푸석하게 메마른 도포 전 상태(왼쪽)와 동백 앰플 2방울 흡수 직후 수분 광채(오른쪽)를 직접 드래그해 확인할 수 있습니다.</p>
+      </div>
+
+      <div class="curtain-quick-btns" id="curtainQuick">
+        <button type="button" class="cq-btn pressable" onclick="setCurtainPos(85, this)">사용 전 크게 보기</button>
+        <button type="button" class="cq-btn active pressable" onclick="setCurtainPos(50, this)">50 : 50 반반 비교</button>
+        <button type="button" class="cq-btn pressable" onclick="setCurtainPos(15, this)">2방울 흡수 후 크게 보기</button>
+      </div>
+
+      <div class="curtain-wrap" id="curtainWrap">
+        <div class="curtain-after">
+          <img src="../assets/samples-v2/hs06-barrier-glow.jpg" alt="동백 앰플 2방울 흡수 후 맑고 촉촉한 피부결 광채 클로즈업"  loading="lazy" decoding="async" />
+        </div>
+        <div class="curtain-before" id="curtainBefore">
+          <img id="curtainBeforeImg" src="../assets/samples-v2/hs06-barrier-glow.jpg" alt="도포 전 수분이 날아가 푸석하고 건조한 피부결"  loading="lazy" decoding="async" />
+        </div>
+        <span class="cap-pill bef">Before · 세안 후 건조 상태</span>
+        <span class="cap-pill aft">After · 2방울 흡수 직후</span>
+        <div class="curtain-handle" id="curtainHandle">◀▶</div>
+        <input type="range" min="8" max="92" value="50" class="curtain-range" id="curtainRange" oninput="moveCurtain(this.value)" aria-label="사용 전후 비교 막대" />
+      </div>
+    </section>
+
+    <!-- 8단: 아침·저녁 리추얼 & 전성분 단 3가지 투명 공개 -->
+    <section class="sec-pad warm">
+      <div class="center-hd">
+        <small>DAILY RITUAL &amp; 3 CLEAN INGREDIENTS</small>
+        <h2>단 3가지 식물 유래 전성분으로 사계절 내내 안심하고 쓰세요</h2>
+      </div>
+      <div class="ritual-grid">
+        <div class="ritual-photo">
+          <img class="prog-img" src="../assets/samples-v2/hs06-skin-ritual.jpg" alt="아침 햇살이 드는 세면대 위 동백 오일 앰플과 와플 타월"  loading="lazy" decoding="async" />
+        </div>
+        <div class="ritual-steps">
+          <div class="r-step">
+            <strong>01 · 세안 직후 3초 수분 잠금</strong>
+            <span>물기가 살짝 남은 얼굴에 2방울을 손바닥 온기로 감싸 눌러주면 수분 증발을 즉시 막아줍니다.</span>
+          </div>
+          <div class="r-step">
+            <strong>02 · 들뜸 없는 베이스 메이크업 부스터</strong>
+            <span>매트한 파운데이션에 딱 1방울만 섞어 바르면 퇴근 시간까지 끼임 없이 맑은 속광이 유지됩니다.</span>
+          </div>
+          <div class="r-step">
+            <strong>03 · 손끝 큐티클 · 모발 끝 멀티 영양</strong>
+            <span>남은 잔량으로 거친 손톱 주변이나 건조한 머리끝을 쓸어주면 인공향 없이 차분하게 정돈됩니다.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ingred-3 num">
+        <div class="ing-card">
+          <b>EWG 1등급 · 98.4%</b>
+          <strong>제주 야생 동백나무씨오일</strong>
+          <span>인체 피지 성분과 가장 유사한 올레산이 풍부해 모공 막힘 없이 빠르게 친화 흡수됩니다.</span>
+        </div>
+        <div class="ing-card">
+          <b>EWG 1등급 · 1.4%</b>
+          <strong>올리브 유래 식물성 스쿠알란</strong>
+          <span>오일의 점도를 물처럼 가볍게 낮추고 거친 각질 사이를 촘촘하게 메워 결을 매끈하게 합니다.</span>
+        </div>
+        <div class="ing-card">
+          <b>EWG 1등급 · 0.2%</b>
+          <strong>천연 토코페롤 (비타민 E)</strong>
+          <span>합성 보존제 대신 순수 식물성 오일이 공기 중에서 쉽게 산패되지 않도록 신선도를 지켜줍니다.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9단: 피부타입별 필터 실구매 포토·베스트 후기 6건 -->
+    <section class="sec-pad" id="reviews">
+      <div class="center-hd">
+        <small>VERIFIED CUSTOMER REVIEWS</small>
+        <h2>내 피부타입과 같은 실구매자 후기 모아보기</h2>
+      </div>
+      <div class="skin-chips" id="skinChips">
+        <button type="button" class="sk-chip active pressable" data-sk="all" onclick="filterReviews('all')">전체 후기 (6)</button>
+        <button type="button" class="sk-chip pressable" data-sk="dry" onclick="filterReviews('dry')">악건성 · 속당김 (3)</button>
+        <button type="button" class="sk-chip pressable" data-sk="sens" onclick="filterReviews('sens')">수부지 · 민감성 (3)</button>
+      </div>
+
+      <div class="rev-grid" id="revGrid">
+        <article class="rev-box" data-sk="dry">
+          <div class="rev-top">
+            <img class="rev-thumb prog-img" src="../assets/samples-v2/hs06-detail-hero.jpg" alt="구매 후기 사진"  loading="lazy" decoding="async" />
+            <div class="rev-meta">박*연 님 · 악건성 · 2병 세트 3회차 재구매<br />★★★★★</div>
+          </div>
+          <p>“겨울마다 사무실 히터 바람에 볼이 트던 사람인데, 아침에 딱 두 방울 섞어 바르고 출근하면 퇴근할 때까지 속당김이 아예 사라졌어요.”</p>
+        </article>
+
+        <article class="rev-box" data-sk="sens">
+          <div class="rev-top">
+            <img class="rev-thumb prog-img" src="../assets/samples-v2/hs06-coldpress-oil.jpg" alt="제형 후기 사진"  loading="lazy" decoding="async" />
+            <div class="rev-meta">이*진 님 · 수부지 민감성 · 1병 구매<br />★★★★★</div>
+          </div>
+          <p>“오일 쓰면 좁쌀 올라올까 봐 평생 피했는데 이건 물처럼 싹 스며들고 인공 향료가 전혀 없어서 피부가 뒤집어진 날에도 편안합니다.”</p>
+        </article>
+
+        <article class="rev-box" data-sk="dry">
+          <div class="rev-top">
+            <img class="rev-thumb prog-img" src="../assets/samples-v2/hs06-skin-ritual.jpg" alt="욕실 비치 후기 사진"  loading="lazy" decoding="async" />
+            <div class="rev-meta">정*숙 님 · 건성 · 3병 선물세트 구매<br />★★★★★</div>
+          </div>
+          <p>“친정엄마 드렸다가 너무 좋다고 하셔서 제 것도 3병 세트로 쟁였어요. 파운데이션이 전혀 안 밀리고 피부가 맑아 보입니다.”</p>
+        </article>
+
+        <article class="rev-box" data-sk="sens">
+          <div class="rev-top">
+            <img class="rev-thumb prog-img" src="../assets/samples-v2/hs06-barrier-glow.jpg" alt="피부 윤기 후기 사진"  loading="lazy" decoding="async" />
+            <div class="rev-meta">최*아 님 · 복합성 · 2병 집중세트 구매<br />★★★★★</div>
+          </div>
+          <p>“베개에 기름 묻어나는 무거운 오일이 아니라 고농축 세럼 같은 느낌이에요. 한 방울씩 정확히 떨어지는 스포이드도 정말 깔끔합니다.”</p>
+        </article>
+
+        <article class="rev-box" data-sk="dry">
+          <div class="rev-meta">한*미 님 · 극건성 · 2병 세트 구매 · ★★★★★</div>
+          <p>“나이트 크림을 두껍게 바르고 자도 새벽에 건조했는데, 크림에 결 앰플 3방울 섞어 바른 뒤로는 아침 세안할 때 피부결이 보들보들해요.”</p>
+        </article>
+
+        <article class="rev-box" data-sk="sens">
+          <div class="rev-meta">윤*솔 님 · 임신 7개월 민감성 · 2병 세트 구매 · ★★★★★</div>
+          <p>“향에 예민해져서 무향 스킨케어만 찾고 있었는데 전성분이 딱 3가지뿐이라 안심하고 얼굴부터 건조한 살결까지 매일 바르고 있어요.”</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 10단 (신규 심화): 구매 전 자주 묻는 질문 Q&A 5문5답 & 전성분·고시 -->
+    <section class="sec-pad warm" id="qna">
+      <div class="center-hd">
+        <small>PRE-ORDER Q&amp;A &amp; SPECIFICATION</small>
+        <h2>구매 전 가장 자주 물어보시는 질문 &amp; 상품정보 고시</h2>
+      </div>
+
+      <div class="acc-box" style="background:#fff; padding:0 14px; border-radius:8px; border:1px solid var(--border); border-top:2px solid var(--primary);">
+        <div class="acc-item open">
+          <button type="button" class="acc-btn" onclick="this.parentElement.classList.toggle('open')">
+            <span>Q1. 지성이나 수분 부족형 지성(수부지)이 써도 트러블이 나지 않을까요?</span><span>▾</span>
+          </button>
+          <div class="acc-body">
+            네, 결 동백 앰플은 모공을 막기 쉬운 미네랄오일·실리콘을 일절 배제하고 분자 크기가 작아 빠르게 스미는 28℃ 초압착 원액과 올리브 스쿠알란만 배합했습니다. 수부지 피부는 1회 1~2방울만 수분 세럼에 섞어 바르시면 유수분 균형이 맞추어져 오히려 오후 개기름이 줄어듭니다.
+          </div>
+        </div>
+        <div class="acc-item">
+          <button type="button" class="acc-btn" onclick="this.parentElement.classList.toggle('open')">
+            <span>Q2. 임산부나 영유아와 함께 사용해도 괜찮은 성분인가요?</span><span>▾</span>
+          </button>
+          <div class="acc-body">
+            에센셜 오일(인공·천연 향료)과 합성 보존제를 전혀 넣지 않은 EWG 그린 등급 3종 단일 처방이며 피부 일차 자극 시험 0.00 무자극 판정을 받아 임산부 및 온 가족 보습 케어로 편안하게 사용하실 수 있습니다.
+          </div>
+        </div>
+        <div class="acc-item">
+          <button type="button" class="acc-btn" onclick="this.parentElement.classList.toggle('open')">
+            <span>Q3. 레티놀, 비타민C 앰플 등 기능성 화장품과 같이 발라도 되나요?</span><span>▾</span>
+          </button>
+          <div class="acc-body">
+            오히려 궁합이 매우 뛰어납니다! 각질 부각이나 자극이 느껴지기 쉬운 레티놀·비타민C 세럼을 바르신 뒤 마지막 단계에 결 동백 앰플 2방울로 보습 보호막을 덮어주시면 건조 자극을 부드럽게 완화해 줍니다.
+          </div>
+        </div>
+        <div class="acc-item">
+          <button type="button" class="acc-btn" onclick="this.parentElement.classList.toggle('open')">
+            <span>Q4. 개봉 후 유통기한과 올바른 보관 방법이 궁금해요.</span><span>▾</span>
+          </button>
+          <div class="acc-body">
+            미개봉 시 착유일로부터 24개월, 개봉 후에는 가장 신선한 사용을 위해 6개월 이내 사용을 권장드립니다. 직사광선을 피해 서늘한 실온에 보관해 주시면 됩니다.
+          </div>
+        </div>
+        <div class="acc-item">
+          <button type="button" class="acc-btn" onclick="this.parentElement.classList.toggle('open')">
+            <span>Q5. 전성분 및 전자상거래 상품정보제공고시 · 14일 안심 환불 안내</span><span>▾</span>
+          </button>
+          <div class="acc-body">
+            <strong>• 용량 및 중량:</strong> 30ml / 1.01 fl.oz.<br />
+            <strong>• 전성분:</strong> 동백나무씨오일(제주산 비정제 냉압착 98.4%), 식물성 스쿠알란(1.4%), 토코페롤(0.2%)<br />
+            <strong>• 배송 및 안심 환불:</strong> 평일 15시 이전 결제 당일 출고(전 구성 무료배송) · 수령 후 14일 이내 본품 사용 중 피부 트러블 발생 시 왕복 배송비 부담 없이 100% 환불을 보장합니다.
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:26px; font-size:12.5px; color:var(--muted); text-align:center;" class="num">
+        주식회사 결보태니컬 · 대표: 한결 · 제주 서귀포시 동백로 00 · 사업자번호: 000-00-00000 (한솔 웹스튜디오 상세페이지 업종 가상 견본)
+      </div>
+    </section>
+  </main>
+
+  <!-- 화면 하단 고정 세트 할인 구매 바 -->
+  <div class="sticky-buy-bar" role="region" aria-label="세트 선택 및 구매 바">
+    <div class="sbb-inner">
+      <div class="set-pills" id="setPills">
+        <button type="button" class="set-pill active pressable" data-idx="0" onclick="pickSet(this, '1병 단품 (30ml)', '38,000원')">1병 단품 · 38,000원</button>
+        <button type="button" class="set-pill pressable" data-idx="1" onclick="pickSet(this, '2병 집중세트 (22% 할인)', '68,000원')">★ 2병 세트(22%) · 68,000원</button>
+        <button type="button" class="set-pill pressable" data-idx="2" onclick="pickSet(this, '3병 선물세트 (30% 할인)', '92,000원')">3병 선물(30%) · 92,000원</button>
+      </div>
+      <div class="sbb-right">
+        <strong class="sbb-price" id="barPrice">38,000원</strong>
+        <button type="button" class="btn-buy-now pressable" onclick="openOrderSheet()">무료배송 바로 구매하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 간편 주문 확인 모달 시트 -->
+  <div class="order-backdrop" id="orderBackdrop" onclick="if(event.target===this)closeOrderSheet()">
+    <div class="order-sheet" role="dialog" aria-modal="true" aria-labelledby="ordTitle">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <strong id="ordTitle" style="font-size:18px; color:var(--primary);">결(GYEOL) 당일 출고 주문 확인</strong>
+        <button type="button" style="border:1px solid var(--border); background:#fff; width:34px; height:34px; border-radius:6px; cursor:pointer;" onclick="closeOrderSheet()">✕</button>
+      </div>
+      <div style="background:var(--primary-soft); border-radius:8px; padding:14px; margin-bottom:14px;" class="num">
+        <small style="display:block; color:var(--muted); font-weight:700;">선택하신 세트 구성</small>
+        <strong id="ordSetName" style="display:block; font-size:16px; margin:2px 0;">1병 단품 (30ml)</strong>
+        <span id="ordSetPrice" style="font-size:19px; font-weight:800; color:var(--primary);">38,000원 (무료배송)</span>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:14px;">
+        <input id="ordBuyer" type="text" placeholder="수령인 성함 (예: 김지수)" style="width:100%; min-height:46px; padding:10px 12px; border:1px solid var(--border); border-radius:6px; font-size:16px;" />
+        <input id="ordTel" type="tel" inputmode="numeric" maxlength="13" placeholder="연락처 (010-1234-5678)" oninput="this.value=fmtPhone(this.value)" style="width:100%; min-height:46px; padding:10px 12px; border:1px solid var(--border); border-radius:6px; font-size:16px;" />
+      </div>
+      <button type="button" class="btn-buy-now pressable" style="width:100%; border-radius:6px;" onclick="confirmAmpouleOrder()">결제 및 주문 접수 체험 완료하기</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    if (window.self !== window.top) document.documentElement.classList.add("in-frame");
+    document.querySelectorAll(".prog-img").forEach(img => {
+      if (img.complete) img.classList.add("loaded");
+      else img.addEventListener("load", () => img.classList.add("loaded"), { once: true });
+    });
+
+    /* 읽기 진행선 & 상단 앵커 바 스크롤 스파이 */
+    const dSecs = ["intro", "origin", "compare", "calc", "curtain", "reviews", "qna"];
+    window.addEventListener("scroll", () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      document.getElementById("detailProgress").style.width = (h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0) + "%";
+      let cur = "intro";
+      for (const id of dSecs) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 130) cur = id;
+      }
+      document.querySelectorAll("#abLinks a").forEach(a => a.classList.toggle("current", a.dataset.sec === cur));
+    }, { passive: true });
+
+    /* 피부 고민·계절별 아침/저녁 방울 수 & 사용 기간 자동 계산기 */
+    const DROP_DB = {
+      "dry_winter":   { drops: "아침 2방울 · 저녁 3방울", days: "약 52일 사용", tip: "<strong>맞춤 바르는 법:</strong> 세안 직후 토너 물기 위에 아침 2방울을 흡수시키고, 저녁에는 수분크림에 3방울을 섞어 밤사이 깊은 보습막을 씌워주세요.", recIdx: 1, btn: "추천 구성: 2병 집중세트(22% 할인) 선택하기" },
+      "dry_daily":    { drops: "아침 1방울 · 저녁 3방울", days: "약 62일 사용", tip: "<strong>맞춤 바르는 법:</strong> 아침 파운데이션에 1방울을 섞어 각질 들뜸을 막고, 저녁 에어컨 건조만 3방울로 촘촘히 잠가주세요.", recIdx: 1, btn: "추천 구성: 2병 집중세트(22% 할인) 선택하기" },
+      "combo_winter": { drops: "아침 1방울 · 저녁 2방울", days: "약 78일 사용", tip: "<strong>맞춤 바르는 법:</strong> T존은 가볍게 쓸어주고 속당김이 심한 양 볼 위주로 아침 1방울·저녁 2방울만 얇게 레이어링하세요.", recIdx: 0, btn: "추천 구성: 1병 단품(78일분) 선택하기" },
+      "combo_daily":  { drops: "아침 생략 · 저녁 2방울", days: "약 95일 사용", tip: "<strong>맞춤 바르는 법:</strong> 수부지 피부는 나이트 수분 세럼에 딱 2방울만 블렌딩해 주셔도 다음 날 아침 유분 폭발이 눈에 띄게 줄어듭니다.", recIdx: 0, btn: "추천 구성: 1병 단품(95일분) 선택하기" },
+      "sens_winter":  { drops: "아침 2방울 · 저녁 2방울", days: "약 62일 사용", tip: "<strong>맞춤 바르는 법:</strong> 문지르지 말고 손바닥 열기로 2방울을 비빈 뒤 붉어진 볼을 지그시 감싸듯 눌러 온도차 자극을 보호하세요.", recIdx: 2, btn: "추천 구성: 온 가족 3병 세트(30% 할인) 선택하기" },
+      "sens_daily":   { drops: "아침 1방울 · 저녁 2방울", days: "약 78일 사용", tip: "<strong>맞춤 바르는 법:</strong> 각질 제거제 대신 세안 후 1~2방울로 피부 장벽 지질을 부드럽게 보충해 건강한 기초 체력을 길러주세요.", recIdx: 1, btn: "추천 구성: 2병 집중세트(22% 할인) 선택하기" }
+    };
+    let dSkin = "dry", dSeason = "winter", curRecBundleIdx = 1;
+    function setDropSkin(btn) {
+      dSkin = btn.dataset.sk;
+      document.querySelectorAll("#dcSkinPills .dc-pill").forEach(b => b.classList.toggle("active", b === btn));
+      updateDropCalc();
+    }
+    function setDropSeason(btn) {
+      dSeason = btn.dataset.ss;
+      document.querySelectorAll("#dcSeasonPills .dc-pill").forEach(b => b.classList.toggle("active", b === btn));
+      updateDropCalc();
+    }
+    function updateDropCalc() {
+      const r = DROP_DB[dSkin + "_" + dSeason] || DROP_DB.dry_winter;
+      curRecBundleIdx = r.recIdx;
+      document.getElementById("dcDrops").textContent = r.drops;
+      document.getElementById("dcDays").textContent = r.days;
+      document.getElementById("dcTip").innerHTML = r.tip;
+      document.getElementById("dcApplyBtn").textContent = r.btn;
+    }
+    function applyRecommendedBundle() {
+      const pills = document.querySelectorAll("#setPills .set-pill");
+      if (pills[curRecBundleIdx]) pills[curRecBundleIdx].click();
+      showToast("내 피부 맞춤 추천 세트를 하단 구매 바에 적용했어요");
+    }
+
+    /* Before <-> After 피부결 매크로 비교 커튼 */
+    function syncBeforeImgWidth() {
+      const wrap = document.getElementById("curtainWrap");
+      const bImg = document.getElementById("curtainBeforeImg");
+      if (wrap && bImg) bImg.style.width = wrap.clientWidth + "px";
+    }
+    window.addEventListener("resize", syncBeforeImgWidth);
+    setTimeout(syncBeforeImgWidth, 60);
+
+    function moveCurtain(val) {
+      syncBeforeImgWidth();
+      document.getElementById("curtainBefore").style.width = val + "%";
+      document.getElementById("curtainHandle").style.left = val + "%";
+      document.getElementById("curtainRange").value = val;
+    }
+    function setCurtainPos(val, btn) {
+      document.querySelectorAll("#curtainQuick .cq-btn").forEach(b => b.classList.toggle("active", b === btn));
+      moveCurtain(val);
+    }
+
+    function filterReviews(sk) {
+      document.querySelectorAll("#skinChips .sk-chip").forEach(b => b.classList.toggle("active", b.dataset.sk === sk));
+      document.querySelectorAll("#revGrid .rev-box").forEach(c => {
+        c.style.display = (sk === "all" || c.dataset.sk === sk) ? "" : "none";
+      });
+    }
+
+    let curSetLabel = "1병 단품 (30ml)", curSetPrice = "38,000원";
+    function pickSet(btn, label, price) {
+      curSetLabel = label; curSetPrice = price;
+      document.querySelectorAll("#setPills .set-pill").forEach(b => b.classList.toggle("active", b === btn));
+      document.getElementById("barPrice").textContent = price;
+    }
+    function fmtPhone(raw) {
+      const d = String(raw || "").replace(/\D/g, "").slice(0, 11);
+      if (d.length < 4) return d;
+      if (d.length < 8) return d.slice(0, 3) + "-" + d.slice(3);
+      return d.slice(0, 3) + "-" + d.slice(3, d.length - 4) + "-" + d.slice(-4);
+    }
+    function openOrderSheet() {
+      document.getElementById("ordSetName").textContent = curSetLabel;
+      document.getElementById("ordSetPrice").textContent = curSetPrice + " (당일 출고 무료배송)";
+      document.getElementById("orderBackdrop").classList.add("open");
+    }
+    function closeOrderSheet() { document.getElementById("orderBackdrop").classList.remove("open"); }
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeOrderSheet(); });
+
+    function confirmAmpouleOrder() {
+      const nEl = document.getElementById("ordBuyer"), pEl = document.getElementById("ordTel");
+      if (nEl.value.trim().length < 2) { nEl.focus(); showToast("수령인 성함을 두 글자 이상 적어주세요"); return; }
+      if (pEl.value.replace(/\D/g, "").length < 10) { pEl.focus(); showToast("연락처 숫자 10~11자리를 확인해 주세요"); return; }
+      closeOrderSheet();
+      showToast("[" + curSetLabel + " · " + curSetPrice + "] 주문 접수 체험이 완료되었어요");
+      nEl.value = ""; pEl.value = "";
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg; t.classList.add("show");
+      clearTimeout(window._t); window._t = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+  </script>
+</body>
+</html>

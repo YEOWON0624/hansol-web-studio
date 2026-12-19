@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>청람 에듀 아카데미 · 사고력 수학 &amp; 서술형 논술 — 한솔 웹스튜디오 견본 02</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    /* 545개 기업 기준표: inflearn/DESIGN.md (#00C471 에메랄드, #1B1C1D~#212529 다크 잉크, #F8F9FA 배경, 8px/16px 동심원 모서리)
+       + 좌측 276px 전 높이 배경 연장 & 내부 안전 스크롤 학사 포털 사이드바 (125~150% 확대 및 낮은 창 잘림 0건 방어) */
+    :root {
+      --canvas: #ffffff;
+      --neutral: #f8f9fa;
+      --subtle: #f1f3f5;
+      --ink: #1b1c1d;
+      --body: #495057;
+      --muted: #868e96;
+      --hairline: #dee2e6;
+      --primary: #00c471;
+      --primary-hover: #00a760;
+      --primary-dark: #087f5b;
+      --primary-soft: #e6fcf5;
+      --navy: #161e2e;
+      --navy-card: #212b3f;
+      --info: #1c7ed6;
+      --info-soft: #e7f5ff;
+      --warn-soft: #fff9db;
+      --danger: #e03131;
+      --r-outer: 16px;
+      --r-card: 8px;
+      --r-badge: 4px;
+      --r-pill: 999px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--neutral); color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-synthesis: none; line-height: 1.62;
+      overflow-x: hidden; -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    button, input, textarea { font-family: inherit; }
+    .num { font-variant-numeric: tabular-nums; }
+    :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    .pressable { transition: transform .12s ease, background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease; }
+    .pressable:active:not(:disabled) { transform: scale(0.97); }
+    .prog-img { filter: blur(8px); opacity: 0.85; transition: filter .4s ease, opacity .4s ease; }
+    .prog-img.loaded { filter: blur(0); opacity: 1; }
+
+    /* 상단 2px 읽기 진행선 */
+    .read-progress {
+      position: fixed; top: 0; left: 0; height: 2.5px; width: 0%;
+      background: linear-gradient(90deg, var(--primary), #38d9a9);
+      z-index: 105; pointer-events: none; transition: width .12s linear;
+    }
+
+    .hs-bar {
+      background: #0d111a; color: #f4efe6;
+      border-bottom: 1px solid rgba(224,191,126,0.28);
+      padding: 8px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      font-size: 12.5px; position: relative; z-index: 90;
+    }
+    html.in-frame .hs-bar { display: none; }
+    .hs-bar-tag { color: #e0bf7e; font-weight: 700; }
+    .hs-bar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hs-bar-link {
+      display: inline-flex; align-items: center; min-height: 36px; padding: 6px 14px; border-radius: 999px;
+      text-decoration: none; font-size: 12.5px; font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.2); color: #f4efe6;
+    }
+    .hs-bar-link.gold { background: #e0bf7e; color: #0d111a; border-color: #e0bf7e; }
+
+    /* ========== 핵심 수리: 좌측 276px 학사 포털 사이드바 (바깥 열 네이비 끝까지 연장 + 내부 스크롤 + 줄바꿈 방지) ========== */
+    .portal-shell {
+      display: grid;
+      grid-template-columns: 276px minmax(0, 1fr);
+      min-height: 100dvh;
+    }
+    .sidebar-col {
+      background: var(--navy);
+      border-right: 1px solid rgba(255,255,255,0.08);
+      min-width: 0;
+    }
+    .acad-sidebar {
+      background: var(--navy);
+      color: #e9ecef;
+      padding: 20px 18px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      min-height: 100dvh;
+      max-height: 100dvh;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255,255,255,0.22) transparent;
+    }
+    html:not(.in-frame) .acad-sidebar { min-height: calc(100dvh - 53px); }
+    .acad-sidebar > * { flex-shrink: 0; }
+    .acad-sidebar::-webkit-scrollbar { width: 5px; }
+    .acad-sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.22); border-radius: 999px; }
+
+    .sb-brand {
+      display: flex; align-items: center; gap: 11px;
+      text-decoration: none; color: #fff; margin-bottom: 14px;
+    }
+    .sb-mark {
+      width: 40px; height: 40px; border-radius: var(--r-card);
+      background: var(--primary); color: #091d13;
+      display: grid; place-items: center; font-weight: 900; font-size: 18px; flex-shrink: 0;
+    }
+    .sb-brand strong { display: block; font-size: 16.5px; font-weight: 800; line-height: 1.25; white-space: nowrap; }
+    .sb-brand span { display: block; font-size: 12px; color: #94a3b8; white-space: nowrap; }
+
+    .semester-box {
+      background: var(--navy-card);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--r-card);
+      padding: 13px 14px;
+      margin-bottom: 14px;
+    }
+    .sem-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(0,196,113,0.18); color: #38d9a9;
+      padding: 3px 9px; border-radius: var(--r-badge);
+      font-size: 11.5px; font-weight: 800; margin-bottom: 6px;
+    }
+    .sem-dot { width: 7px; height: 7px; border-radius: 50%; background: #38d9a9; display: inline-block; }
+    .sem-dot.closed { background: #fcc419; }
+    .semester-box strong { display: block; font-size: 13.8px; color: #fff; margin-bottom: 3px; word-break: keep-all; }
+    .semester-box span { display: block; font-size: 12px; color: #a5b4fc; line-height: 1.5; word-break: keep-all; }
+
+    .sb-nav { display: flex; flex-direction: column; gap: 3px; }
+    .sb-link {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      text-decoration: none; color: #cbd5e1;
+      padding: 9px 12px; min-height: 44px;
+      border-radius: var(--r-card); font-size: 13.8px; font-weight: 600;
+      white-space: nowrap;
+      transition: background .15s, color .15s;
+    }
+    .sb-link:hover { background: rgba(255,255,255,0.07); color: #fff; }
+    .sb-link.current { background: var(--primary); color: #081c12; font-weight: 800; }
+    .sb-link em { font-style: normal; font-size: 11.5px; opacity: 0.72; font-variant-numeric: tabular-nums; margin-right: 6px; }
+    .sb-link.current em { opacity: 1; }
+
+    .sb-quick-btn {
+      width: 100%; margin-top: 12px; min-height: 44px;
+      border-radius: var(--r-card); border: 1px solid rgba(56,217,169,0.45);
+      background: rgba(0,196,113,0.14); color: #63e6be;
+      font-size: 13.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+    .sb-quick-btn:hover { background: var(--primary); color: #081c12; }
+
+    .sb-foot {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--r-card);
+      padding: 13px 14px;
+      font-size: 12px; color: #94a3b8; line-height: 1.62;
+    }
+    .sb-foot strong { display: block; color: #fff; font-size: 14.5px; margin-bottom: 4px; white-space: nowrap; }
+
+    .mob-acad-head, .mob-acad-cta { display: none; }
+
+    /* ========== 오른쪽 학사 대시보드 무대 ========== */
+    .acad-main { padding: 28px 32px 64px; max-width: 1140px; width: 100%; margin: 0 auto; min-width: 0; }
+
+    /* 상단 정직한 상담 시계 & 바로가기 바 */
+    .status-strip {
+      background: var(--canvas); border: 1px solid var(--hairline); border-radius: var(--r-card);
+      padding: 10px 16px; margin-bottom: 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      font-size: 13px;
+    }
+    .ss-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-weight: 700; color: var(--ink); }
+    .ss-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 3px 10px; border-radius: var(--r-pill);
+      background: var(--primary-soft); color: var(--primary-dark); font-size: 12px; font-weight: 800;
+    }
+    .ss-badge.off { background: var(--warn-soft); color: #b45309; }
+    .ss-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .ss-chip {
+      border: 1px solid var(--hairline); background: var(--neutral); color: var(--body);
+      padding: 5px 12px; min-height: 36px; border-radius: var(--r-pill);
+      font-size: 12.5px; font-weight: 700; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center;
+    }
+    .ss-chip.accent { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    /* 1단: 히어로 대시보드 + 4초 여유 캠퍼스 화보 슬라이드 */
+    .hero-board {
+      background: var(--canvas); border: 1px solid var(--hairline); border-radius: var(--r-outer);
+      padding: 28px; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 28px; align-items: center; margin-bottom: 20px;
+    }
+    .tag-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .tag { display: inline-block; padding: 4px 10px; border-radius: var(--r-badge); font-size: 12px; font-weight: 700; }
+    .tag.green { background: var(--primary-soft); color: var(--primary-dark); }
+    .tag.blue { background: var(--info-soft); color: var(--info); }
+
+    .hero-board h1 {
+      margin: 0 0 12px; font-size: clamp(24px, 2.9vw, 35px); font-weight: 800;
+      line-height: 1.34; letter-spacing: -0.025em; word-break: keep-all;
+    }
+    .hl-mint {
+      background: linear-gradient(180deg, transparent 60%, rgba(0,196,113,0.24) 60%);
+      padding: 0 3px;
+    }
+    .hero-board p { margin: 0 0 16px; font-size: 15px; color: var(--body); word-break: keep-all; }
+
+    .worry-quick { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 20px; }
+    .wq-chip {
+      border: 1px solid #b2f2bb; background: #f4fce3; color: #2b8a3e;
+      padding: 6px 12px; min-height: 38px; border-radius: var(--r-pill);
+      font-size: 12.8px; font-weight: 700; cursor: pointer;
+    }
+    .wq-chip:hover { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); }
+
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-green {
+      background: var(--primary); color: #071d12; border: 0; text-decoration: none;
+      padding: 0 22px; min-height: 48px; border-radius: var(--r-pill);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 15px; font-weight: 800; cursor: pointer;
+    }
+    .btn-green:hover { background: #12d682; }
+    .btn-light {
+      background: var(--neutral); color: var(--ink); border: 1px solid var(--hairline); text-decoration: none;
+      padding: 0 18px; min-height: 48px; border-radius: var(--r-pill);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 14.5px; font-weight: 700; cursor: pointer;
+    }
+
+    /* 4초 캠퍼스 화보 릴 */
+    .campus-reel {
+      background: var(--neutral); border: 1px solid var(--hairline); border-radius: 12px; padding: 10px;
+    }
+    .cr-frame { position: relative; border-radius: var(--r-card); overflow: hidden; aspect-ratio: 16 / 10.5; background: var(--subtle); }
+    .cr-frame img { width: 100%; height: 100%; object-fit: cover; }
+    .cr-badge {
+      position: absolute; top: 10px; left: 10px;
+      background: rgba(22,30,46,0.86); color: #fff;
+      padding: 4px 10px; border-radius: var(--r-pill); font-size: 11.5px; font-weight: 700;
+    }
+    .cr-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 4px 2px; font-size: 13px; color: var(--body); font-weight: 600;
+    }
+    .cr-nav { display: flex; gap: 6px; flex-shrink: 0; }
+    .cr-arrow {
+      width: 40px; height: 40px; border-radius: var(--r-card);
+      border: 1px solid var(--hairline); background: var(--canvas); color: var(--ink);
+      font-size: 16px; font-weight: 800; cursor: pointer;
+    }
+
+    /* KPI 4열 카드 */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 44px; }
+    .kpi-card {
+      background: var(--canvas); border: 1px solid var(--hairline); border-radius: var(--r-card);
+      padding: 18px 20px;
+    }
+    .kpi-card small { display: block; font-size: 12.5px; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+    .kpi-card strong { display: block; font-size: 24px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .kpi-card strong em { font-style: normal; color: var(--primary-dark); }
+    .kpi-card span { font-size: 12.5px; color: var(--body); }
+
+    .sec-block { margin-bottom: 48px; scroll-margin-top: 24px; }
+    .sec-title { margin-bottom: 20px; }
+    .sec-title small { display: block; font-size: 12px; font-weight: 800; color: var(--primary-dark); letter-spacing: 0.08em; margin-bottom: 4px; }
+    .sec-title h2 { margin: 0 0 6px; font-size: clamp(21px, 2.5vw, 28px); font-weight: 800; line-height: 1.35; word-break: keep-all; }
+    .sec-title p { margin: 0; font-size: 15px; color: var(--body); word-break: keep-all; }
+
+    /* ========== 2단: 맞춤 반 배정 & 실제 월~토 시간표 형광 하이라이트 + 칸 클릭 시 상세 커리큘럼 브리핑 ========== */
+    .matcher-panel {
+      background: var(--canvas); border: 1.5px solid #96f2d7; border-radius: var(--r-outer);
+      padding: 24px; margin-bottom: 18px;
+      box-shadow: 0 10px 28px rgba(0, 196, 113, 0.06);
+    }
+    .m-step-row { margin-bottom: 16px; }
+    .m-step-label { display: block; font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+    .m-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .m-pill {
+      border: 1px solid var(--hairline); background: var(--neutral); color: var(--body);
+      padding: 9px 16px; min-height: 44px; border-radius: var(--r-pill);
+      font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+    .m-pill.active { background: var(--ink); color: #fff; border-color: var(--ink); font-weight: 700; }
+
+    .match-result-bar {
+      background: var(--primary-soft); border: 1px solid #63e6be; border-radius: var(--r-card);
+      padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .mr-left small { display: inline-block; background: var(--primary-dark); color: #fff; font-size: 11.5px; font-weight: 800; padding: 2px 8px; border-radius: 4px; margin-bottom: 6px; }
+    .mr-left strong { display: block; font-size: 19px; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
+    .mr-left span { font-size: 14px; color: var(--body); word-break: keep-all; }
+    .mr-right { text-align: right; }
+    .mr-fee { display: block; font-size: 21px; font-weight: 800; color: var(--primary-dark); margin-bottom: 8px; font-variant-numeric: tabular-nums; }
+
+    .tt-wrap {
+      background: var(--canvas); border: 1px solid var(--hairline); border-radius: var(--r-outer);
+      padding: 20px; overflow-x: auto;
+    }
+    .tt-hint {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 12px; font-size: 13px; color: var(--body);
+    }
+    .tt-table { width: 100%; min-width: 680px; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+    .tt-table th, .tt-table td { border: 1px solid var(--hairline); padding: 11px 9px; text-align: center; vertical-align: middle; }
+    .tt-table thead th { background: var(--neutral); font-weight: 800; color: var(--ink); }
+    .tt-time { background: var(--neutral); font-weight: 700; color: var(--body); width: 116px; }
+    .tt-cell { color: var(--muted); cursor: pointer; transition: all .18s ease; position: relative; }
+    .tt-cell:hover { background: #f3faf7; }
+    .tt-cell strong { display: block; font-size: 13.5px; color: var(--ink); margin-bottom: 2px; }
+    .tt-cell.matched {
+      background: #d3f9d8; border: 2px solid var(--primary-hover);
+      box-shadow: inset 0 0 0 1px #fff;
+    }
+    .tt-cell.matched strong { color: var(--primary-dark); font-weight: 800; }
+    .tt-cell.matched span { color: #0b7285; font-weight: 700; }
+    .tt-cell.inspected { outline: 2px solid var(--navy); outline-offset: -2px; }
+
+    /* 시간표 칸 클릭 시 열리는 교과 과정 & 교재 상세 브리핑 바 */
+    .syllabus-card {
+      margin-top: 14px; background: var(--neutral); border: 1px solid var(--hairline);
+      border-left: 4px solid var(--primary-hover); border-radius: var(--r-card);
+      padding: 16px 18px; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+      gap: 16px; align-items: center;
+    }
+    .syl-col small { display: block; font-size: 11.5px; font-weight: 800; color: var(--primary-dark); margin-bottom: 3px; }
+    .syl-col strong { display: block; font-size: 15.5px; color: var(--ink); margin-bottom: 3px; }
+    .syl-col span { font-size: 13.5px; color: var(--body); word-break: keep-all; }
+
+    /* ========== 3단 (신규 심화): 청람 4단계 『백지복습 · 오답완전정복』 인터랙티브 학습 시스템 ========== */
+    .system-grid {
+      display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 22px; align-items: stretch;
+    }
+    .step-tabs { display: flex; flex-direction: column; gap: 10px; }
+    .st-btn {
+      width: 100%; border: 1px solid var(--hairline); background: var(--canvas);
+      border-radius: var(--r-card); padding: 15px 18px; text-align: left; cursor: pointer;
+      display: grid; grid-template-columns: 68px minmax(0, 1fr); gap: 12px; align-items: start;
+    }
+    .st-btn:hover { border-color: #63e6be; }
+    .st-btn.active {
+      border: 2px solid var(--primary-hover); background: var(--primary-soft);
+      box-shadow: 0 8px 20px rgba(0,196,113,0.09);
+    }
+    .st-num {
+      display: inline-block; padding: 4px 8px; border-radius: var(--r-badge);
+      background: var(--subtle); color: var(--body); font-size: 12px; font-weight: 800; text-align: center;
+    }
+    .st-btn.active .st-num { background: var(--primary-dark); color: #fff; }
+    .st-btn strong { display: block; font-size: 16px; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
+    .st-btn p { margin: 0; font-size: 13.8px; color: var(--body); word-break: keep-all; }
+
+    .note-showcase {
+      background: var(--canvas); border: 1px solid var(--hairline); border-radius: var(--r-outer);
+      padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .note-img-wrap { position: relative; border-radius: var(--r-card); overflow: hidden; margin-bottom: 14px; }
+    .note-img-wrap img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    /* 크몽 디자이너 돋보기 강조 배지 */
+    .note-loupe {
+      position: absolute; right: 12px; bottom: 12px;
+      background: rgba(255,255,255,0.96); border: 2px solid var(--primary-hover);
+      border-radius: var(--r-pill); padding: 7px 14px;
+      box-shadow: 0 10px 24px rgba(22,30,46,0.18);
+      font-size: 12.5px; font-weight: 800; color: var(--primary-dark);
+    }
+    .step-detail-box {
+      background: var(--neutral); border-radius: var(--r-card); padding: 15px 16px;
+      border-left: 4px solid var(--navy);
+    }
+    .step-detail-box small { display: block; font-size: 12px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+    .step-detail-box strong { display: block; font-size: 16px; margin-bottom: 6px; color: var(--ink); }
+    .step-detail-box p { margin: 0; font-size: 14px; color: var(--body); word-break: keep-all; }
+
+    /* ========== 4단 (신규 심화): 실제 유형별 성적 향상 전·후 사례 보드 (Before → After 캡슐) ========== */
+    .case-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .score-card {
+      background: var(--canvas); border: 1px solid var(--hairline); border-radius: var(--r-outer);
+      padding: 20px 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .sc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .sc-school { font-size: 13px; font-weight: 800; color: var(--info); background: var(--info-soft); padding: 3px 9px; border-radius: var(--r-badge); }
+    .sc-period { font-size: 12.5px; color: var(--muted); font-weight: 700; }
+    .sc-ba {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      background: var(--neutral); border-radius: var(--r-card); padding: 12px 14px;
+    }
+    .pill-bef { background: #6c757d; color: #fff; font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: var(--r-pill); }
+    .pill-aft { background: var(--primary-dark); color: #fff; font-size: 11.5px; font-weight: 800; padding: 3px 10px; border-radius: var(--r-pill); }
+    .sc-ba strong { font-size: 16.5px; font-weight: 800; color: var(--ink); }
+    .sc-card-desc { margin: 0; font-size: 14px; color: var(--body); word-break: keep-all; }
+
+    /* ========== 5단: 대표원장 · 수리논술 부원장 2인 직강 프로필 & 시설 ========== */
+    .faculty-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+    .dir-box {
+      background: var(--canvas); border: 1px solid var(--hairline); border-radius: var(--r-outer);
+      padding: 14px; display: grid; grid-template-columns: 158px minmax(0, 1fr); gap: 16px; align-items: center;
+    }
+    .dir-photo { border-radius: var(--r-card); overflow: hidden; aspect-ratio: 3 / 4; background: var(--subtle); }
+    .dir-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+    .dir-body h3 { margin: 6px 0 8px; font-size: 19px; font-weight: 800; }
+    .dir-body ul { margin: 0; padding-left: 17px; font-size: 13.5px; color: var(--body); line-height: 1.62; }
+
+    .fac-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .fac-card { background: var(--canvas); border: 1px solid var(--hairline); border-radius: var(--r-outer); padding: 10px; display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 14px; align-items: center; }
+    .fac-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-card); }
+    .fac-card strong { display: block; font-size: 16px; margin-bottom: 4px; }
+    .fac-card p { margin: 0; font-size: 13.5px; color: var(--body); word-break: keep-all; }
+
+    /* ========== 6단: 학년별 주간 카톡 성취 리포트 스위치 & 학부모 후기 ========== */
+    .report-review-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+    .kakao-preview {
+      background: #e9f2fa; border: 1px solid #cfe2f3; border-radius: var(--r-outer); padding: 20px;
+    }
+    .kp-switch { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .kp-tab {
+      border: 1px solid #b8d4ec; background: rgba(255,255,255,0.75); color: #334155;
+      padding: 6px 12px; min-height: 36px; border-radius: var(--r-pill); font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .kp-tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .kp-bubble {
+      background: #ffffff; border-radius: 12px; padding: 18px; box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+    }
+    .kp-head { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 12px; font-weight: 800; color: var(--primary-dark); padding-bottom: 8px; margin-bottom: 12px; border-bottom: 1px solid var(--subtle); }
+    .kp-bar-row { margin-bottom: 11px; font-size: 13px; }
+    .kp-bar-label { display: flex; justify-content: space-between; margin-bottom: 4px; font-weight: 700; }
+    .kp-track { height: 8px; background: var(--subtle); border-radius: 999px; overflow: hidden; }
+    .kp-fill { height: 100%; background: var(--primary); border-radius: 999px; transition: width .28s ease; }
+
+    .rev-list { display: flex; flex-direction: column; gap: 12px; }
+    .rev-card { background: var(--canvas); border: 1px solid var(--hairline); border-radius: var(--r-card); padding: 16px 18px; }
+    .rev-card small { display: block; font-size: 12.5px; font-weight: 800; color: var(--primary-dark); margin-bottom: 4px; }
+    .rev-card p { margin: 0; font-size: 14.2px; color: var(--ink); word-break: keep-all; }
+
+    /* ========== 7단 (신규): 학부모 자주 묻는 질문 5문5답 아코디언 ========== */
+    .faq-list { background: var(--canvas); border: 1px solid var(--hairline); border-radius: var(--r-outer); overflow: hidden; }
+    .faq-item { border-bottom: 1px solid var(--hairline); }
+    .faq-item:last-child { border-bottom: 0; }
+    .faq-q {
+      width: 100%; border: 0; background: transparent; padding: 16px 20px; min-height: 54px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      font-size: 15px; font-weight: 700; color: var(--ink); text-align: left; cursor: pointer;
+    }
+    .faq-q:hover { background: var(--neutral); }
+    .faq-a { display: none; padding: 0 20px 18px; font-size: 14px; color: var(--body); line-height: 1.7; word-break: keep-all; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-arrow { transform: rotate(180deg); }
+    .faq-arrow { transition: transform .2s ease; color: var(--muted); font-weight: 800; }
+
+    /* ========== 8단: 드롭다운 0개 무료 레벨테스트 신청서 + 4초 되돌리기 ========== */
+    .test-form-card {
+      background: var(--canvas); border: 1px solid var(--hairline); border-radius: var(--r-outer);
+      padding: 28px;
+    }
+    .f-grid-top { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 16px; }
+    .f-row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+    .f-field label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+    .f-field label em { font-style: normal; color: var(--primary-dark); font-size: 12.5px; }
+    .f-field input, .f-field textarea {
+      width: 100%; padding: 12px 14px; border: 1.5px solid var(--hairline); border-radius: var(--r-card);
+      font-size: 16px; min-height: 48px; background: #fff; color: var(--ink);
+    }
+    .f-field.has-error input { border-color: var(--danger); background: #fff5f5; }
+    .f-err { display: none; margin-top: 5px; font-size: 12.5px; color: var(--danger); font-weight: 600; }
+    .f-field.has-error .f-err { display: block; }
+
+    .acad-footer {
+      margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--hairline);
+      font-size: 12.5px; color: var(--muted); line-height: 1.75;
+    }
+    .acad-footer strong { color: var(--ink); display: block; margin-bottom: 4px; font-size: 13.5px; }
+
+    /* 우측 슬라이드 『30초 빠른 상담 서랍』 */
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.48); z-index: 130;
+      opacity: 0; pointer-events: none; transition: opacity .22s ease;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .quick-drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; width: min(410px, 100vw);
+      background: var(--canvas); z-index: 135;
+      transform: translateX(102%); transition: transform .26s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex; flex-direction: column; box-shadow: -16px 0 40px rgba(15,23,42,0.2);
+    }
+    .quick-drawer.open { transform: translateX(0); }
+    .qd-head {
+      padding: 18px 20px; background: var(--navy); color: #fff;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .qd-head strong { font-size: 16.5px; }
+    .qd-close { width: 40px; height: 40px; border-radius: var(--r-card); border: 1px solid rgba(255,255,255,0.2); background: transparent; color: #fff; font-size: 18px; cursor: pointer; }
+    .qd-body { padding: 20px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 14px; }
+
+    /* 스낵바 (4초 되돌리기 지원) */
+    .toast {
+      position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%) translateY(16px);
+      background: #1b1c1d; color: #fff; padding: 12px 18px; border-radius: var(--r-pill);
+      font-size: 13.8px; font-weight: 600; opacity: 0; pointer-events: none;
+      transition: opacity .2s, transform .2s; z-index: 160; max-width: 92vw;
+      display: inline-flex; align-items: center; gap: 12px; box-shadow: 0 10px 28px rgba(0,0,0,0.22);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+    .toast-undo {
+      border: 0; background: var(--primary); color: #081c12; font-weight: 800;
+      padding: 5px 11px; border-radius: var(--r-pill); font-size: 12.5px; cursor: pointer;
+    }
+
+    @media (max-width: 1020px) {
+      .portal-shell { grid-template-columns: 1fr; }
+      .sidebar-col, .acad-sidebar { display: none; }
+      .mob-acad-head {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        padding: 12px 16px; background: var(--navy); color: #fff; position: sticky; top: 0; z-index: 75;
+      }
+      .mob-acad-head strong { font-size: 16px; }
+      .mob-acad-head button {
+        border: 1px solid rgba(56,217,169,0.5); background: rgba(0,196,113,0.16); color: #63e6be;
+        padding: 6px 12px; min-height: 36px; border-radius: var(--r-pill); font-size: 12.5px; font-weight: 800; cursor: pointer;
+      }
+      .acad-main { padding: 20px 16px calc(88px + env(safe-area-inset-bottom, 0px)); }
+      .hero-board, .system-grid, .faculty-grid, .report-review-grid, .syllabus-card, .f-grid-top { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .mob-acad-cta {
+        display: grid; grid-template-columns: 1fr 1.35fr; gap: 8px;
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 80;
+        background: rgba(255,255,255,0.98); border-top: 1px solid var(--hairline);
+        padding: 8px 14px calc(8px + env(safe-area-inset-bottom, 0px));
+      }
+    }
+    @media (max-width: 680px) {
+      .case-grid, .fac-pair, .dir-box, .fac-card, .f-row2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="read-progress" id="readProgress" aria-hidden="true"></div>
+
+  <div class="hs-bar">
+    <span class="hs-bar-tag">한솔 웹스튜디오 견본 02 · 학원·교육 (학사 포털 사이드바 · 시간표 형광 진단 · 4단계 오답 시스템형)</span>
+    <div class="hs-bar-actions">
+      <a class="hs-bar-link pressable" href="../index.html#works">← 한솔로 돌아가기</a>
+      <a class="hs-bar-link gold pressable" href="../index.html#quote">이 구성 견적에 담기 →</a>
+    </div>
+  </div>
+
+  <div class="mob-acad-head">
+    <strong>청람 에듀 아카데미</strong>
+    <button type="button" class="pressable" onclick="openAcadDrawer()">⚡ 30초 상담 신청</button>
+  </div>
+
+  <div class="portal-shell">
+    <!-- 왼쪽 276px 학사 포털 기둥: 바깥 열 네이비 끝까지 연장 + 안쪽 안전 스크롤 -->
+    <div class="sidebar-col">
+      <aside class="acad-sidebar" aria-label="학사 포털 메뉴">
+        <div>
+          <a class="sb-brand" href="#top">
+            <span class="sb-mark">청</span>
+            <span>
+              <strong>청람 에듀 아카데미</strong>
+              <span>초·중·고 수학 · 서술형 논술</span>
+            </span>
+          </a>
+
+          <div class="semester-box">
+            <span class="sem-pill"><i class="sem-dot" id="sbDot"></i><span id="sbStatusTxt">학기 중 상시 진단 접수</span></span>
+            <strong>정원 6명 소수정예 마감제</strong>
+            <span>중등 심화반 잔여 2석 · 초등 탐구반 잔여 1석</span>
+          </div>
+
+          <nav class="sb-nav" id="sbNav">
+            <a class="sb-link current" href="#top" data-sec="top"><span><em>01</em>학사 대시보드 홈</span><span>›</span></a>
+            <a class="sb-link" href="#matcher" data-sec="matcher"><span><em>02</em>맞춤 반 · 시간표 찾기</span><span>›</span></a>
+            <a class="sb-link" href="#system" data-sec="system"><span><em>03</em>4단계 백지복습 시스템</span><span>›</span></a>
+            <a class="sb-link" href="#cases" data-sec="cases"><span><em>04</em>성적 향상 전·후 사례</span><span>›</span></a>
+            <a class="sb-link" href="#director" data-sec="director"><span><em>05</em>원장단 · 교실 환경</span><span>›</span></a>
+            <a class="sb-link" href="#report" data-sec="report"><span><em>06</em>금요 리포트 · 학부모 후기</span><span>›</span></a>
+            <a class="sb-link" href="#faq" data-sec="faq"><span><em>07</em>자주 묻는 질문 5문5답</span><span>›</span></a>
+            <a class="sb-link" href="#leveltest" data-sec="leveltest"><span><em>08</em>무료 레벨테스트 예약</span><span>›</span></a>
+          </nav>
+
+          <button type="button" class="sb-quick-btn pressable" onclick="openAcadDrawer()">⚡ 빠른 전화·진단 신청 열기</button>
+        </div>
+
+        <div class="sb-foot num">
+          <strong>상담실 061-000-4428</strong>
+          평일 13:00 ~ 22:00<br />
+          토요일 10:00 ~ 17:00 (일 휴원)<br />
+          매주 금요일 카톡 성취도 발송
+        </div>
+      </aside>
+    </div>
+
+    <!-- 오른쪽 학사 포털 본문 -->
+    <main class="acad-main" id="top">
+      <!-- 상단 정직한 한국 시각 기준 상담실 운영 안내 띠 -->
+      <div class="status-strip num">
+        <div class="ss-left">
+          <span class="ss-badge" id="deskBadge">● 상담실 운영 확인 중</span>
+          <span id="deskDetail">평일 13:00~22:00 · 토요일 10:00~17:00 대면·전화 상담 가능</span>
+        </div>
+        <div class="ss-right">
+          <a class="ss-chip pressable" href="#matcher">시간표 바로 보기</a>
+          <button type="button" class="ss-chip accent pressable" onclick="openAcadDrawer()">⚡ 30초 빠른 상담 서랍</button>
+        </div>
+      </div>
+
+      <!-- 1단: 히어로 보드 + 4초 여유 캠퍼스 화보 슬라이드 -->
+      <section class="hero-board">
+        <div>
+          <div class="tag-row">
+            <span class="tag green">한 반 정원 6명 엄수</span>
+            <span class="tag blue">원장·부원장 1:1 백지복습 직강</span>
+          </div>
+          <h1>암기하지 않고 끝까지<br /><span class="hl-mint">스스로 식을 세우는</span> 수학의 힘</h1>
+          <p>
+            칠판 판서만 베껴 적고 돌아가는 대형 강의가 아닙니다. 아이가 풀이의 이유를 말과 글로 직접 증명할 때까지 원장단이 1:1로 첨삭하고, 매주 금요일 학부모님께 데이터 리포트를 발송합니다.
+          </p>
+
+          <div class="worry-quick" aria-label="학습 고민 빠른 선택">
+            <button type="button" class="wq-chip pressable" onclick="quickJumpWorry('mid','essay')">#서술형 감점이 심해요</button>
+            <button type="button" class="wq-chip pressable" onclick="quickJumpWorry('mid','deep')">#심화·응용만 나오면 막혀요</button>
+            <button type="button" class="wq-chip pressable" onclick="quickJumpWorry('elem','base')">#초등 풀이 습관부터 잡고 싶어요</button>
+          </div>
+
+          <div class="btn-row">
+            <a class="btn-green pressable" href="#matcher">10초 맞춤 반·시간표 찾기</a>
+            <a class="btn-light pressable" href="#leveltest">무료 레벨테스트 예약하기</a>
+          </div>
+        </div>
+
+        <div class="campus-reel" id="campusReel">
+          <div class="cr-frame">
+            <span class="cr-badge num" id="crCount">SPACE 01 / 04</span>
+            <img id="crImg" class="prog-img" src="../assets/samples-v2/hs02-academy-hero.jpg" alt="햇살이 비치는 청람 에듀 스터디 라이브러리"  loading="lazy" decoding="async" />
+          </div>
+          <div class="cr-foot">
+            <span id="crCaption">채광 가득한 청람 수학·논술 스터디 라이브러리</span>
+            <div class="cr-nav">
+              <button type="button" class="cr-arrow pressable" onclick="stepCampus(-1)" aria-label="이전 교실 사진">‹</button>
+              <button type="button" class="cr-arrow pressable" onclick="stepCampus(1)" aria-label="다음 교실 사진">›</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="kpi-grid">
+        <div class="kpi-card"><small>반당 최대 정원</small><strong><em>6</em>명 마감</strong><span>질문 눈치 없는 원탁 밀착 지도</span></div>
+        <div class="kpi-card"><small>최근 1년 재등록률</small><strong><em>94.2</em>%</strong><span>학부모님 입소문 소개 중심 운영</span></div>
+        <div class="kpi-card"><small>중·고등 서술형</small><strong>평균 <em>+18</em>점</strong><span>등호·논리 비약 1:1 적색 첨삭</span></div>
+        <div class="kpi-card"><small>주간 성취 리포트</small><strong>매주 <em>금요일</em></strong><span>단원 정답률·보강 일정 카톡 발송</span></div>
+      </div>
+
+      <!-- 2단: 학년·고민별 맞춤 반 배정 & 실제 시간표 형광 하이라이트 + 칸 클릭 시 커리큘럼 브리핑 -->
+      <section class="sec-block" id="matcher">
+        <div class="sec-title">
+          <small>02 · INTERACTIVE CLASS &amp; TIMETABLE MATCHER</small>
+          <h2>우리 아이 맞춤 반 배정 &amp; 주간 시간표 자동 찾기</h2>
+          <p>학년과 현재 고민을 고르면 추천 반과 월 교습비가 계산되며, 아래 시간표의 어떤 칸이든 직접 눌러 교재와 진도를 확인할 수 있습니다.</p>
+        </div>
+
+        <div class="matcher-panel">
+          <div class="m-step-row">
+            <span class="m-step-label">1단계 · 학생 학년 선택</span>
+            <div class="m-pills" id="gradePills">
+              <button type="button" class="m-pill active pressable" data-g="elem" onclick="setMatchGrade(this)">초등 4~6학년</button>
+              <button type="button" class="m-pill pressable" data-g="mid" onclick="setMatchGrade(this)">중등 1~3학년</button>
+              <button type="button" class="m-pill pressable" data-g="high" onclick="setMatchGrade(this)">고등 1~2학년</button>
+            </div>
+          </div>
+          <div class="m-step-row">
+            <span class="m-step-label">2단계 · 현재 가장 해결하고 싶은 학습 고민</span>
+            <div class="m-pills" id="goalPills">
+              <button type="button" class="m-pill active pressable" data-goal="essay" onclick="setMatchGoal(this)">풀이 과정을 글·서술형으로 못 써요</button>
+              <button type="button" class="m-pill pressable" data-goal="deep" onclick="setMatchGoal(this)">심화·응용 문제만 나오면 막혀요</button>
+              <button type="button" class="m-pill pressable" data-goal="base" onclick="setMatchGoal(this)">다음 학기 개념을 빈틈없이 잡고 싶어요</button>
+            </div>
+          </div>
+
+          <div class="match-result-bar">
+            <div class="mr-left">
+              <small id="mrBadge">★ 맞춤 배정 1순위</small>
+              <strong id="mrTitle">초등 사고력 개념·서술 탐구 A반</strong>
+              <span id="mrDesc">주 2회 (월·수 15:30~17:20) + 금요일 1:1 풀이노트 첨삭 · 정원 6명</span>
+            </div>
+            <div class="mr-right">
+              <span class="mr-fee" id="mrFee">월 240,000원</span>
+              <button type="button" class="btn-green pressable" style="min-height:42px; font-size:14px;" onclick="applyClassToTest()">이 반으로 레벨테스트 담기 →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tt-wrap">
+          <div class="tt-hint">
+            <span>💡 <strong>초록색 강조 칸</strong>이 현재 추천된 수업이며, 원하는 수업 칸을 직접 클릭하면 아래에 상세 교재·진도가 열립니다.</span>
+            <span class="num" style="color:var(--primary-dark); font-weight:700;">모든 정규반 6명 정원제</span>
+          </div>
+          <table class="tt-table" aria-label="주간 정규 수업 시간표">
+            <thead>
+              <tr>
+                <th>교시 · 시간</th>
+                <th>월요일</th>
+                <th>화요일</th>
+                <th>수요일</th>
+                <th>목요일</th>
+                <th>금요일 (클리닉)</th>
+                <th>토요일 (특강)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="tt-time">1교시<br />15:30 ~ 17:20</td>
+                <td class="tt-cell matched" data-cls="elem" data-key="elem" onclick="inspectCell(this)"><strong>초등 개념·서술반</strong><span>정원 6명 · 잔여1</span></td>
+                <td class="tt-cell" data-cls="elem-deep" data-key="elem-deep" onclick="inspectCell(this)"><strong>초등 영재·심화반</strong><span>상위권 응용</span></td>
+                <td class="tt-cell matched" data-cls="elem" data-key="elem" onclick="inspectCell(this)"><strong>초등 개념·서술반</strong><span>풀이 구술 훈련</span></td>
+                <td class="tt-cell" data-cls="elem-deep" data-key="elem-deep" onclick="inspectCell(this)"><strong>초등 영재·심화반</strong><span>경시 문항 해부</span></td>
+                <td class="tt-cell matched" data-cls="elem elem-deep" data-key="clinic-elem" onclick="inspectCell(this)"><strong>초등 오답 클리닉</strong><span>1:1 개별 첨삭</span></td>
+                <td class="tt-cell" data-cls="elem" data-key="sat-essay" onclick="inspectCell(this)"><strong>독서·수리논술</strong><span>오전 10:30</span></td>
+              </tr>
+              <tr>
+                <td class="tt-time">2교시<br />17:40 ~ 19:40</td>
+                <td class="tt-cell" data-cls="mid" data-key="mid" onclick="inspectCell(this)"><strong>중등 내신·서술반</strong><span>학교별 기출</span></td>
+                <td class="tt-cell" data-cls="mid-deep" data-key="mid-deep" onclick="inspectCell(this)"><strong>중등 일품·심화반</strong><span>고난도 완성</span></td>
+                <td class="tt-cell" data-cls="mid" data-key="mid" onclick="inspectCell(this)"><strong>중등 내신·서술반</strong><span>감점 제로 첨삭</span></td>
+                <td class="tt-cell" data-cls="mid-deep" data-key="mid-deep" onclick="inspectCell(this)"><strong>중등 일품·심화반</strong><span>예비고 직결</span></td>
+                <td class="tt-cell" data-cls="mid mid-deep" data-key="clinic-mid" onclick="inspectCell(this)"><strong>중등 주간 테스트</strong><span>오답 백지복습</span></td>
+                <td class="tt-cell" data-cls="mid mid-deep" data-key="sat-mid" onclick="inspectCell(this)"><strong>중등 도형·함수 특강</strong><span>오후 13:30</span></td>
+              </tr>
+              <tr>
+                <td class="tt-time">3교시<br />20:00 ~ 22:00</td>
+                <td class="tt-cell" data-cls="high" data-key="high" onclick="inspectCell(this)"><strong>고등 내신 1등급반</strong><span>모의고사 변형</span></td>
+                <td class="tt-cell" data-cls="high-deep" data-key="high-deep" onclick="inspectCell(this)"><strong>고등 킬러·수리논술</strong><span>준킬러 집중</span></td>
+                <td class="tt-cell" data-cls="high" data-key="high" onclick="inspectCell(this)"><strong>고등 내신 1등급반</strong><span>1:1 약점 보강</span></td>
+                <td class="tt-cell" data-cls="high-deep" data-key="high-deep" onclick="inspectCell(this)"><strong>고등 킬러·수리논술</strong><span>시간 단축 실전</span></td>
+                <td class="tt-cell" data-cls="high high-deep" data-key="clinic-high" onclick="inspectCell(this)"><strong>고등 심야 클리닉</strong><span>원장 직강 질의</span></td>
+                <td class="tt-cell" data-cls="high high-deep" data-key="sat-high" onclick="inspectCell(this)"><strong>주말 실전 모의반</strong><span>오후 15:30</span></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="syllabus-card" id="syllabusCard" aria-live="polite">
+            <div class="syl-col">
+              <small>선택된 시간표 수업 커리큘럼</small>
+              <strong id="sylTitle">초등 개념·서술반 (월·수 15:30)</strong>
+              <span id="sylDesc">분수·도형·비율 단원의 원리를 그림과 문장으로 직접 풀어 쓰며 중등 문자와 식의 기초 체력을 기릅니다.</span>
+            </div>
+            <div class="syl-col">
+              <small>주교재 &amp; 주간 과제량</small>
+              <strong id="sylBook">디딤돌 기본+응용 · 자체교재 『풀이의 결』</strong>
+              <span id="sylHw">회당 귀가 전 오답 100% 완료 · 가정 숙제 약 40분 분량</span>
+            </div>
+            <button type="button" class="btn-light pressable" style="min-height:42px; font-size:13.5px;" onclick="applyClassToTest()">이 수업 상담 담기</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3단 (신규 심화): 청람 4단계 『백지복습 · 오답완전정복』 학습 시스템 -->
+      <section class="sec-block" id="system">
+        <div class="sec-title">
+          <small>03 · 4-STEP MASTERY SYSTEM</small>
+          <h2>“눈으로만 아는 문제”를 0개로 만드는 4단계 백지복습 시스템</h2>
+          <p>각 단계를 눌러 청람 에듀가 어떻게 아이의 서술형 감점과 실수를 뿌리 뽑는지 확인해 보세요.</p>
+        </div>
+
+        <div class="system-grid">
+          <div class="step-tabs" id="stepTabs">
+            <button type="button" class="st-btn active pressable" onclick="pickSysStep(0, this)">
+              <span class="st-num">STEP 01</span>
+              <div>
+                <strong>원장 1:1 개념 구술 확인 (거꾸로 질문)</strong>
+                <p>공식만 외웠는지 확인하기 위해 아이가 선생님에게 왜 이 공식을 쓰는지 말로 먼저 설명합니다.</p>
+              </div>
+            </button>
+            <button type="button" class="st-btn pressable" onclick="pickSysStep(1, this)">
+              <span class="st-num">STEP 02</span>
+              <div>
+                <strong>무백지 서술 전개 &amp; 등호(=) 줄 맞춤 교정</strong>
+                <p>연습장 귀퉁이에 중구난방으로 풀던 습관을 고치고, 채점 기준표에 맞춘 논리 전개를 직접 적색 첨삭합니다.</p>
+              </div>
+            </button>
+            <button type="button" class="st-btn pressable" onclick="pickSysStep(2, this)">
+              <span class="st-num">STEP 03</span>
+              <div>
+                <strong>틀린 문항 ‘쌍둥이 숫자 변형’ 3회 누적 회전</strong>
+                <p>해설지를 보고 베끼지 못하도록 당일·3일 뒤·금요 클리닉 총 3번에 걸쳐 변형 문항을 통과해야 귀가합니다.</p>
+              </div>
+            </button>
+            <button type="button" class="st-btn pressable" onclick="pickSysStep(3, this)">
+              <span class="st-num">STEP 04</span>
+              <div>
+                <strong>금요일 학부모 데이터 성취 리포트 발송</strong>
+                <p>한 주간 정답률, 서술형 감점 교정 전후, 다음 주 보강 단원을 원장이 직접 정리해 카톡으로 보내드립니다.</p>
+              </div>
+            </button>
+          </div>
+
+          <div class="note-showcase">
+            <div class="note-img-wrap">
+              <img class="prog-img" src="../assets/samples-v2/hs02-note-macro.jpg" alt="청람 에듀 백지복습 모눈 노트와 도형 작도 적색 첨삭 클로즈업"  loading="lazy" decoding="async" />
+              <span class="note-loupe">🔍 자체 제작 『풀이의 결』 모눈 첨삭 노트</span>
+            </div>
+            <div class="step-detail-box" id="sysDetailBox" aria-live="polite">
+              <small id="sysKicker">STEP 01 핵심 관리 포인트</small>
+              <strong id="sysHead">“선생님 설명 들을 땐 알겠는데 혼자 풀면 손이 안 움직여요” 해결</strong>
+              <p id="sysBody">수업 시작 15분 동안 지난 시간 핵심 개념을 백지 위에 스스로 구조화하고 원장에게 1분 브리핑을 통과해야 본 진도로 넘어갑니다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4단 (신규 심화): 실제 유형별 성적 향상 전·후 사례 보드 -->
+      <section class="sec-block" id="cases">
+        <div class="sec-title">
+          <small>04 · VERIFIED SCORE IMPROVEMENT CASES</small>
+          <h2>풀이 습관이 바뀌면 점수는 반드시 따라옵니다</h2>
+          <p>선행 진도 빼기에 급급하지 않고 아이별 감점 원인을 정확히 교정한 실제 학습 변화 사례입니다.</p>
+        </div>
+
+        <div class="case-grid">
+          <article class="score-card">
+            <div class="sc-head">
+              <span class="sc-school">인근 A중학교 2학년 · 김○준</span>
+              <span class="sc-period num">수강 6개월 변화</span>
+            </div>
+            <div class="sc-ba num">
+              <span class="pill-bef">Before · 68점 (서술형 -18점)</span>
+              <span>→</span>
+              <span class="pill-aft">After · 98점 (전교 상위 4%)</span>
+            </div>
+            <p class="sc-card-desc">암산으로 식을 건너뛰다 부호 실수와 서술형 부분점수 감점이 반복되던 학생. 『풀이의 결』 등호 줄 맞춤 훈련 8주 만에 서술형 만점을 달성했습니다.</p>
+          </article>
+
+          <article class="score-card">
+            <div class="sc-head">
+              <span class="sc-school">인근 B고등학교 1학년 · 이○서</span>
+              <span class="sc-period num">수강 8개월 변화</span>
+            </div>
+            <div class="sc-ba num">
+              <span class="pill-bef">Before · 내신 3등급 후반</span>
+              <span>→</span>
+              <span class="pill-aft">After · 내신 1등급 (96점)</span>
+            </div>
+            <p class="sc-card-desc">유형서 암기 위주 공부로 모의고사 변형 문항에서 시간이 부족했던 사례. 조건 해석 3원칙과 금요 심야 클리닉 쌍둥이 문항 훈련으로 1등급에 안착했습니다.</p>
+          </article>
+
+          <article class="score-card">
+            <div class="sc-head">
+              <span class="sc-school">인근 C초등학교 5학년 · 박○하</span>
+              <span class="sc-period num">수강 5개월 변화</span>
+            </div>
+            <div class="sc-ba num">
+              <span class="pill-bef">Before · 문장제 기피·오답 다수</span>
+              <span>→</span>
+              <span class="pill-aft">After · 교내 경시 최우수</span>
+            </div>
+            <p class="sc-card-desc">긴 문장제 문제만 보면 읽기를 포기하던 습관을 ‘조건 밑줄 끊어 읽기 → 그림 도식화’ 훈련으로 교정해 심화 문제를 스스로 즐기게 되었습니다.</p>
+          </article>
+
+          <article class="score-card">
+            <div class="sc-head">
+              <span class="sc-school">인근 D중학교 3학년 · 정○우</span>
+              <span class="sc-period num">수강 7개월 변화</span>
+            </div>
+            <div class="sc-ba num">
+              <span class="pill-bef">Before · 74점 (도형 단원 취약)</span>
+              <span>→</span>
+              <span class="pill-aft">After · 100점 (2학기 기말 만점)</span>
+            </div>
+            <p class="sc-card-desc">보조선 긋는 근거를 외우지 않고 직접 작도하며 증명하는 토요 도형 특강 병행 후, 중3 원과 삼각비 고난도 서술형까지 완벽히 정복했습니다.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5단: 원장·부원장 2인 직강 프로필 & 교실 환경 -->
+      <section class="sec-block" id="director">
+        <div class="sec-title">
+          <small>05 · FACULTY &amp; LEARNING SPACE</small>
+          <h2>대학생 알바 조교 없이, 원장·부원장 2인이 끝까지 직강합니다</h2>
+          <p>수업부터 오답 첨삭, 학부모 상담까지 경력 10년 이상의 전임 원장단이 직접 책임집니다.</p>
+        </div>
+
+        <div class="faculty-grid">
+          <article class="dir-box">
+            <div class="dir-photo">
+              <img class="prog-img" src="../assets/samples-v2/hs02-dir-choi.jpg" alt="최수현 청람 에듀 대표원장 프로필"  loading="lazy" decoding="async" />
+            </div>
+            <div class="dir-body">
+              <span class="tag green">중·고등 심화 · 대표원장</span>
+              <h3>최수현 대표원장</h3>
+              <ul>
+                <li>이화여자대학교 수학교육 전공 · 교육대학원 석사</li>
+                <li>전 목동·분당 중·고등 심화 수학 전문관 팀장 (12년)</li>
+                <li>서술형 백지복습 교재 『풀이의 결』 시리즈 대표 집필</li>
+                <li>고등 내신 1등급반 및 중등 심화반 전담 직강</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="dir-box">
+            <div class="dir-photo">
+              <img class="prog-img" src="../assets/samples-v2/hs02-sub-teacher.jpg" alt="박도윤 청람 에듀 수리논술 부원장 프로필"  loading="lazy" decoding="async" />
+            </div>
+            <div class="dir-body">
+              <span class="tag blue">초등 사고력 · 수리논술 부원장</span>
+              <h3>박도윤 수리·논술 부원장</h3>
+              <ul>
+                <li>성균관대학교 수학과 졸업 · 수리논술 지도 경력 10년</li>
+                <li>전 대치 사고력·영재교육원 초·중등 전임 팀장</li>
+                <li>초등 문장제 도식화 &amp; 중등 내신 서술형 첨삭 총괄</li>
+                <li>금요 1:1 오답 클리닉 개인별 쌍둥이 문항 설계</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="fac-pair">
+          <div class="fac-card">
+            <img class="prog-img" src="../assets/samples-v2/hs02-class-small.jpg" alt="6인 원목 테이블 소수정예 강의실"  loading="lazy" decoding="async" />
+            <div>
+              <strong>6인 원탁 세미나 강의실</strong>
+              <p>모든 학생의 눈빛과 연필 움직임이 한눈에 들어와 질문 눈치를 보지 않는 6인 전용 교실입니다.</p>
+            </div>
+          </div>
+          <div class="fac-card">
+            <img class="prog-img" src="../assets/samples-v2/hs02-study-clinic.jpg" alt="1:1 독립 오답 클리닉 학습 부스"  loading="lazy" decoding="async" />
+            <div>
+              <strong>1:1 오답 첨삭 · 자기주도 부스</strong>
+              <p>수업 직후 그날 틀린 문제를 백지 위에 스스로 다시 증명하고 확인받아야 귀가하는 독립 공간입니다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6단: 학년별 주간 카톡 성취 리포트 스위치 & 학부모 후기 -->
+      <section class="sec-block" id="report">
+        <div class="sec-title">
+          <small>06 · WEEKLY PARENT REPORT &amp; REVIEWS</small>
+          <h2>매주 금요일 저녁, 학부모님 카톡으로 도착하는 실제 리포트</h2>
+          <p>학년 탭을 눌러 우리 아이 학년에 어떤 성취도 분석과 원장 코멘트가 발송되는지 직접 확인해 보세요.</p>
+        </div>
+
+        <div class="report-review-grid">
+          <div class="kakao-preview">
+            <div class="kp-switch" id="kpSwitch">
+              <button type="button" class="kp-tab pressable" onclick="switchReport('elem', this)">초등 5학년 예시</button>
+              <button type="button" class="kp-tab active pressable" onclick="switchReport('mid', this)">중등 2학년 예시</button>
+              <button type="button" class="kp-tab pressable" onclick="switchReport('high', this)">고등 1학년 예시</button>
+            </div>
+            <div class="kp-bubble" aria-live="polite">
+              <div class="kp-head">
+                <span id="kpTitle">[청람 에듀] 중2 내신서술반 12월 1주차 성취 리포트</span>
+                <span class="num">금요일 19:30 발송</span>
+              </div>
+              <div class="kp-bar-row">
+                <div class="kp-bar-label"><span id="kpLbl1">이차방정식 개념·원리 이해도</span><span class="num" id="kpVal1">96%</span></div>
+                <div class="kp-track"><div class="kp-fill" id="kpBar1" style="width:96%;"></div></div>
+              </div>
+              <div class="kp-bar-row">
+                <div class="kp-bar-label"><span id="kpLbl2">서술형 풀이 식 전개 완성도</span><span class="num" id="kpVal2">88% (+14% 향상)</span></div>
+                <div class="kp-track"><div class="kp-fill" id="kpBar2" style="width:88%;"></div></div>
+              </div>
+              <p id="kpComment" style="margin:12px 0 0; font-size:13.6px; color:var(--body); line-height:1.62;">
+                <strong>원장 코멘트:</strong> 암산으로 건너뛰던 습관이 크게 줄고 등호(=) 줄 맞춤이 반듯해졌습니다. 다음 주 화요일 클리닉에서 활용 심화 4문항만 추가 점검하겠습니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="rev-list">
+            <article class="rev-card">
+              <small>중등 2학년 학부모님 · 내신 서술형반 9개월 수강</small>
+              <p>“대형 학원 다닐 땐 안다고 고개만 끄덕이고 시험 보면 서술형에서 다 깎여 왔는데, 청람 오고 나서 백지에 풀이 쓰는 습관이 잡혀 이번에 98점 받아왔어요.”</p>
+            </article>
+            <article class="rev-card">
+              <small>초등 5학년 학부모님 · 사고력 탐구반 1년 수강</small>
+              <p>“매주 금요일 저녁마다 원장님이 보내주시는 카톡 리포트가 정말 꼼꼼해서 아이가 어느 단원에서 막혔는지 학부모가 먼저 묻지 않아도 한눈에 보입니다.”</p>
+            </article>
+            <article class="rev-card">
+              <small>고등 1학년 학부모님 · 고등 1등급반 6개월 수강</small>
+              <p>“6명 소수정예라 내성적인 아이도 수업 시간에 바로바로 질문할 수 있고, 시험 기간엔 학교 기출 변형 프린트를 1:1로 만들어주셔서 든든합니다.”</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7단 (신규): 학부모 자주 묻는 질문 5문5답 -->
+      <section class="sec-block" id="faq">
+        <div class="sec-title">
+          <small>07 · FREQUENTLY ASKED QUESTIONS</small>
+          <h2>등록 전 학부모님께서 가장 많이 물어보시는 5가지</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button type="button" class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+              <span>Q1. 수학에 자신이 없는 중위권 학생도 6명 소수반 수업을 따라갈 수 있나요?</span>
+              <span class="faq-arrow">▾</span>
+            </button>
+            <div class="faq-a">네, 오히려 대형 판서 수업에서 들러리로 앉아 있던 중위권 학생들에게 가장 변화가 빠릅니다. 입학 전 40분 진단으로 아이의 정확한 출발점을 찾고, 한 반 6명 안에서 개별 진도표와 수준별 과제를 다르게 부여합니다.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+              <span>Q2. 주간 숙제량은 어느 정도이며, 숙제를 못 해 오면 어떻게 관리하나요?</span>
+              <span class="faq-arrow">▾</span>
+            </button>
+            <div class="faq-a">양치기식 과도한 숙제 대신 ‘가정에서 40~50분 집중해 스스로 풀 수 있는 핵심 문항’만 내어주며, 당일 수업에서 틀린 오답은 학원 클리닉 부스에서 그날 끝내고 귀가합니다. 미완료 과제는 금요일 클리닉 시간에 부원장 입회하에 완주합니다.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+              <span>Q3. 학교 행사나 병결로 결석할 경우 보강 수업이 가능한가요?</span>
+              <span class="faq-arrow">▾</span>
+            </button>
+            <div class="faq-a">사전 연락 주신 결석은 금요일 정규 클리닉 시간 또는 토요일 오전 보강석을 통해 1:1 대면 보강으로 결손 없이 메워드리고 있습니다.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+              <span>Q4. 셔틀 차량을 운행하나요? 등·하원 알림은 어떻게 받나요?</span>
+              <span class="faq-arrow">▾</span>
+            </button>
+            <div class="faq-a">안전사고 예방과 수업 연구 집중을 위해 별도 차량은 운행하지 않으며, 학원 입실·퇴실 시 학부모님 휴대폰으로 실시간 안심 출결 알림톡이 자동 발송됩니다.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+              <span>Q5. 무료 레벨테스트는 어떻게 진행되며 비용이 정말 없나요?</span>
+              <span class="faq-arrow">▾</span>
+            </button>
+            <div class="faq-a">100% 무료로 진행됩니다. 현 학년 핵심 개념과 서술형 습관을 보는 30분 지필 진단 후, 원장이 학부모님과 15분간 대면하여 현재 개념 구멍과 공부 처방전을 등록 여부와 관계없이 정직하게 브리핑해 드립니다.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8단: 드롭다운 0개 무료 레벨테스트 예약 -->
+      <section class="sec-block" id="leveltest">
+        <div class="sec-title">
+          <small>08 · FREE 40-MIN LEVEL DIAGNOSTIC</small>
+          <h2>1:1 무료 레벨테스트 &amp; 원장 대면 상담 예약</h2>
+          <p>복잡한 숨김 메뉴 없이 희망 반과 편하신 요일·시간대를 바로 눌러 30초 만에 예약하실 수 있습니다.</p>
+        </div>
+
+        <form class="test-form-card" onsubmit="submitAcadTest(event)" novalidate>
+          <div class="f-grid-top">
+            <div>
+              <span class="m-step-label">희망 상담 반 선택</span>
+              <div class="m-pills" id="formClassPills">
+                <button type="button" class="m-pill active pressable" onclick="pickSinglePill('#formClassPills', this)">초등 개념·서술반</button>
+                <button type="button" class="m-pill pressable" onclick="pickSinglePill('#formClassPills', this)">중등 내신·심화반</button>
+                <button type="button" class="m-pill pressable" onclick="pickSinglePill('#formClassPills', this)">고등 1등급·논술반</button>
+              </div>
+            </div>
+            <div>
+              <span class="m-step-label">희망 방문 시간대 선택</span>
+              <div class="m-pills" id="formSlotPills">
+                <button type="button" class="m-pill active pressable" onclick="pickSinglePill('#formSlotPills', this)">평일 14:30</button>
+                <button type="button" class="m-pill pressable" onclick="pickSinglePill('#formSlotPills', this)">평일 18:00</button>
+                <button type="button" class="m-pill pressable" onclick="pickSinglePill('#formSlotPills', this)">토요일 11:00</button>
+                <button type="button" class="m-pill pressable" onclick="pickSinglePill('#formSlotPills', this)">토요일 14:00</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="f-row2">
+            <div class="f-field" id="afName">
+              <label for="aName">학부모님 성함 / 학생 학년 <em>필수</em></label>
+              <input id="aName" type="text" placeholder="예: 김민지 (중2 학부모)" oninput="saveAcadDraft(); document.getElementById('afName').classList.remove('has-error');" />
+              <div class="f-err">상담 안내를 위해 성함을 두 글자 이상 적어주세요</div>
+            </div>
+            <div class="f-field" id="afPhone">
+              <label for="aPhone">휴대폰 연락처 <em>필수</em></label>
+              <input id="aPhone" type="tel" inputmode="numeric" maxlength="13" placeholder="010-1234-5678" oninput="this.value=fmtPhone(this.value); saveAcadDraft(); document.getElementById('afPhone').classList.remove('has-error');" />
+              <div class="f-err">연락처 숫자 10~11자리를 확인해 주세요</div>
+            </div>
+          </div>
+
+          <div class="f-field" style="margin-top:14px;">
+            <label for="aMemo">아이 성향 또는 고민 메모 (선택)</label>
+            <input id="aMemo" type="text" placeholder="예: 서술형 식 쓰기를 어려워하고 부끄러움이 조금 있어요" oninput="saveAcadDraft()" />
+          </div>
+
+          <div style="margin-top:20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn-light pressable" style="min-height:40px; padding:0 14px; font-size:13px;" onclick="clearAcadDraft()">작성 내용 비우기</button>
+              <span style="font-size:12.5px; color:var(--muted);">※ 한솔 웹스튜디오 학원·교육 업종 견본 체험 화면입니다</span>
+            </div>
+            <button type="submit" class="btn-green pressable" id="acadSubmitBtn">무료 레벨테스트 일정 예약하기</button>
+          </div>
+        </form>
+
+        <footer class="acad-footer num">
+          <strong>청람 에듀 아카데미 (CHEONGRAM EDU ACADEMY)</strong>
+          교육청 등록 제0000호 · 사업자등록번호: 000-00-00000 (가상 견본) · 대표원장: 최수현 · 상담실: 061-000-4428<br />
+          교습비 등 투명 게시표: 초등 수학(주2회+클리닉) 월 240,000~260,000원 / 중등 수학(주3회) 월 320,000~340,000원 / 고등 수학(주3회) 월 380,000~400,000원<br />
+          ※ 본 화면은 한솔 웹스튜디오(hansolwebstudio.kr)의 1:1 맞춤 학원·교육 업종 디자인 견본입니다.
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <!-- 모바일 하단 엄지 고정 바 -->
+  <div class="mob-acad-cta">
+    <a class="btn-light pressable" style="min-height:46px; font-size:13.5px;" href="tel:061-000-4428">☎ 상담실 전화</a>
+    <button type="button" class="btn-green pressable" style="min-height:46px; font-size:14px;" onclick="openAcadDrawer()">⚡ 30초 레벨테스트 신청</button>
+  </div>
+
+  <!-- 우측 슬라이드 『30초 빠른 상담·레벨테스트 서랍』 -->
+  <div class="drawer-backdrop" id="acadBackdrop" onclick="closeAcadDrawer()"></div>
+  <aside class="quick-drawer" id="acadDrawer" role="dialog" aria-modal="true" aria-labelledby="qdAcadTitle">
+    <div class="qd-head">
+      <strong id="qdAcadTitle">⚡ 30초 빠른 레벨테스트 신청</strong>
+      <button type="button" class="qd-close pressable" onclick="closeAcadDrawer()" aria-label="서랍 닫기">✕</button>
+    </div>
+    <form class="qd-body" onsubmit="submitQuickAcad(event)" novalidate>
+      <p style="margin:0; font-size:13.5px; color:var(--body);">어느 화면을 보고 계시든 학생 학년과 연락처만 남겨주시면 상담실에서 당일 해피콜을 드립니다.</p>
+      <div>
+        <span class="m-step-label">학생 학년</span>
+        <div class="m-pills" id="qdGradePills">
+          <button type="button" class="m-pill active pressable" onclick="pickSinglePill('#qdGradePills', this)">초등 4~6</button>
+          <button type="button" class="m-pill pressable" onclick="pickSinglePill('#qdGradePills', this)">중등 1~3</button>
+          <button type="button" class="m-pill pressable" onclick="pickSinglePill('#qdGradePills', this)">고등 1~2</button>
+        </div>
+      </div>
+      <div class="f-field" id="qdfName">
+        <label for="qdName">학부모님 성함 <em>필수</em></label>
+        <input id="qdName" type="text" placeholder="예: 박서연 학부모" oninput="document.getElementById('qdfName').classList.remove('has-error')" />
+        <div class="f-err">성함을 두 글자 이상 적어주세요</div>
+      </div>
+      <div class="f-field" id="qdfPhone">
+        <label for="qdPhone">연락처 <em>필수</em></label>
+        <input id="qdPhone" type="tel" inputmode="numeric" maxlength="13" placeholder="010-1234-5678" oninput="this.value=fmtPhone(this.value); document.getElementById('qdfPhone').classList.remove('has-error');" />
+        <div class="f-err">연락처 숫자 10~11자리를 확인해 주세요</div>
+      </div>
+      <button type="submit" class="btn-green pressable" style="width:100%; margin-top:6px;" id="qdSubmitBtn">빠른 상담 콜백 요청하기</button>
+    </form>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    if (window.self !== window.top) document.documentElement.classList.add("in-frame");
+    document.querySelectorAll(".prog-img").forEach(img => {
+      if (img.complete) img.classList.add("loaded");
+      else img.addEventListener("load", () => img.classList.add("loaded"), { once: true });
+    });
+
+    /* 정직한 한국 시각(KST) 기준 상담실 운영 상태 계산 (가짜 대기열 0건) */
+    function updateDeskClock() {
+      const kst = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Seoul" }));
+      const day = kst.getDay(), mins = kst.getHours() * 60 + kst.getMinutes();
+      const badge = document.getElementById("deskBadge");
+      const detail = document.getElementById("deskDetail");
+      const sbDot = document.getElementById("sbDot");
+      const sbTxt = document.getElementById("sbStatusTxt");
+      let open = false, msg = "";
+      if (day === 0) {
+        msg = "일요일 정기 휴원 · 온라인 레벨테스트 예약 24시간 접수 중";
+      } else if (day === 6) {
+        open = mins >= 600 && mins < 1020;
+        msg = open ? "토요일 상담실 운영 중 (17:00 마감)" : "금일 상담 마감 · 월요일 13:00 상담실 오픈";
+      } else {
+        open = mins >= 780 && mins < 1320;
+        msg = open ? "지금 상담실 정상 운영 중 (22:00 마감)" : "상담 준비 시간 · 평일 13:00~22:00 대면 상담";
+      }
+      badge.textContent = open ? "● 지금 상담 가능" : "● 온라인 예약 접수 중";
+      badge.classList.toggle("off", !open);
+      detail.textContent = msg;
+      sbDot.classList.toggle("closed", !open);
+      sbTxt.textContent = open ? "지금 상담실 운영 중" : "온라인 상시 진단 접수";
+    }
+    updateDeskClock();
+
+    /* 상단 읽기 진행선 & 좌측 사이드바 현재 구간 자동 하이라이트(ScrollSpy) */
+    const secIds = ["top", "matcher", "system", "cases", "director", "report", "faq", "leveltest"];
+    window.addEventListener("scroll", () => {
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+      document.getElementById("readProgress").style.width = pct + "%";
+
+      let current = "top";
+      for (const id of secIds) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 150) current = id;
+      }
+      document.querySelectorAll("#sbNav .sb-link").forEach(a => {
+        a.classList.toggle("current", a.dataset.sec === current);
+      });
+    }, { passive: true });
+
+    /* 4초(4000ms) 여유 캠퍼스 화보 슬라이드 (사전 로딩 + 스와이프 + 호버 정지) */
+    const CAMPUS_SLIDES = [
+      { src: "../assets/samples-v2/hs02-academy-hero.jpg", cap: "채광 가득한 청람 수학·논술 스터디 라이브러리" },
+      { src: "../assets/samples-v2/hs02-class-small.jpg", cap: "정원 6명 원탁 세미나형 집중 강의실" },
+      { src: "../assets/samples-v2/hs02-study-clinic.jpg", cap: "당일 오답을 끝내고 귀가하는 1:1 자기주도 부스" },
+      { src: "../assets/samples-v2/hs02-note-macro.jpg", cap: "등호 줄 맞춤까지 교정하는 『풀이의 결』 적색 첨삭" }
+    ];
+    CAMPUS_SLIDES.forEach(s => { const im = new Image(); im.src = s.src; });
+    let cIdx = 0, cTimer = null;
+    function renderCampus() {
+      const s = CAMPUS_SLIDES[cIdx];
+      document.getElementById("crImg").src = s.src;
+      document.getElementById("crCaption").textContent = s.cap;
+      document.getElementById("crCount").textContent = "SPACE 0" + (cIdx + 1) + " / 0" + CAMPUS_SLIDES.length;
+    }
+    function startCampus() {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      clearInterval(cTimer);
+      cTimer = setInterval(() => { cIdx = (cIdx + 1) % CAMPUS_SLIDES.length; renderCampus(); }, 4000);
+    }
+    function stepCampus(d) { cIdx = (cIdx + d + CAMPUS_SLIDES.length) % CAMPUS_SLIDES.length; renderCampus(); startCampus(); }
+    const reelEl = document.getElementById("campusReel");
+    reelEl.addEventListener("mouseenter", () => clearInterval(cTimer));
+    reelEl.addEventListener("mouseleave", startCampus);
+    let touchX = 0;
+    reelEl.addEventListener("touchstart", e => { touchX = e.changedTouches[0].clientX; }, { passive: true });
+    reelEl.addEventListener("touchend", e => {
+      const dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 40) stepCampus(dx < 0 ? 1 : -1);
+    }, { passive: true });
+    startCampus();
+
+    /* 맞춤 반 배정 & 시간표 칸 클릭 커리큘럼 브리핑 */
+    const MATCH_DB = {
+      "elem_essay": { cls: "elem", title: "초등 사고력 개념·서술 탐구 A반", desc: "주 2회 (월·수 15:30~17:20) + 금요일 1:1 풀이노트 첨삭 · 정원 6명", fee: "월 240,000원", formIdx: 0 },
+      "elem_deep":  { cls: "elem-deep", title: "초등 상위권 영재·심화 응용반", desc: "주 2회 (화·목 15:30~17:20) + 금요일 심화 오답 클리닉 · 정원 6명", fee: "월 260,000원", formIdx: 0 },
+      "elem_base":  { cls: "elem", title: "초등 탄탄 개념 완성 · 수리논술반", desc: "주 2회 (월·수 15:30~17:20) + 토요 독서·수리논술 연계 · 정원 6명", fee: "월 240,000원", formIdx: 0 },
+      "mid_essay":  { cls: "mid", title: "중등 내신 서술형 만점 · 기출반", desc: "주 3회 (월·수 17:40 + 금 백지복습) · 학교별 감점 제로 첨삭", fee: "월 320,000원", formIdx: 1 },
+      "mid_deep":   { cls: "mid-deep", title: "중등 일품·블랙라벨 고난도 심화반", desc: "주 3회 (화·목 17:40 + 금 주간테스트) · 예비고 상위권 직결", fee: "월 340,000원", formIdx: 1 },
+      "mid_base":   { cls: "mid", title: "중등 개념 계통 완성 · 오답관리반", desc: "주 3회 (월·수 17:40 + 금 개별클리닉) · 취약 단원 집중 보강", fee: "월 320,000원", formIdx: 1 },
+      "high_essay": { cls: "high", title: "고등 내신 1등급 · 서술형 대비반", desc: "주 3회 (월·수 20:00 + 금 심야클리닉) · 정원 5명 밀착 관리", fee: "월 380,000원", formIdx: 2 },
+      "high_deep":  { cls: "high-deep", title: "고등 모의 킬러 · 수리논술 실전반", desc: "주 3회 (화·목 20:00 + 토 실전모의) · 상위권 변별 문항 정복", fee: "월 400,000원", formIdx: 2 },
+      "high_base":  { cls: "high", title: "고등 핵심 개념 · 모의 변형 완성반", desc: "주 3회 (월·수 20:00 + 금 원장 질의) · 내신·수능 동시 대비", fee: "월 380,000원", formIdx: 2 }
+    };
+
+    const SYLLABUS_DB = {
+      "elem": { title: "초등 개념·서술반 (월·수 15:30)", desc: "분수·비율·도형 원리를 그림 도식화와 문장으로 풀어 쓰며 중등 대수의 기초를 다집니다.", book: "디딤돌 기본+응용 · 『풀이의 결』 초등편", hw: "당일 오답 100% 완료 귀가 · 가정 숙제 약 40분" },
+      "elem-deep": { title: "초등 영재·심화반 (화·목 15:30)", desc: "최상위S·경시 유형 문항을 여러 가지 풀이법으로 비교 발표하는 상위권 토론식 수업입니다.", book: "최상위수학S · 1031 심화 탐구", hw: "심화 서술 노트 주 12문항 정밀 첨삭" },
+      "clinic-elem": { title: "초등 금요 1:1 오답 클리닉", desc: "한 주간 틀렸던 문제를 숫자와 조건만 바꾼 쌍둥이 문항으로 다시 풀어 완전히 내 것으로 만듭니다.", book: "개인별 오답 변형 프린트", hw: "클리닉 통과 시 주말 추가 숙제 없음" },
+      "sat-essay": { title: "토요 독서·수리논술 특강 (10:30)", desc: "긴 비문학·실생활 조건 지문을 끊어 읽고 수식으로 바꾸는 문해력 결합 특강입니다.", book: "청람 수리문해 워크북", hw: "수업 내 글쓰기·첨삭 완결형" },
+      "mid": { title: "중등 내신·서술형 만점반 (월·수 17:40)", desc: "인근 중학교 최근 4개년 기출과 서술형 감점 포인트를 1:1 적색 첨삭으로 완벽 대비합니다.", book: "쎈 + 일품 내신변형 · 『풀이의 결』 중등편", hw: "회당 50분 분량 + 금요 백지복습 필수" },
+      "mid-deep": { title: "중등 일품·블랙라벨 심화반 (화·목 17:40)", desc: "고등 수학(공통수학1·2)과 직접 연결되는 함수·기하 고난도 추론력을 집중 훈련합니다.", book: "일품 · 블랙라벨 · 고등 연계 프린트", hw: "고난도 서술 15문항 구술 검증" },
+      "clinic-mid": { title: "중등 금요 주간테스트 & 백지복습", desc: "매주 20문항 실전 테스트 후 오답 문항을 백지 노트에 막힘없이 전개할 때까지 밀착 코칭합니다.", book: "청람 주간 진단지", hw: "결과는 금요일 저녁 학부모 카톡 발송" },
+      "sat-mid": { title: "중등 도형·함수 집중 특강 (토 13:30)", desc: "보조선 작도 원리와 그래프 해석만 4주 단위로 압축 돌파하는 테마 특강입니다.", book: "청람 도형 작도 노트", hw: "수업 중 작도 미션 완료" },
+      "high": { title: "고등 내신 1등급 완성반 (월·수 20:00)", desc: "학교별 부교재·모의고사 4점 변형 문항을 시간 내에 정확히 풀어내는 실전 내신반입니다.", book: "마플시너지 · 교육청 4점 기출변형", hw: "학교별 맞춤 오답집 주간 제공" },
+      "high-deep": { title: "고등 킬러·수리논술 실전반 (화·목 20:00)", desc: "준킬러·킬러 조건 해석과 논술형 답안 작성으로 최상위 등급 변별 문항을 정복합니다.", book: "자이스토리 고난도 · 청람 논술 문항집", hw: "실전 타임어택 모의 주 2회" },
+      "clinic-high": { title: "고등 금요 심야 직강 클리닉", desc: "최수현 대표원장이 상주하며 한 주간 막혔던 고난도 문항을 1:1 대면으로 즉시 해결합니다.", book: "학생별 취약 단원 클리닉북", hw: "개별 약점 정복 후 귀가" },
+      "sat-high": { title: "고등 주말 실전 모의고사반 (토 15:30)", desc: "OMR 마킹과 서술형 시간 배분까지 실제 시험장과 동일하게 훈련하고 즉시 해설합니다.", book: "청람 실전 모의고사 봉투", hw: "오답 분석표 당일 완성" }
+    };
+
+    let curG = "elem", curGoal = "essay", curMatchedFormIdx = 0;
+    function setMatchGrade(btn) {
+      curG = btn.dataset.g;
+      document.querySelectorAll("#gradePills .m-pill").forEach(b => b.classList.toggle("active", b === btn));
+      updateMatcher();
+    }
+    function setMatchGoal(btn) {
+      curGoal = btn.dataset.goal;
+      document.querySelectorAll("#goalPills .m-pill").forEach(b => b.classList.toggle("active", b === btn));
+      updateMatcher();
+    }
+    function quickJumpWorry(g, goal) {
+      const gBtn = document.querySelector(`#gradePills .m-pill[data-g="${g}"]`);
+      const goalBtn = document.querySelector(`#goalPills .m-pill[data-goal="${goal}"]`);
+      if (gBtn) setMatchGrade(gBtn);
+      if (goalBtn) setMatchGoal(goalBtn);
+      document.getElementById("matcher").scrollIntoView({ behavior: "smooth" });
+    }
+    function updateMatcher() {
+      const info = MATCH_DB[curG + "_" + curGoal] || MATCH_DB.elem_essay;
+      curMatchedFormIdx = info.formIdx;
+      document.getElementById("mrTitle").textContent = info.title;
+      document.getElementById("mrDesc").textContent = info.desc;
+      document.getElementById("mrFee").textContent = info.fee;
+      document.querySelectorAll(".tt-cell").forEach(td => {
+        const list = (td.dataset.cls || "").split(/\s+/);
+        td.classList.toggle("matched", list.includes(info.cls));
+        td.classList.remove("inspected");
+      });
+      const syl = SYLLABUS_DB[info.cls] || SYLLABUS_DB.elem;
+      document.getElementById("sylTitle").textContent = syl.title;
+      document.getElementById("sylDesc").textContent = syl.desc;
+      document.getElementById("sylBook").textContent = syl.book;
+      document.getElementById("sylHw").textContent = syl.hw;
+    }
+    function inspectCell(td) {
+      document.querySelectorAll(".tt-cell").forEach(c => c.classList.remove("inspected"));
+      td.classList.add("inspected");
+      const syl = SYLLABUS_DB[td.dataset.key] || SYLLABUS_DB.elem;
+      document.getElementById("sylTitle").textContent = syl.title;
+      document.getElementById("sylDesc").textContent = syl.desc;
+      document.getElementById("sylBook").textContent = syl.book;
+      document.getElementById("sylHw").textContent = syl.hw;
+    }
+    function applyClassToTest() {
+      const pills = document.querySelectorAll("#formClassPills .m-pill");
+      pills.forEach((b, i) => b.classList.toggle("active", i === curMatchedFormIdx));
+      document.getElementById("leveltest").scrollIntoView({ behavior: "smooth" });
+      showToast("선택하신 반을 아래 무료 레벨테스트 신청서에 담아두었어요");
+    }
+
+    /* 4단계 백지복습 시스템 인터랙티브 스위치 */
+    const SYS_DATA = [
+      { kicker: "STEP 01 핵심 관리 포인트", head: "“설명 들을 땐 알겠는데 혼자 풀면 손이 안 움직여요” 해결", body: "수업 시작 15분 동안 지난 시간 핵심 개념을 백지 위에 스스로 구조화하고, 원장에게 1분 말하기 검증을 통과해야 다음 진도로 넘어갑니다." },
+      { kicker: "STEP 02 핵심 관리 포인트", head: "중·고등 내신 서술형 ‘부분점수 감점 0점’을 만드는 노트 훈련", body: "자체 모눈 교재 『풀이의 결』에 조건 정의 → 식 세우기 → 등호(=) 세로 정렬 → 단위 점검까지 원장단이 빨간 펜으로 한 줄씩 직접 교정합니다." },
+      { kicker: "STEP 03 핵심 관리 포인트", head: "해설지 외워 넘기기를 원천 차단하는 ‘쌍둥이 3회전’ 시스템", body: "한 번 틀린 문제는 당일 귀가 전 1회, 3일 뒤 과제에서 숫자 변형 2회, 금요일 주간 테스트에서 심화 변형 3회까지 연속 정답을 받아야 졸업합니다." },
+      { kicker: "STEP 04 핵심 관리 포인트", head: "학원에 보내놓고 답답하실 틈 없는 투명한 금요 데이터 브리핑", body: "단순 출결 문자가 아니라 단원별 이해도 그래프, 이번 주 고친 풀이 습관, 다음 주 보강 계획을 원장이 직접 작성해 매주 금요일 저녁 발송합니다." }
+    ];
+    function pickSysStep(idx, btn) {
+      document.querySelectorAll("#stepTabs .st-btn").forEach(b => b.classList.toggle("active", b === btn));
+      const d = SYS_DATA[idx] || SYS_DATA[0];
+      document.getElementById("sysKicker").textContent = d.kicker;
+      document.getElementById("sysHead").textContent = d.head;
+      document.getElementById("sysBody").textContent = d.body;
+    }
+
+    /* 학년별 금요 카톡 리포트 미리보기 스위치 */
+    const REPORT_DB = {
+      elem: {
+        title: "[청람 에듀] 초5 사고력탐구반 12월 1주차 성취 리포트",
+        l1: "분수의 곱셈·도형 넓이 원리 이해도", v1: "94%", b1: "94%",
+        l2: "문장제 조건 끊어 읽기 & 식 세우기", v2: "90% (+18% 향상)", b2: "90%",
+        cmt: "<strong>부원장 코멘트:</strong> 긴 문장제 문제를 그림으로 먼저 그리는 습관이 아주 좋아졌습니다. 다음 주에는 둘레와 넓이를 혼동하기 쉬운 심화 6문항을 집중 연습합니다."
+      },
+      mid: {
+        title: "[청람 에듀] 중2 내신서술반 12월 1주차 성취 리포트",
+        l1: "이차방정식 개념·원리 이해도", v1: "96%", b1: "96%",
+        l2: "서술형 풀이 식 전개 완성도", v2: "88% (+14% 향상)", b2: "88%",
+        cmt: "<strong>원장 코멘트:</strong> 암산으로 건너뛰던 습관이 크게 줄고 등호(=) 줄 맞춤이 반듯해졌습니다. 다음 주 화요일 클리닉에서 활용 심화 4문항만 추가 점검하겠습니다."
+      },
+      high: {
+        title: "[청람 에듀] 고1 내신 1등급반 12월 1주차 성취 리포트",
+        l1: "공통수학 함수·판별식 고난도 정답률", v1: "91%", b1: "91%",
+        l2: "45분 실전 타임어택 시간 배분 달성도", v2: "89% (+12% 향상)", b2: "89%",
+        cmt: "<strong>원장 코멘트:</strong> 모의고사 4점 변형 문항에서 조건 분류 속도가 눈에 띄게 빨라졌습니다. 금요일 심야 클리닉에서 학교 부교재 고난도 변형 8문항을 1:1로 마무리합니다."
+      }
+    };
+    function switchReport(key, btn) {
+      document.querySelectorAll("#kpSwitch .kp-tab").forEach(b => b.classList.toggle("active", b === btn));
+      const r = REPORT_DB[key] || REPORT_DB.mid;
+      document.getElementById("kpTitle").textContent = r.title;
+      document.getElementById("kpLbl1").textContent = r.l1;
+      document.getElementById("kpVal1").textContent = r.v1;
+      document.getElementById("kpBar1").style.width = r.b1;
+      document.getElementById("kpLbl2").textContent = r.l2;
+      document.getElementById("kpVal2").textContent = r.v2;
+      document.getElementById("kpBar2").style.width = r.b2;
+      document.getElementById("kpComment").innerHTML = r.cmt;
+    }
+
+    function pickSinglePill(sel, btn) {
+      document.querySelectorAll(sel + " .m-pill").forEach(b => b.classList.toggle("active", b === btn));
+    }
+    function fmtPhone(raw) {
+      const d = String(raw || "").replace(/\D/g, "").slice(0, 11);
+      if (d.length < 4) return d;
+      if (d.length < 8) return d.slice(0, 3) + "-" + d.slice(3);
+      return d.slice(0, 3) + "-" + d.slice(3, d.length - 4) + "-" + d.slice(-4);
+    }
+
+    /* 작성 임시보존 & 4초 [되돌리기] 스낵바 */
+    const DRAFT_KEY = "hs02_acad_draft_v2";
+    let backupDraft = null;
+    function saveAcadDraft() {
+      try {
+        sessionStorage.setItem(DRAFT_KEY, JSON.stringify({
+          n: document.getElementById("aName").value,
+          p: document.getElementById("aPhone").value,
+          m: document.getElementById("aMemo").value
+        }));
+      } catch (_) {}
+    }
+    (function restoreAcadDraft() {
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || "null");
+        if (saved) {
+          document.getElementById("aName").value = saved.n || "";
+          document.getElementById("aPhone").value = saved.p || "";
+          document.getElementById("aMemo").value = saved.m || "";
+        }
+      } catch (_) {}
+    })();
+    function clearAcadDraft() {
+      backupDraft = {
+        n: document.getElementById("aName").value,
+        p: document.getElementById("aPhone").value,
+        m: document.getElementById("aMemo").value
+      };
+      document.getElementById("aName").value = "";
+      document.getElementById("aPhone").value = "";
+      document.getElementById("aMemo").value = "";
+      saveAcadDraft();
+      showToast("작성 내용을 비웠어요", true);
+    }
+    function undoAcadDraft() {
+      if (!backupDraft) return;
+      document.getElementById("aName").value = backupDraft.n || "";
+      document.getElementById("aPhone").value = backupDraft.p || "";
+      document.getElementById("aMemo").value = backupDraft.m || "";
+      saveAcadDraft();
+      showToast("직전 작성 내용을 다시 복구했어요");
+    }
+
+    function submitAcadTest(e) {
+      e.preventDefault();
+      const nEl = document.getElementById("aName"), pEl = document.getElementById("aPhone");
+      let bad = null;
+      if (nEl.value.trim().length < 2) { document.getElementById("afName").classList.add("has-error"); bad = nEl; }
+      if (pEl.value.replace(/\D/g, "").length < 10) { document.getElementById("afPhone").classList.add("has-error"); if (!bad) bad = pEl; }
+      if (bad) { bad.focus(); return; }
+
+      const btn = document.getElementById("acadSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "진단 가능 시간 확인 중...";
+      setTimeout(() => {
+        btn.textContent = "✓ " + nEl.value.trim() + "님 레벨테스트 예약 완료 (체험)";
+        showToast("40분 무료 레벨테스트 예약 체험이 접수되었어요");
+        setTimeout(() => {
+          btn.disabled = false;
+          btn.textContent = "무료 레벨테스트 일정 예약하기";
+          nEl.value = ""; pEl.value = ""; document.getElementById("aMemo").value = "";
+          saveAcadDraft();
+        }, 2500);
+      }, 550);
+    }
+
+    /* 우측 빠른 상담 서랍 */
+    function openAcadDrawer() { document.getElementById("acadBackdrop").classList.add("open"); document.getElementById("acadDrawer").classList.add("open"); }
+    function closeAcadDrawer() { document.getElementById("acadBackdrop").classList.remove("open"); document.getElementById("acadDrawer").classList.remove("open"); }
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeAcadDrawer(); });
+
+    function submitQuickAcad(e) {
+      e.preventDefault();
+      const nEl = document.getElementById("qdName"), pEl = document.getElementById("qdPhone");
+      let bad = null;
+      if (nEl.value.trim().length < 2) { document.getElementById("qdfName").classList.add("has-error"); bad = nEl; }
+      if (pEl.value.replace(/\D/g, "").length < 10) { document.getElementById("qdfPhone").classList.add("has-error"); if (!bad) bad = pEl; }
+      if (bad) { bad.focus(); return; }
+      const btn = document.getElementById("qdSubmitBtn");
+      btn.disabled = true; btn.textContent = "상담실 알림 전송 중...";
+      setTimeout(() => {
+        btn.disabled = false; btn.textContent = "빠른 상담 콜백 요청하기";
+        nEl.value = ""; pEl.value = "";
+        closeAcadDrawer();
+        showToast("빠른 상담 해피콜 요청 체험이 완료되었어요");
+      }, 500);
+    }
+
+    function showToast(msg, withUndo) {
+      const t = document.getElementById("toast");
+      t.innerHTML = "";
+      const span = document.createElement("span");
+      span.textContent = msg;
+      t.appendChild(span);
+      if (withUndo) {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "toast-undo"; b.textContent = "되돌리기";
+        b.onclick = undoAcadDraft;
+        t.appendChild(b);
+      }
+      t.classList.add("show");
+      clearTimeout(window._t);
+      window._t = setTimeout(() => t.classList.remove("show"), withUndo ? 4000 : 2600);
+    }
+  </script>
+</body>
+</html>
